@@ -33,7 +33,8 @@ let brokenAssets = [];
 let brokenLinks = [];
 
 function checkAsset(relHtml, type, ref) {
-  const localRef = stripBase(ref);
+  const cleanRef = ref.split(/[?#]/)[0];
+  const localRef = stripBase(cleanRef);
   if (localRef === null) {
     brokenAssets.push({ file: relHtml, type, ref, reason: `Missing base prefix ${basePrefix}` });
     return;
@@ -51,7 +52,7 @@ for (const htmlFile of allHtmlFiles) {
   for (const m of content.matchAll(/<link[^>]+href=["'](\/[^"']+\.css)["']/g)) {
     checkAsset(relHtml, 'css', m[1]);
   }
-  for (const m of content.matchAll(/<link[^>]+rel=["']icon["'][^>]+href=["'](\/[^"']+)["']/g)) {
+  for (const m of content.matchAll(/<link[^>]+rel=["'](?:icon|shortcut icon|apple-touch-icon)["'][^>]+href=["'](\/[^"']+)["']/g)) {
     checkAsset(relHtml, 'icon', m[1]);
   }
   for (const m of content.matchAll(/<script[^>]+src=["'](\/[^"']+\.js)["']/g)) {
