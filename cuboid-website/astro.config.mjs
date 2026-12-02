@@ -1,8 +1,8 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 
-const site = process.env.SITE_URL || 'https://dive-dev.github.io';
-const base = process.env.SITE_BASE ?? '/Cuboid-Portable-Cabins-2026';
+const site = process.env.SITE_URL || 'https://cuboid-portable-cabins.github.io';
+const base = (process.env.SITE_BASE ?? '/Cuboid-Portable-Cabins-Site') || '/';
 
 // https://astro.build/config
 export default defineConfig({

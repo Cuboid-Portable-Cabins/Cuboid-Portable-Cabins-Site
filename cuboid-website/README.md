@@ -6,7 +6,7 @@ Production static website for **Cuboid Portable Cabins**, built with Astro 5, Th
 
 ## 🚀 GitHub Pages Deployment
 
-Configured via [`astro.config.mjs`](./astro.config.mjs) (`base: '/Cuboid-Portable-Cabins-2026'`) and [`../.github/workflows/deploy.yml`](../.github/workflows/deploy.yml):
+Configured via [`astro.config.mjs`](./astro.config.mjs) (`base: '/Cuboid-Portable-Cabins-Site'`) and [`../.github/workflows/deploy.yml`](../.github/workflows/deploy.yml):
 - Pushing to `main` automatically runs `npm ci`, `npm run build`, `npm run test:audit`, and deploys `./dist` to GitHub Pages.
 - Ensure **Settings → Pages → Source** is set to **GitHub Actions** in the GitHub repository.
 
@@ -34,7 +34,7 @@ build.bat
 # Install dependencies
 npm.cmd install
 
-# Start local development server (http://localhost:4321/Cuboid-Portable-Cabins-2026/)
+# Start local development server (http://localhost:4321/Cuboid-Portable-Cabins-Site/)
 npm.cmd run dev
 
 # Build production static site to ./dist

@@ -28,7 +28,7 @@ Welcome to the project asset and documentation repository for **Cuboid Portable 
 
 ## GitHub Pages Deployment
 
-This repository includes `.github/workflows/deploy.yml` configured for **GitHub Pages** (`https://dive-dev.github.io/Cuboid-Portable-Cabins-2026/`):
+This repository includes `.github/workflows/deploy.yml` configured for **GitHub Pages** (`https://cuboid-portable-cabins.github.io/Cuboid-Portable-Cabins-Site/`):
 
 1. In GitHub repository **Settings → Pages**, set **Source** to **GitHub Actions**.
 2. Push to the `main` branch — the workflow builds `cuboid-website`, runs `npm run test:audit`, and publishes `cuboid-website/dist`.
