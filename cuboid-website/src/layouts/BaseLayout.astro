@@ -15,6 +15,10 @@ const {
   description = "Manufacturer of heavy-duty portable cabins, site offices, bunkhouses, security guard cabins, and sanitary toilet units in India.",
   activePage = "home"
 } = Astro.props;
+
+const siteOrigin = Astro.site ?? new URL('https://www.cuboidportablecabins.com');
+const canonicalUrl = new URL(Astro.url.pathname, siteOrigin).href;
+const ogImageUrl = new URL(withBase('/images/showcase/cuboid-standard-office-cabin-white.jpg'), siteOrigin).href;
 ---
 
 <!DOCTYPE html>
@@ -25,6 +29,7 @@ const {
   <title>{title}</title>
   <meta name="description" content={description}>
   <meta name="robots" content="index, follow">
+  <link rel="canonical" href={canonicalUrl}>
   <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg?v=2')}>
   <link rel="icon" type="image/png" sizes="32x32" href={withBase('/favicon-32x32.png?v=2')}>
   <link rel="shortcut icon" href={withBase('/favicon.ico?v=2')}>
@@ -32,9 +37,12 @@ const {
   <meta name="theme-color" content="#14223B">
 
   <!-- Open Graph -->
+  <meta property="og:site_name" content="Cuboid Portable Cabins">
   <meta property="og:title" content={title}>
   <meta property="og:description" content={description}>
   <meta property="og:type" content="website">
+  <meta property="og:url" content={canonicalUrl}>
+  <meta property="og:image" content={ogImageUrl}>
 
   <!-- Google Fonts: Inter, Outfit & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
