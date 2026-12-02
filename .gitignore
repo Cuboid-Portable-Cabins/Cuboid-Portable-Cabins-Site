@@ -1,0 +1,24 @@
+# Build outputs & archives
+dist/
+cuboid-website/dist/
+cuboid-website/.astro/
+*.zip
+
+# Dependencies
+node_modules/
+cuboid-website/node_modules/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Environment & OS files
+.env
+.env.*
+.DS_Store
+Thumbs.db
+
+# IDE folders
+.idea/

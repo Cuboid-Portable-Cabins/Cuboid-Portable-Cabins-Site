@@ -1,0 +1,388 @@
+---
+interface Props {
+  type?: 'image' | 'video' | 'gallery';
+  src?: string;
+  videoSrc?: string;
+  poster?: string;
+  aspectRatio?: '16/9' | '16/10' | '4/3' | '1/1' | '21/9' | string;
+  dimensionsLabel?: string;
+  modelCode?: string;
+  caption?: string;
+  className?: string;
+  alt?: string;
+}
+
+const {
+  type = 'image',
+  src = '',
+  videoSrc = '',
+  poster = '',
+  aspectRatio = '16/9',
+  dimensionsLabel = "20' L × 10' W × 8.5' H",
+  modelCode = "CP-CABIN",
+  caption = "Architectural Schematics & Photos",
+  className = "",
+  alt = ""
+} = Astro.props;
+
+const hasImage = (type === 'image' || type === 'gallery') && Boolean(src);
+const hasVideo = type === 'video' && Boolean(videoSrc || src);
+const resolvedVideoSrc = videoSrc || (type === 'video' ? src : '');
+---
+
+<div class={`schematic-media-frame ${className} ${hasImage ? 'has-media-img' : ''} ${hasVideo ? 'has-media-video' : ''}`} style={`aspect-ratio: ${aspectRatio};`}>
+  {hasImage ? (
+    <div class="real-image-container">
+      <img
+        src={src}
+        alt={alt || caption || `${modelCode} — Cuboid Portable Cabins`}
+        class="real-media-img"
+        loading="lazy"
+        decoding="async"
+      />
+      <div class="media-overlay-gradient"></div>
+      
+      <!-- Architectural Corner Crosshairs -->
+      <div class="corner-crosshair top-left">+</div>
+      <div class="corner-crosshair top-right">+</div>
+      <div class="corner-crosshair bottom-left">+</div>
+      <div class="corner-crosshair bottom-right">+</div>
+
+      <!-- Top Meta Tag -->
+      <div class="media-meta-tag">
+        <span class="media-code-badge">{modelCode}</span>
+        {dimensionsLabel && <span class="media-dim-badge">{dimensionsLabel}</span>}
+      </div>
+
+      <!-- Bottom Verified Badge -->
+      <div class="schematic-status-pill verified">
+        <span class="schematic-dot live"></span>
+        <span>ON-SITE INSTALLATION</span>
+      </div>
+    </div>
+  ) : hasVideo ? (
+    <div class="real-video-container">
+      <video
+        src={resolvedVideoSrc}
+        poster={poster || undefined}
+        controls
+        preload="metadata"
+        playsinline
+        class="real-media-video"
+      ></video>
+      <div class="video-watermark-tag">
+        <span class="media-code-badge">{modelCode}</span>
+        <span class="schematic-dot live"></span>
+        <span>4K FACTORY / SITE TOUR</span>
+      </div>
+    </div>
+  ) : (
+    <!-- Blueprint Grid Backdrop -->
+    <div class="blueprint-grid"></div>
+    
+    <!-- Architectural Corner Crosshairs -->
+    <div class="corner-crosshair top-left">+</div>
+    <div class="corner-crosshair top-right">+</div>
+    <div class="corner-crosshair bottom-left">+</div>
+    <div class="corner-crosshair bottom-right">+</div>
+
+    <!-- Center Schematic Graphic -->
+    <div class="schematic-center-content">
+      {type === 'video' ? (
+        <div class="media-type-icon video-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="icon-svg">
+            <polygon points="5 3 19 12 5 21 5 3"></polygon>
+          </svg>
+        </div>
+      ) : (
+        <div class="media-type-icon cabin-icon">
+          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8" class="icon-svg-lg">
+            <!-- Isometric Box Representation -->
+            <polygon points="32 8 56 20 32 32 8 20" stroke="currentColor" fill="rgba(70, 116, 159, 0.12)" />
+            <polygon points="8 20 32 32 32 56 8 44" stroke="currentColor" fill="rgba(20, 34, 59, 0.25)" />
+            <polygon points="56 20 32 32 32 56 56 44" stroke="currentColor" fill="rgba(30, 67, 106, 0.35)" />
+            <!-- Window Cutout -->
+            <line x1="38" y1="29" x2="50" y2="23" stroke="#60A5FA" stroke-width="1.5" />
+            <line x1="38" y1="38" x2="50" y2="32" stroke="#60A5FA" stroke-width="1.5" />
+            <!-- Door Cutout -->
+            <line x1="16" y1="27" x2="24" y2="31" stroke="#93C5FD" stroke-width="1.5" />
+            <line x1="16" y1="45" x2="24" y2="49" stroke="#93C5FD" stroke-width="1.5" />
+          </svg>
+        </div>
+      )}
+
+      <div class="schematic-badge-bar">
+        <span class="schematic-badge">{modelCode}</span>
+        <span class="schematic-badge-dim">{dimensionsLabel}</span>
+      </div>
+
+      <div class="schematic-label">
+        {type === 'video' ? '4K Video Tour Slot' : 'Elevation Schematic'}
+      </div>
+      
+      <div class="schematic-subtext">{caption}</div>
+    </div>
+
+    <!-- Status indicator overlay -->
+    <div class="schematic-status-pill">
+      <span class="schematic-dot"></span>
+      <span>{type === 'video' ? 'VIDEO SLOT READY' : 'SPEC READY'}</span>
+    </div>
+  )}
+</div>
+
+<style>
+  .schematic-media-frame {
+    position: relative;
+    width: 100%;
+    background: #0D1424;
+    border: 1px solid rgba(70, 116, 159, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    color: #94A3B8;
+  }
+
+  .real-image-container,
+  .real-video-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #000;
+    overflow: hidden;
+  }
+
+  .real-media-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    transition: transform 0.4s ease;
+  }
+
+  .schematic-media-frame:hover .real-media-img {
+    transform: scale(1.03);
+  }
+
+  .real-media-video {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: #000;
+    outline: none;
+  }
+
+  .media-overlay-gradient {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      rgba(11, 15, 25, 0.4) 0%,
+      transparent 35%,
+      transparent 65%,
+      rgba(11, 15, 25, 0.7) 100%
+    );
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .media-meta-tag {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    pointer-events: none;
+  }
+
+  .media-code-badge {
+    background: #1E436A;
+    color: #93C5FD;
+    padding: 3px 8px;
+    font-family: var(--font-family-mono, monospace);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+
+  .media-dim-badge {
+    background: rgba(11, 15, 25, 0.85);
+    color: #F8FAFC;
+    padding: 3px 8px;
+    font-family: var(--font-family-mono, monospace);
+    font-size: 11px;
+    font-weight: 600;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+  }
+
+  .video-watermark-tag {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(11, 15, 25, 0.85);
+    padding: 3px 8px;
+    border: 1px solid rgba(70, 116, 159, 0.4);
+    font-family: var(--font-family-mono, monospace);
+    font-size: 10px;
+    color: #94A3B8;
+    pointer-events: none;
+  }
+
+  .blueprint-grid {
+    position: absolute;
+    inset: 0;
+    background-image: 
+      linear-gradient(to right, rgba(70, 116, 159, 0.12) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(70, 116, 159, 0.12) 1px, transparent 1px);
+    background-size: 24px 24px;
+    pointer-events: none;
+  }
+
+  .corner-crosshair {
+    position: absolute;
+    font-family: var(--font-family-mono, monospace);
+    font-size: 16px;
+    font-weight: 700;
+    color: rgba(96, 165, 250, 0.6);
+    line-height: 1;
+    pointer-events: none;
+    z-index: 4;
+  }
+
+  .corner-crosshair.top-left { top: 8px; left: 8px; }
+  .corner-crosshair.top-right { top: 8px; right: 8px; }
+  .corner-crosshair.bottom-left { bottom: 8px; left: 8px; }
+  .corner-crosshair.bottom-right { bottom: 8px; right: 8px; }
+
+  .schematic-center-content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 1.5rem;
+    gap: 0.6rem;
+  }
+
+  .media-type-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #60A5FA;
+    transition: transform 0.3s ease;
+  }
+
+  .schematic-media-frame:hover .media-type-icon {
+    transform: scale(1.05);
+  }
+
+  .video-icon {
+    width: 56px;
+    height: 56px;
+    border: 2px solid rgba(96, 165, 250, 0.4);
+    background: rgba(30, 67, 106, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .video-icon .icon-svg {
+    width: 24px;
+    height: 24px;
+    margin-left: 3px;
+    fill: rgba(96, 165, 250, 0.2);
+  }
+
+  .icon-svg-lg {
+    width: 68px;
+    height: 68px;
+  }
+
+  .schematic-badge-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 4px;
+  }
+
+  .schematic-badge {
+    background: #1E436A;
+    color: #93C5FD;
+    padding: 2px 8px;
+    font-family: var(--font-family-mono, monospace);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+
+  .schematic-badge-dim {
+    background: rgba(255, 255, 255, 0.08);
+    color: #CBD5E1;
+    padding: 2px 8px;
+    font-family: var(--font-family-mono, monospace);
+    font-size: 11px;
+    font-weight: 500;
+  }
+
+  .schematic-label {
+    font-family: var(--font-family-display, sans-serif);
+    font-size: 14px;
+    font-weight: 700;
+    color: #F8FAFC;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+
+  .schematic-subtext {
+    font-size: 11.5px;
+    color: #64748B;
+    max-width: 320px;
+  }
+
+  .schematic-status-pill {
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(11, 15, 25, 0.85);
+    border: 1px solid rgba(70, 116, 159, 0.3);
+    padding: 4px 8px;
+    font-family: var(--font-family-mono, monospace);
+    font-size: 9.5px;
+    color: #94A3B8;
+    letter-spacing: 0.05em;
+  }
+
+  .schematic-status-pill.verified {
+    border-color: rgba(16, 185, 129, 0.4);
+    color: #6EE7B7;
+  }
+
+  .schematic-dot {
+    width: 6px;
+    height: 6px;
+    background: #F59E0B;
+  }
+
+  .schematic-dot.live {
+    background: #10B981;
+    box-shadow: 0 0 6px #10B981;
+  }
+</style>

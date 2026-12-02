@@ -1,0 +1,1624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cuboid Portable Cabins — Brand Guidelines & Identity Deck</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  
+  <!-- GSAP Animation Engine -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+  <style>
+    :root {
+      --brand-navy: #14223B;
+      --brand-blue-light: #46749F;
+      --brand-cta: #1E436A;
+      --astro-space: #0B0F19;
+      --astro-surface: #111827;
+      --astro-card: rgba(20, 34, 59, 0.45);
+      --astro-border: rgba(70, 116, 159, 0.25);
+      --astro-border-hover: rgba(96, 165, 250, 0.6);
+      --astro-glow: rgba(70, 116, 159, 0.15);
+      --text-main: #F8FAFC;
+      --text-muted: #94A3B8;
+      --font-display: 'Outfit', -apple-system, sans-serif;
+      --font-body: 'Inter', -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      border-radius: 0 !important; /* Cuboid Sharp Modular Geometry — 90° Precision Angles & Zero Curves */
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--astro-space);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      background-image: 
+        radial-gradient(at 0% 0%, rgba(30, 67, 106, 0.35) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(70, 116, 159, 0.2) 0px, transparent 50%),
+        radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 32px 32px;
+    }
+
+    /* TOP ASTRO CONTROL BAR */
+    .astro-nav {
+      background: rgba(11, 15, 25, 0.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--astro-border);
+      padding: 12px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .brand-cluster {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .astro-badge {
+      background: linear-gradient(135deg, #46749F 0%, #14223B 100%);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #FFFFFF;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 13px;
+      padding: 4px 12px;
+      border-radius: 0;
+      letter-spacing: 1.5px;
+      box-shadow: 0 0 15px var(--astro-glow);
+    }
+
+    .nav-title-group h2 {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 700;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-title-group span {
+      color: var(--brand-blue-light);
+      font-size: 12px;
+      font-weight: 500;
+      background: rgba(70, 116, 159, 0.15);
+      padding: 2px 8px;
+      border-radius: 0;
+      border: 1px solid rgba(70, 116, 159, 0.3);
+    }
+
+    .deck-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .astro-btn {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--astro-border);
+      color: var(--text-main);
+      padding: 8px 16px;
+      border-radius: 0;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      text-decoration: none;
+    }
+
+    .astro-btn:hover {
+      background: rgba(70, 116, 159, 0.25);
+      border-color: var(--astro-border-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 16px var(--astro-glow);
+    }
+
+    .astro-btn.primary {
+      background: linear-gradient(135deg, #1E436A 0%, #46749F 100%);
+      border-color: rgba(255, 255, 255, 0.3);
+      color: #FFFFFF;
+    }
+
+    .astro-btn.download-btn {
+      background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+      border-color: rgba(255, 255, 255, 0.3);
+      color: #FFFFFF;
+    }
+
+    .progress-track {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 8.33%;
+      background: linear-gradient(90deg, #46749F, #60A5FA);
+      box-shadow: 0 0 10px #60A5FA;
+      transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* PRESENTATION CANVAS & STAGE */
+    .stage {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+      perspective: 1200px;
+    }
+
+    .slide-viewport {
+      width: 100%;
+      max-width: 1180px;
+      aspect-ratio: 16 / 9;
+      background: rgba(17, 24, 39, 0.7);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--astro-border);
+      border-radius: 0;
+      box-shadow: 
+        0 30px 80px rgba(0, 0, 0, 0.7),
+        0 0 0 1px rgba(255, 255, 255, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* SLIDE HEADER */
+    .slide-banner {
+      padding: 20px 40px;
+      background: linear-gradient(90deg, rgba(20, 34, 59, 0.8) 0%, rgba(11, 15, 25, 0.5) 100%);
+      border-bottom: 1px solid var(--astro-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .slide-num-pill {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: #60A5FA;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .slide-heading {
+      font-family: var(--font-display);
+      font-size: 26px;
+      font-weight: 800;
+      color: #FFFFFF;
+      letter-spacing: -0.5px;
+    }
+
+    .slide-content-area {
+      flex: 1;
+      padding: 36px 44px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+    }
+
+    /* SLIDE COMPONENTS */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .glass-card {
+      background: var(--astro-card);
+      border: 1px solid var(--astro-border);
+      border-radius: 0;
+      padding: 24px;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.3s, transform 0.3s;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .glass-card:hover {
+      border-color: var(--astro-border-hover);
+      box-shadow: 0 8px 30px var(--astro-glow);
+    }
+
+    .card-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 0;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 14px;
+      background: rgba(70, 116, 159, 0.2);
+      color: #60A5FA;
+      border: 1px solid rgba(70, 116, 159, 0.3);
+    }
+
+    .glass-card h3 {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 700;
+      color: #FFFFFF;
+      margin-bottom: 10px;
+    }
+
+    .glass-card p {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* COVER SLIDE */
+    .cover-container {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 40px 60px;
+      position: relative;
+    }
+
+    .cover-hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(70, 116, 159, 0.2);
+      border: 1px solid var(--astro-border);
+      padding: 6px 14px;
+      border-radius: 0;
+      font-size: 12px;
+      font-weight: 600;
+      color: #60A5FA;
+      margin-bottom: 20px;
+      width: fit-content;
+    }
+
+    .cover-title {
+      font-family: var(--font-display);
+      font-size: 44px;
+      font-weight: 900;
+      line-height: 1.15;
+      color: #FFFFFF;
+      margin-bottom: 16px;
+      letter-spacing: -1px;
+    }
+
+    .cover-title span {
+      background: linear-gradient(135deg, #60A5FA 0%, #93C5FD 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .cover-sub {
+      font-size: 18px;
+      color: var(--text-muted);
+      max-width: 720px;
+      line-height: 1.6;
+      margin-bottom: 36px;
+    }
+
+    .cover-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      padding-top: 24px;
+      border-top: 1px solid var(--astro-border);
+    }
+
+    .meta-box span {
+      display: block;
+      font-size: 11px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      letter-spacing: 1px;
+      margin-bottom: 4px;
+    }
+
+    .meta-box strong {
+      font-size: 13px;
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    /* LOGO SHOWCASE SLIDE */
+    .logo-frame {
+      border-radius: 0;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      border: 1px solid var(--astro-border);
+      min-height: 190px;
+      transition: all 0.3s;
+    }
+
+    .logo-frame.white-bg {
+      background: #FFFFFF;
+    }
+
+    .logo-frame.dark-bg {
+      background: transparent;
+      border-color: rgba(96, 165, 250, 0.35);
+      background-image: radial-gradient(rgba(70, 116, 159, 0.15) 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
+
+    .logo-frame img {
+      max-height: 100px;
+      max-width: 85%;
+      object-fit: contain;
+      margin-bottom: 12px;
+      filter: drop-shadow(0 4px 10px rgba(0,0,0,0.1));
+    }
+
+    .logo-tag {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 0;
+    }
+
+    /* COLOR SWATCH CARD WITH CLICK-TO-COPY */
+    .swatch-box {
+      border-radius: 0;
+      overflow: hidden;
+      border: 1px solid var(--astro-border);
+      background: rgba(17, 24, 39, 0.6);
+      cursor: pointer;
+      transition: all 0.25s;
+      position: relative;
+    }
+
+    .swatch-box:hover {
+      transform: translateY(-3px);
+      border-color: #60A5FA;
+      box-shadow: 0 8px 24px var(--astro-glow);
+    }
+
+    .swatch-preview {
+      height: 75px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    .swatch-body {
+      padding: 12px;
+    }
+
+    .swatch-name {
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      color: #FFFFFF;
+      margin-bottom: 2px;
+    }
+
+    .swatch-role {
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    /* TOAST NOTIFICATION */
+    .copy-toast {
+      position: fixed;
+      bottom: 70px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: #10B981;
+      color: #FFFFFF;
+      padding: 8px 18px;
+      border-radius: 0;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 2000;
+      box-shadow: 0 4px 20px rgba(16, 185, 129, 0.4);
+    }
+
+    /* BOTTOM NAV DOCK */
+    .astro-dock {
+      background: rgba(11, 15, 25, 0.9);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--astro-border);
+      padding: 10px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .dock-keys {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .dock-keys kbd {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 2px 6px;
+      border-radius: 0;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: #FFFFFF;
+    }
+
+    /* SLIDE VISIBILITY */
+    .slide-pane {
+      display: none;
+      height: 100%;
+      flex-direction: column;
+    }
+
+    .slide-pane.active {
+      display: flex;
+    }
+
+    /* =========================================================
+       COMPREHENSIVE MOBILE RESPONSIVENESS (PHONES & TABLETS)
+       ========================================================= */
+    @media (max-width: 992px) {
+      .grid-3 {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+      }
+      .grid-4 {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+      }
+      .cover-meta-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+      }
+      .stage {
+        padding: 24px 16px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      /* TOP NAVIGATION BAR */
+      .astro-nav {
+        padding: 10px 14px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+      }
+
+      .brand-cluster {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+      }
+
+      .astro-badge {
+        font-size: 11px;
+        padding: 3px 8px;
+      }
+
+      .nav-title-group h2 {
+        font-size: 13px;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      .nav-title-group span {
+        font-size: 10.5px;
+        padding: 1px 6px;
+      }
+
+      .deck-actions {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+        width: 100%;
+        padding-bottom: 2px;
+      }
+
+      .deck-actions .astro-btn {
+        padding: 7px 9px;
+        font-size: 11px;
+        white-space: nowrap;
+        flex: 1;
+        justify-content: center;
+      }
+
+      #slideNumber {
+        min-width: 60px !important;
+        font-size: 11px !important;
+      }
+
+      
+
+      /* STAGE & SLIDE VIEWPORT */
+      .stage {
+        padding: 8px 6px;
+        perspective: none;
+        align-items: flex-start;
+      }
+
+      .slide-viewport {
+        aspect-ratio: auto; /* Allow flexible natural vertical height on mobile screens */
+        min-height: calc(100vh - 160px);
+        max-width: 100%;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      }
+
+      .slide-banner {
+        padding: 12px 14px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+      }
+
+      .slide-num-pill {
+        font-size: 10px;
+        margin-bottom: 2px;
+      }
+
+      .slide-heading {
+        font-size: 17px;
+        line-height: 1.25;
+        letter-spacing: -0.3px;
+      }
+
+      .slide-content-area {
+        padding: 14px 12px;
+        justify-content: flex-start;
+        overflow-y: auto;
+        gap: 12px;
+      }
+
+      /* COMPONENT GRIDS */
+      .grid-2,
+      .grid-3,
+      .grid-4 {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .glass-card {
+        padding: 16px 14px;
+      }
+
+      .glass-card h3 {
+        font-size: 16px;
+        margin-bottom: 6px;
+      }
+
+      .glass-card p {
+        font-size: 13px;
+        line-height: 1.5;
+      }
+
+      /* COVER SLIDE MOBILE */
+      .cover-container {
+        padding: 24px 16px;
+      }
+
+      .cover-hero-tag {
+        font-size: 10.5px;
+        padding: 4px 10px;
+        margin-bottom: 14px;
+        flex-wrap: wrap;
+      }
+
+      .cover-container img {
+        height: 48px !important;
+        margin-bottom: 16px !important;
+      }
+
+      .cover-title {
+        font-size: 22px;
+        line-height: 1.2;
+        margin-bottom: 12px;
+      }
+
+      .cover-sub {
+        font-size: 13px;
+        line-height: 1.5;
+        margin-bottom: 20px;
+      }
+
+      .cover-meta-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        padding-top: 14px;
+      }
+
+      .meta-box span {
+        font-size: 9.5px;
+      }
+
+      .meta-box strong {
+        font-size: 11.5px;
+      }
+
+      /* LOGO FRAMES MOBILE */
+      .logo-frame {
+        min-height: 140px;
+        padding: 14px;
+      }
+
+      .logo-frame img {
+        max-height: 70px;
+      }
+
+      /* SWATCHES MOBILE */
+      .swatch-box .swatch-preview {
+        height: 48px;
+        font-size: 12px;
+      }
+
+      .swatch-body {
+        padding: 8px 10px;
+      }
+
+      .swatch-name {
+        font-size: 12px;
+      }
+
+      .swatch-role {
+        font-size: 10px;
+      }
+
+      /* BOTTOM DOCK */
+      .astro-dock {
+        padding: 8px 12px;
+        flex-direction: column;
+        gap: 4px;
+        font-size: 11px;
+        text-align: center;
+      }
+
+      .dock-keys {
+        display: none; /* Hide desktop keyboard hints on touch devices */
+      }
+    }
+
+    @media (max-width: 480px) {
+      .cover-meta-grid {
+        grid-template-columns: 1fr;
+      }
+      .brand-cluster .nav-title-group span {
+        display: none; /* Keep header super crisp and clean on smaller phones */
+      }
+    }
+  
+    /* Astro Slide Select Dropdown */
+    .astro-select {
+      background: rgba(15, 23, 42, 0.90);
+      border: 1px solid var(--astro-border);
+      color: #F8FAFC;
+      font-family: var(--font-body);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 0;
+      cursor: pointer;
+      outline: none;
+      transition: all 0.2s;
+    }
+    .astro-select:hover, .astro-select:focus {
+      border-color: #60A5FA;
+      box-shadow: 0 0 12px rgba(96, 165, 250, 0.35);
+      background: rgba(30, 67, 106, 0.85);
+    }
+    .astro-select option {
+      background: #0B0F19;
+      color: #FFFFFF;
+      padding: 6px;
+    }
+
+    /* Print Stylesheet for High-Res Presentation PDF Export */
+    @media print {
+      body {
+        background: #FFFFFF !important;
+        color: #14223B !important;
+        background-image: none !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .astro-nav, .progress-track, .deck-actions, .astro-dock, .copy-toast {
+        display: none !important;
+      }
+      .stage {
+        padding: 0 !important;
+        display: block !important;
+        perspective: none !important;
+      }
+      .slide-viewport {
+        max-width: 100% !important;
+        box-shadow: none !important;
+        border: none !important;
+        background: transparent !important;
+      }
+      .slide-pane {
+        display: block !important;
+        position: relative !important;
+        opacity: 1 !important;
+        transform: none !important;
+        page-break-after: always !important;
+        break-after: page !important;
+        min-height: 95vh !important;
+        border: 1px solid #CBD5E1 !important;
+        margin-bottom: 24px !important;
+        background: #F8FAFC !important;
+        color: #1E293B !important;
+      }
+      .slide-banner {
+        background: #14223B !important;
+        color: #FFFFFF !important;
+      }
+      .slide-heading {
+        color: #FFFFFF !important;
+      }
+      .glass-card {
+        background: #FFFFFF !important;
+        border: 1px solid #CBD5E1 !important;
+        color: #1E293B !important;
+        box-shadow: none !important;
+      }
+      .glass-card h3 {
+        color: #14223B !important;
+      }
+      .glass-card p {
+        color: #475569 !important;
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- ASTRO TOPBAR WITH GSAP CONTROLS -->
+  <header class="astro-nav">
+    <div class="brand-cluster">
+      <div class="astro-badge">CUBOID</div>
+      <div class="nav-title-group">
+        <h2>Brand Identity & Guidelines <span>Astro GSAP Edition</span></h2>
+      </div>
+    </div>
+
+    <div class="deck-actions">
+      <!-- Quick Slide Selector Dropdown -->
+      <select id="slideSelect" onchange="showSlide(parseInt(this.value), 1)" class="astro-select" title="Jump to Slide" aria-label="Jump to Slide">
+        <option value="1">01 · Cover &amp; Project Info</option>
+        <option value="2">02 · Brand Mission &amp; Pillars</option>
+        <option value="3">03 · Official Logo Variations</option>
+        <option value="4">04 · Logo Anatomy &amp; Clear Space</option>
+        <option value="5">05 · Logo Misuse Rules</option>
+        <option value="6">06 · Brand Color System</option>
+        <option value="7">07 · Light Theme Specification</option>
+        <option value="8">08 · Dark Theme Specification</option>
+        <option value="9">09 · Typography Scale &amp; Fonts</option>
+        <option value="10">10 · Component Architecture &amp; UI</option>
+        <option value="11">11 · Photography &amp; 3D Standards</option>
+        <option value="12">12 · Brand Governance &amp; Compliance</option>
+      </select>
+
+      <button class="astro-btn" onclick="prevSlide()" title="Previous Slide (← / PageUp)">◀ Prev</button>
+      <div style="font-family: var(--font-mono); font-size: 13px; font-weight: 700; color: #60A5FA; min-width: 80px; text-align: center; letter-spacing: 0.5px;" id="slideNumber">01 / 12</div>
+      <button class="astro-btn primary" onclick="nextSlide()" title="Next Slide (→ / Space)">Next ▶</button>
+      <button class="astro-btn" onclick="toggleFullScreen()" title="Toggle Fullscreen (F)">⛶ Fullscreen</button>
+      <a href="./Cuboid_Portable_Cabins_Brand_Guidelines.pptx" download class="astro-btn download-btn" title="Download PowerPoint Presentation Deck">
+        📥 PPTX Deck (1.0 MB)
+      </a>
+    </div><div class="progress-track">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+  </header>
+
+  <!-- STAGE VIEWPORT -->
+  <main class="stage">
+    <div class="slide-viewport" id="viewportCard">
+
+      <!-- ================= SLIDE 1: COVER ================= -->
+      <section class="slide-pane active" id="slide-1">
+        <div class="cover-container">
+          <div class="cover-hero-tag"><span>✨ Corporate Identity System</span> • <span>Brand Manual v2.4</span></div>
+          <img src="../logos/cuboid-logo-horizontal-dark.png" alt="Cuboid Portable Cabins" style="height: 72px; width: fit-content; margin-bottom: 24px; filter: drop-shadow(0 0 28px rgba(96,165,250,0.65)) drop-shadow(0 4px 16px rgba(70,116,159,0.5));">
+          <h1 class="cover-title">ENGINEERED MODULAR EXCELLENCE.<br><span>BRAND IDENTITY SYSTEM.</span></h1>
+          <p class="cover-sub">
+            A comprehensive creative guidelines manual for Cuboid Portable Cabins. Defining architectural typography, steel-derived color tokens, logo clear zones, and GSAP micro-interactions.
+          </p>
+          <div class="cover-meta-grid">
+            <div class="meta-box">
+              <span>Brand</span>
+              <strong>Cuboid Portable Cabins</strong>
+            </div>
+            <div class="meta-box">
+              <span>Headquarters</span>
+              <strong>Bangalore, India</strong>
+            </div>
+            <div class="meta-box">
+              <span>Document</span>
+              <strong>Brand Identity Manual</strong>
+            </div>
+            <div class="meta-box">
+              <span>Edition</span>
+              <strong>Version 2.4 (2026)</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SLIDE 2: BRAND PILLARS ================= -->
+      <section class="slide-pane" id="slide-2">
+        <div class="slide-banner">
+          <div>
+            <div class="slide-num-pill">01 // Strategic Foundation</div>
+            <div class="slide-heading">Core Brand Values & Engineering Pillars</div>
+          </div>
+        </div>
+        <div class="slide-content-area">
+          <div class="grid-3">
+            <div class="glass-card">
+              <span class="card-badge">Pillar 01</span>
+              <h3>Structural Rigidity</h3>
+              <p>Heavy-duty ISMC channel base frames, anti-corrosive zinc primer, and earthquake-resistant structural welding built for brutal construction environments.</p>
+            </div>
+            <div class="glass-card">
+              <span class="card-badge">Pillar 02</span>
+              <h3>Architectural Modernity</h3>
+              <p>Elevating prefabricated enclosures into luxury site offices, glass-front sales kiosks, and sound-insulated modular meeting suites.</p>
+            </div>
+            <div class="glass-card">
+              <span class="card-badge">Pillar 03</span>
+              <h3>Transparent Agility</h3>
+              <p>Real-time online price estimation, immediate WhatsApp quotation workflows, and guaranteed 7 to 10 day turnkey site dispatch across India.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SLIDE 3: WATERMARK-FREE LOGOS ================= -->
+      <section class="slide-pane" id="slide-3">
+        <div class="slide-banner">
+          <div>
+            <div class="slide-num-pill">02 // Visual Identity</div>
+            <div class="slide-heading">Official Logo Variations (Watermarks Removed)</div>
+          </div>
+        </div>
+        <div class="slide-content-area">
+          <div class="grid-2">
+            <div class="logo-frame white-bg">
+              <img src="../logos/cuboid-logo-horizontal-light.png" alt="Horizontal Light Logo">
+              <span class="logo-tag" style="background: #14223B; color: #FFFFFF;">Horizontal Primary — Light Surface</span>
+            </div>
+            <div class="logo-frame dark-bg">
+              <img src="../logos/cuboid-logo-horizontal-dark.png" alt="Horizontal Dark Logo">
+              <span class="logo-tag" style="background: rgba(255,255,255,0.15); color: #FFFFFF;">Horizontal Reverse — Transparent Dark</span>
+            </div>
+            <div class="logo-frame white-bg">
+              <img src="../logos/cuboid-logo-stacked-light.png" alt="Stacked Light Logo">
+              <span class="logo-tag" style="background: #14223B; color: #FFFFFF;">Stacked Primary — Light Surface</span>
+            </div>
+            <div class="logo-frame dark-bg">
+              <img src="../logos/cuboid-logo-stacked-dark.png" alt="Stacked Dark Logo">
+              <span class="logo-tag" style="background: rgba(255,255,255,0.15); color: #FFFFFF;">Stacked Reverse — Transparent Dark</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SLIDE 4: CLEAR SPACE ================= -->
+      <section class="slide-pane" id="slide-4">
+        <div class="slide-banner">
+          <div>
+            <div class="slide-num-pill">02 // Visual Identity</div>
+            <div class="slide-heading">Clear Space & Minimum Sizing Discipline</div>
+          </div>
+        </div>
+        <div class="slide-content-area">
+          <div class="grid-2" style="align-items: center;">
+            <div class="glass-card">
+              <span class="card-badge">Rule of Clearance</span>
+              <h3 style="margin-bottom: 12px;">The "C" Exclusion Zone</h3>
+              <p style="margin-bottom: 16px;">
+                Always preserve an isolation boundary surrounding the logo equal to the exact vertical height of the capital letter <strong>"C"</strong> in CUBOID. No text, button edges, or imagery may trespass this buffer.
+              </p>
+              <h3 style="margin-bottom: 8px;">Digital Scale Limits</h3>
+              <p style="font-size: 13px;">• Horizontal Master: Min <strong>160px</strong> width on desktop; <strong>120px</strong> on mobile.</p>
+              <p style="font-size: 13px;">• Stacked Variant: Min <strong>100px</strong> width.</p>
+              <p style="font-size: 13px;">• Favicon Icon: Standalone 3D cabin mark at <strong>32×32px</strong>.</p>
+            </div>
+            <div style="background: #FFFFFF; border-radius: 0; padding: 32px; border: 2px dashed #46749F; text-align: center;">
+              <img src="../logos/cuboid-logo-horizontal-light.jpg" alt="Clear Space" style="max-width: 90%; height: auto; margin-bottom: 14px;">
+              <div style="font-family: var(--font-mono); font-size: 12px; font-weight: 700; color: #14223B;">
+                CLEARANCE ZONE = [ HEIGHT OF 'C' ON 4 SIDES ]
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SLIDE 5: LOGO MISUSE ================= -->
+      <section class="slide-pane" id="slide-5">
+        <div class="slide-banner">
+          <div>
+            <div class="slide-num-pill">02 // Visual Identity</div>
+            <div class="slide-heading">Logo Misuse — Strict Negative Guidelines</div>
+          </div>
+        </div>
+        <div class="slide-content-area">
+          <div class="grid-3">
+            <div class="glass-card" style="border-left: 4px solid #EF4444;">
+              <h3 style="color: #F87171;">🚫 No Distortion</h3>
+              <p>Never compress, stretch, or alter the horizontal/vertical aspect ratio. Lock 1:1 scaling.</p>
+            </div>
+            <div class="glass-card" style="border-left: 4px solid #EF4444;">
+              <h3 style="color: #F87171;">🚫 No Hue Alterations</h3>
+              <p>Never apply neon gradients, green tints, or arbitrary colors to the cabin illustration.</p>
+            </div>
+            <div class="glass-card" style="border-left: 4px solid #EF4444;">
+              <h3 style="color: #F87171;">🚫 No Low Contrast</h3>
+              <p>Never place dark navy text over dark backgrounds or white text over pure white canvas.</p>
+            </div>
+            <div class="glass-card" style="border-left: 4px solid #EF4444;">
+              <h3 style="color: #F87171;">🚫 No Heavy Glows</h3>
+              <p>Avoid excessive drop shadows or glow filters that destroy clean structural lines.</p>
+            </div>
+            <div class="glass-card" style="border-left: 4px solid #EF4444;">
+              <h3 style="color: #F87171;">🚫 No Re-typesetting</h3>
+              <p>Never replace 'Portable Cabins' with Arial, Roboto, or custom substitute typefaces.</p>
+            </div>
+            <div class="glass-card" style="border-left: 4px solid #EF4444;">
+              <h3 style="color: #F87171;">🚫 No Separation</h3>
+              <p>Do not decouple the 3D cabin emblem from the wordmark in official master assets.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SLIDE 6: PALETTE DERIVATION ================= -->
+      <section class="slide-pane" id="slide-6">
+        <div class="slide-banner">
+          <div>
+            <div class="slide-num-pill">03 // Color Architecture</div>
+            <div class="slide-heading">Palette Derivation From Physical Materials</div>
+          </div>
+        </div>
+        <div class="slide-content-area">
+          <div class="grid-2" style="align-items: stretch;">
+            <!-- Left: Native Material Color Extraction Matrix (No raster JPG) -->
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+              <div class="swatch-box" onclick="copyColor('#14223B')" style="display: flex; align-items: center; border: 1px solid var(--astro-border); background: rgba(17, 24, 39, 0.7);">
+                <div style="width: 80px; height: 64px; background: #14223B; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-weight: 700; font-size: 11px; color: #FFFFFF; border-right: 1px solid var(--astro-border);">#14223B</div>
+                <div style="padding: 10px 14px; flex: 1;">
+                  <div style="font-family: var(--font-display); font-weight: 700; font-size: 13.5px; color: #FFFFFF;">Primary Brand Navy</div>
+                  <div style="font-size: 11px; color: var(--text-muted);">Extracted from wordmark · Heavy ISMC steel chassis frame</div>
+                </div>
+              </div>
+
+              <div class="swatch-box" onclick="copyColor('#46749F')" style="display: flex; align-items: center; border: 1px solid var(--astro-border); background: rgba(17, 24, 39, 0.7);">
+                <div style="width: 80px; height: 64px; background: #46749F; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-weight: 700; font-size: 11px; color: #FFFFFF; border-right: 1px solid var(--astro-border);">#46749F</div>
+                <div style="padding: 10px 14px; flex: 1;">
+                  <div style="font-family: var(--font-display); font-weight: 700; font-size: 13.5px; color: #FFFFFF;">Window Glass Reflection Blue</div>
+                  <div style="font-size: 11px; color: var(--text-muted);">Extracted from 3D cabin glass · Interactive highlights &amp; borders</div>
+                </div>
+              </div>
+
+              <div class="swatch-box" onclick="copyColor('#1E436A')" style="display: flex; align-items: center; border: 1px solid var(--astro-border); background: rgba(17, 24, 39, 0.7);">
+                <div style="width: 80px; height: 64px; background: #1E436A; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-weight: 700; font-size: 11px; color: #FFFFFF; border-right: 1px solid var(--astro-border);">#1E436A</div>
+                <div style="padding: 10px 14px; flex: 1;">
+                  <div style="font-family: var(--font-display); font-weight: 700; font-size: 13.5px; color: #FFFFFF;">Deep Marine Action Blue</div>
+                  <div style="font-size: 11px; color: var(--text-muted);">Extracted from shadow geometry · Primary CTA &amp; conversion buttons</div>
+                </div>
+              </div>
+
+              <div class="swatch-box" onclick="copyColor('#F4F5F7')" style="display: flex; align-items: center; border: 1px solid var(--astro-border); background: rgba(17, 24, 39, 0.7);">
+                <div style="width: 80px; height: 64px; background: #F4F5F7; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-weight: 700; font-size: 11px; color: #14223B; border-right: 1px solid var(--astro-border);">#F4F5F7</div>
+                <div style="padding: 10px 14px; flex: 1;">
+                  <div style="font-family: var(--font-display); font-weight: 700; font-size: 13.5px; color: #FFFFFF;">Insulated Panel Grey</div>
+                  <div style="font-size: 11px; color: var(--text-muted);">Extracted from PUF sandwich wall cladding · Section background surfaces</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Narrative explanation -->
+            <div class="glass-card" style="display: flex; flex-direction: column; justify-content: center;">
+              <span class="card-badge">Strict Harmonization</span>
+              <h3 style="margin-bottom: 12px;">Physical Material Mapping</h3>
+              <p style="margin-bottom: 12px; font-size: 13px; line-height: 1.5; color: var(--text-muted);">
+                Generic vibrant colors (such as arbitrary orange, red, or purple) are eliminated in favor of colors extracted directly from certified structural materials:
+              </p>
+              <div style="display: flex; flex-direction: column; gap: 8px; font-size: 12.5px;">
+                <p>• <strong style="color: #60A5FA;">Brand Navy (#14223B):</strong> Heavy structural steel channel frame &amp; primary wordmark.</p>
+                <p>• <strong style="color: #60A5FA;">Window Blue (#46749F):</strong> Double-glazed window reflections &amp; glass accents.</p>
+                <p>• <strong style="color: #60A5FA;">Marine CTA (#1E436A):</strong> Focused high-intent conversion action triggers.</p>
+                <p>• <strong style="color: #60A5FA;">Panel Grey (#F4F5F7):</strong> Galvanized insulated sheet cladding surface tone.</p>
+              </div>
+              <div style="margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--astro-border); font-size: 11px; color: var(--text-muted);">
+                💡 Click any swatch on the left to copy its HEX code instantly.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SLIDE 7: LIGHT THEME ================= -->
+      <section class="slide-pane" id="slide-7">
+        <div class="slide-banner">
+          <div>
+            <div class="slide-num-pill">03 // Color Architecture</div>
+            <div class="slide-heading">Light Theme System (Click to Copy HEX)</div>
+          </div>
+        </div>
+        <div class="slide-content-area">
+          <div class="grid-4">
+            <div class="swatch-box" onclick="copyColor('#14223B')">
+              <div class="swatch-preview" style="background: #14223B; color: #FFFFFF;">#14223B</div>
+              <div class="swatch-body">
+                <div class="swatch-name">Brand Navy</div>
+                <div class="swatch-role">Headings & Navbar</div>
+              </div>
+            </div>
+            <div class="swatch-box" onclick="copyColor('#46749F')">
+              <div class="swatch-preview" style="background: #46749F; color: #FFFFFF;">#46749F</div>
+              <div class="swatch-body">
+                <div class="swatch-name">Window Glass Blue</div>
+                <div class="swatch-role">Secondary Buttons & Tabs</div>
+              </div>
+            </div>
+            <div class="swatch-box" onclick="copyColor('#1E436A')">
+              <div class="swatch-preview" style="background: #1E436A; color: #FFFFFF;">#1E436A</div>
+              <div class="swatch-body">
+                <div class="swatch-name">Deep Marine Blue</div>
+                <div class="swatch-role">WhatsApp & Price CTAs</div>
+              </div>
+            </div>
+            <div class="swatch-box" onclick="copyColor('#FFFFFF')">
+              <div class="swatch-preview" style="background: #FFFFFF; color: #14223B;">#FFFFFF</div>
+              <div class="swatch-body">
+                <div class="swatch-name">Canvas White</div>
+                <div class="swatch-role">Page & Card Canvas</div>
+              </div>
+            </div>
+            <div class="swatch-box" onclick="copyColor('#F4F5F7')">
+              <div class="swatch-preview" style="background: #F4F5F7; color: #14223B;">#F4F5F7</div>
+              <div class="swatch-body">
+                <div class="swatch-name">Panel Grey</div>
+                <div class="swatch-role">Alternate Section BG</div>
+              </div>
+            </div>
+            <div class="swatch-box" onclick="copyColor('#E2E8F0')">
+              <div class="swatch-preview" style="background: #E2E8F0; color: #14223B;">#E2E8F0</div>
+              <div class="swatch-body">
+                <div class="swatch-name">Slate Border</div>
+                <div class="swatch-role">Grid Lines & Outlines</div>
+              </div>
+            </div>
+            <div class="swatch-box" onclick="copyColor('#26292C')">
+              <div class="swatch-preview" style="background: #26292C; color: #FFFFFF;">#26292C</div>
+              <div class="swatch-body">
+                <div class="swatch-name">Dark Slate</div>
+                <div class="swatch-role">Standard Body Copy</div>
+              </div>
+            </div>
+            <div class="swatch-box" onclick="copyColor('#64748B')">
+              <div class="swatch-preview" style="background: #64748B; color: #FFFFFF;">#64748B</div>
+              <div class="swatch-body">
+                <div class="swatch-name">Muted Slate</div>
+                <div class="swatch-role">Captions & Disclaimers</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SLIDE 8: DARK THEME ================= -->
+      <section class="slide-pane" id="slide-8">
+        <div class="slide-banner">
+          <div>
+            <div class="slide-num-pill">03 // Color Architecture</div>
+            <div class="slide-heading">Dark Theme System (Premium Industrial Feel)</div>
+          </div>
+        </div>
+        <div class="slide-content-area">
+          <div class="grid-4">
+            <div class="swatch-box" onclick="copyColor('#26292C')">
+              <div class="swatch-preview" style="background: #26292C; color: #FFFFFF;">#26292C</div>
+              <div class="swatch-body">
+                <div class="swatch-name">Dark Canvas</div>
+                <div class="swatch-role">Dark Theme Page BG</div>
+              </div>
+            </div>
+            <div class="swatch-box" onclick="copyColor('#1D1F22')">
+              <div class="swatch-preview" style="background: #1D1F22; color: #FFFFFF;">#1D1F22</div>
+              <div class="swatch-body">
+                <div class="swatch-name">Deep Charcoal</div>
+                <div class="swatch-role">Surfaces & Navbars</div>
+              </div>
+            </div>
+            <div class="swatch-box" onclick="copyColor('#303438')">
+              <div class="swatch-preview" style="background: #303438; color: #FFFFFF;">#303438</div>
+              <div class="swatch-body">
+                <div class="swatch-name">Slate Card</div>
+                <div class="swatch-role">Elevated Product Grids</div>
+              </div>
+            </div>
+            <div class="swatch-box" onclick="copyColor('#46749F')">
+              <div class="swatch-preview" style="background: #46749F; color: #FFFFFF;">#46749F</div>
+              <div class="swatch-body">
+                <div class="swatch-name">Soft Glass Blue</div>
+                <div class="swatch-role">Primary Accent Highlights</div>
+              </div>
+            </div>
+            <div class="swatch-box" onclick="copyColor('#FFFFFF')">
+              <div class="swatch-preview" style="background: #FFFFFF; color: #26292C;">#FFFFFF</div>
+              <div class="swatch-body">
+                <div class="swatch-name">Crisp High White</div>
+                <div class="swatch-role">Headings & High-Contrast CTAs</div>
+              </div>
+            </div>
+            <div class="swatch-box" onclick="copyColor('#F4F5F7')">
+              <div class="swatch-preview" style="background: #F4F5F7; color: #26292C;">#F4F5F7</div>
+              <div class="swatch-body">
+                <div class="swatch-name">Off-White Slate</div>
+                <div class="swatch-role">Readable Body Text</div>
+              </div>
+            </div>
+            <div class="swatch-box" onclick="copyColor('#9CA3AF')">
+              <div class="swatch-preview" style="background: #9CA3AF; color: #26292C;">#9CA3AF</div>
+              <div class="swatch-body">
+                <div class="swatch-name">Cool Grey</div>
+                <div class="swatch-role">Subtitles & Meta Tags</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SLIDE 9: TYPOGRAPHY ================= -->
+      <section class="slide-pane" id="slide-9">
+        <div class="slide-banner">
+          <div>
+            <div class="slide-num-pill">04 // Typography System</div>
+            <div class="slide-heading">Geometric Display & Technical Legibility</div>
+          </div>
+        </div>
+        <div class="slide-content-area">
+          <div class="grid-2">
+            <div class="glass-card">
+              <span class="card-badge">Headings & Display</span>
+              <h3 style="font-size: 26px; font-weight: 800; margin-bottom: 8px;">Outfit Sans-Serif</h3>
+              <p style="margin-bottom: 16px;">Geometric precision reflecting the square corners of portable modular cabins.</p>
+              <div style="display: flex; flex-direction: column; gap: 8px; font-size: 13.5px;">
+                <div><strong style="color: #60A5FA;">Display H1 (42–48px):</strong> Hero Statement Banners</div>
+                <div><strong style="color: #60A5FA;">Section H2 (32–36px):</strong> 'Catalogue of 36 Products'</div>
+                <div><strong style="color: #60A5FA;">Card H3 (20–24px):</strong> Cabin Product Titles</div>
+              </div>
+            </div>
+            <div class="glass-card">
+              <span class="card-badge">Body & Engineering Data</span>
+              <h3 style="font-size: 26px; font-weight: 700; margin-bottom: 8px;">Inter</h3>
+              <p style="margin-bottom: 16px;">Exceptional readability for dimension sheets, electrical specs, and price figures.</p>
+              <div style="display: flex; flex-direction: column; gap: 8px; font-size: 13.5px;">
+                <div><strong style="color: #60A5FA;">Body Standard (14–15px):</strong> Technical Specifications</div>
+                <div><strong style="color: #60A5FA;">Captions (12–13px):</strong> Calculator Disclaimers</div>
+                <div><strong style="color: #60A5FA;">Tabular Figures:</strong> Perfect alignment via <code>tabular-nums</code></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SLIDE 10: UI COMPONENTS ================= -->
+      <section class="slide-pane" id="slide-10">
+        <div class="slide-banner">
+          <div>
+            <div class="slide-num-pill">05 // Design System &amp; UI Components</div>
+            <div class="slide-heading">Component Architecture &amp; Interactive UI System</div>
+          </div>
+        </div>
+        <div class="slide-content-area">
+          <div class="grid-2">
+            <!-- Card 1: Action Buttons & Interactive States -->
+            <div class="glass-card">
+              <span class="card-badge">Action System</span>
+              <h3 style="margin-bottom: 8px;">Button Hierarchy &amp; States</h3>
+              <p style="margin-bottom: 14px; font-size: 13px; color: var(--text-muted);">Standardized interactive tokens engineered for maximum legibility and tactile feedback:</p>
+              <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px;">
+                <button class="astro-btn" style="background: var(--brand-navy); border-color: rgba(255,255,255,0.25); color: #FFFFFF; font-weight: 700; padding: 9px 16px;">
+                  Primary Navy (#14223B)
+                </button>
+                <button class="astro-btn primary" style="background: var(--brand-cta); border-color: #60A5FA; color: #FFFFFF; font-weight: 700; padding: 9px 16px;">
+                  Accent Blue (#1E436A)
+                </button>
+                <button class="astro-btn" style="background: rgba(255,255,255,0.06); border-color: var(--astro-border); color: #F8FAFC; padding: 9px 16px;">
+                  Outline Secondary
+                </button>
+              </div>
+              <div style="font-size: 11.5px; color: var(--text-muted); line-height: 1.5; border-top: 1px solid var(--astro-border); padding-top: 10px;">
+                <strong style="color: #60A5FA;">Hover:</strong> Elevation +2px translateY &amp; glow • <strong style="color: #60A5FA;">Focus:</strong> 2px outline in Window Glass Blue (#46749F)
+              </div>
+            </div>
+
+            <!-- Card 2: 90-degree Modular Geometry -->
+            <div class="glass-card">
+              <span class="card-badge">Structural Tokens</span>
+              <h3 style="margin-bottom: 8px;">90° Sharp Modular Geometry</h3>
+              <p style="margin-bottom: 14px; font-size: 13px; color: var(--text-muted);">True Cuboid modular engineering — zero rounded curves across all structural components:</p>
+              <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 14px;">
+                <div style="background: rgba(15,23,42,0.6); border: 1px solid var(--astro-border); padding: 8px 12px; font-size: 12px; font-family: var(--font-mono); color: #60A5FA;">
+                  --radius-xs: 0px; <span style="color: var(--text-muted); font-size: 10px; display: block;">Tags &amp; Spec Pills</span>
+                </div>
+                <div style="background: rgba(15,23,42,0.6); border: 1px solid var(--astro-border); padding: 8px 12px; font-size: 12px; font-family: var(--font-mono); color: #60A5FA;">
+                  --radius-sm: 0px; <span style="color: var(--text-muted); font-size: 10px; display: block;">Buttons &amp; Inputs</span>
+                </div>
+                <div style="background: rgba(15,23,42,0.6); border: 1px solid var(--astro-border); padding: 8px 12px; font-size: 12px; font-family: var(--font-mono); color: #60A5FA;">
+                  --radius-md: 0px; <span style="color: var(--text-muted); font-size: 10px; display: block;">Cards &amp; Containers</span>
+                </div>
+                <div style="background: rgba(15,23,42,0.6); border: 1px solid var(--astro-border); padding: 8px 12px; font-size: 12px; font-family: var(--font-mono); color: #60A5FA;">
+                  --radius-lg: 0px; <span style="color: var(--text-muted); font-size: 10px; display: block;">Modals &amp; Viewports</span>
+                </div>
+              </div>
+              <div style="font-size: 11.5px; color: var(--text-muted); line-height: 1.5; border-top: 1px solid var(--astro-border); padding-top: 10px;">
+                <strong style="color: #60A5FA;">Architectural Principle:</strong> Reflects the heavy ISMC channel frame and clean steel seams.
+              </div>
+            </div>
+
+            <!-- Card 3: Elevation & Shadows -->
+            <div class="glass-card">
+              <span class="card-badge">Depth &amp; Lighting</span>
+              <h3 style="margin-bottom: 8px;">Elevation &amp; Shadow System</h3>
+              <p style="margin-bottom: 12px; font-size: 13px; color: var(--text-muted);">Multi-layered directional drop shadows avoiding blurry raster smudges:</p>
+              <div style="display: flex; flex-direction: column; gap: 8px; font-size: 12px;">
+                <div style="display: flex; justify-content: space-between; padding: 6px 10px; background: rgba(255,255,255,0.03); border: 1px solid var(--astro-border);">
+                  <strong style="color: #FFFFFF;">--shadow-sm:</strong>
+                  <span style="font-family: var(--font-mono); color: #94A3B8;">0 1px 3px rgba(20, 34, 59, 0.08)</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; padding: 6px 10px; background: rgba(255,255,255,0.03); border: 1px solid var(--astro-border);">
+                  <strong style="color: #FFFFFF;">--shadow-md:</strong>
+                  <span style="font-family: var(--font-mono); color: #94A3B8;">0 4px 12px rgba(20, 34, 59, 0.08)</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; padding: 6px 10px; background: rgba(255,255,255,0.03); border: 1px solid var(--astro-border);">
+                  <strong style="color: #FFFFFF;">--shadow-lg:</strong>
+                  <span style="font-family: var(--font-mono); color: #94A3B8;">0 10px 24px rgba(20, 34, 59, 0.12)</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 4: Specification Tables & Structured Data -->
+            <div class="glass-card">
+              <span class="card-badge">Data Presentation</span>
+              <h3 style="margin-bottom: 8px;">Technical Specification Cards</h3>
+              <p style="margin-bottom: 12px; font-size: 13px; color: var(--text-muted);">Structured zebra-striped presentation for engineering data and quotes:</p>
+              <div style="border: 1px solid var(--astro-border); font-size: 12px; overflow: hidden;">
+                <div style="display: flex; justify-content: space-between; padding: 6px 12px; background: rgba(70,116,159,0.18); border-bottom: 1px solid var(--astro-border); font-weight: 700; color: #FFFFFF;">
+                  <span>Chassis Specification</span>
+                  <span>ISMC-100 Heavy Frame</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; padding: 6px 12px; background: rgba(255,255,255,0.02); border-bottom: 1px solid var(--astro-border); color: #E2E8F0;">
+                  <span>Wall Core Insulation</span>
+                  <span>50mm Rigid PUF Panel</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; padding: 6px 12px; background: rgba(255,255,255,0.05); color: #E2E8F0;">
+                  <span>Electrical Conduits</span>
+                  <span>Concealed FRLS Copper + MCB</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SLIDE 11: 3D PHOTOGRAPHY & VIDEO STANDARDS ================= -->
+      <section class="slide-pane" id="slide-11">
+        <div class="slide-banner">
+          <div>
+            <div class="slide-num-pill">06 // Asset Standards</div>
+            <div class="slide-heading">8K Architectural Imagery & 4K Video Tour Standards</div>
+          </div>
+        </div>
+        <div class="slide-content-area">
+          <div class="grid-4">
+            <div class="glass-card">
+              <span class="card-badge">3D Modeling</span>
+              <h3>Axonometric CAD</h3>
+              <p>3/4 isometric perspective showcasing door clearances, insulated roof slope, and ISMC 100 chassis depth simultaneously.</p>
+            </div>
+            <div class="glass-card">
+              <span class="card-badge">8K Photography</span>
+              <h3>Dusk & Daylight Look</h3>
+              <p>Ultra high-resolution architectural captures showing true-to-life steel primer, reflective double-glazing, and warm LED ambient glow.</p>
+            </div>
+            <div class="glass-card">
+              <span class="card-badge">4K Video Tours</span>
+              <h3>Drone & Walkthrough</h3>
+              <p>Smooth 60FPS cinematic flyovers of manufacturing bays, precision crane corner rigging, and completed executive interiors.</p>
+            </div>
+            <div class="glass-card">
+              <span class="card-badge">Turnkey QA</span>
+              <h3>Interior Detailing</h3>
+              <p>Acoustic wall paneling, waterproof vinyl laminate, concealed FRLS copper wiring tracks, and MCB distribution board documentation.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SLIDE 12: BRAND GOVERNANCE ================= -->
+      <section class="slide-pane" id="slide-12">
+        <div class="slide-banner">
+          <div>
+            <div class="slide-num-pill">07 // Brand Governance</div>
+            <div class="slide-heading">Implementation Guidelines &amp; Governance Checklist</div>
+          </div>
+        </div>
+        <div class="slide-content-area">
+          <div class="grid-2">
+            <div class="glass-card">
+              <span class="card-badge">Digital Standards</span>
+              <h3 style="margin-bottom: 8px;">Digital &amp; Web Ecosystem</h3>
+              <p style="margin-bottom: 8px; font-size: 13px; color: var(--text-muted);">Strict application of Primary Brand Navy #14223B and 90° modular geometry across website, catalog portals, and interactive engines.</p>
+              <p style="font-size: 12px; color: #60A5FA;">• Only transparent PNG assets permitted on dark/tinted backdrops.</p>
+            </div>
+            <div class="glass-card">
+              <span class="card-badge">Physical &amp; Signage</span>
+              <h3 style="margin-bottom: 8px;">Physical &amp; Site Signage</h3>
+              <p style="margin-bottom: 8px; font-size: 13px; color: var(--text-muted);">Cabin exterior metal specification plates, factory yard hoardings, and transport trailer livery must maintain the 'C' exclusion zone.</p>
+              <p style="font-size: 12px; color: #60A5FA;">• High-contrast white or navy typography required on all physical media.</p>
+            </div>
+            <div class="glass-card">
+              <span class="card-badge">Print &amp; Documentation</span>
+              <h3 style="margin-bottom: 8px;">Print Collateral &amp; Blueprints</h3>
+              <p style="margin-bottom: 8px; font-size: 13px; color: var(--text-muted);">Product technical datasheets, CAD dimensional drawings, quotation templates, and formal executive stationery.</p>
+              <p style="font-size: 12px; color: #60A5FA;">• Typography: Outfit for display headings, Inter for technical figures.</p>
+            </div>
+            <div class="glass-card">
+              <span class="card-badge">Asset Governance</span>
+              <h3 style="margin-bottom: 8px;">Brand Asset Management</h3>
+              <p style="margin-bottom: 8px; font-size: 13px; color: var(--text-muted);">Master vector files (.AI, .SVG, .EPS) and high-resolution photography archive.</p>
+              <p style="font-size: 12px; color: #60A5FA;">• Co-branding and custom livery require corporate brand sign-off.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- BOTTOM DOCK -->
+  <footer class="astro-dock">
+    <div class="dock-keys">
+      <span>Navigate: <kbd>◀</kbd> <kbd>▶</kbd> or <kbd>Space</kbd></span>
+      <span>Fullscreen: <kbd>F</kbd></span>
+    </div>
+    <div style="font-family: var(--font-mono); font-size: 12px; color: var(--text-muted);">
+      Cuboid Portable Cabins · Corporate Brand Identity Manual
+    </div>
+  </footer>
+
+  <!-- COPY TOAST -->
+  <div class="copy-toast" id="copyToast">
+    <span>✓</span> Hex code copied to clipboard!
+  </div>
+
+  <!-- GSAP PRESENTATION ENGINE SCRIPT -->
+  <script>
+    let currentSlide = 1;
+    const totalSlides = 12;
+
+    function animateSlideIn(slideElement, direction = 1) {
+      const banner = slideElement.querySelector('.slide-banner, .cover-hero-tag');
+      const heading = slideElement.querySelector('.slide-heading, .cover-title');
+      const cards = slideElement.querySelectorAll('.glass-card, .logo-frame, .swatch-box, .cover-sub, .cover-meta-grid');
+
+      const tl = gsap.timeline();
+      
+      // Card tilt perspective entrance
+      tl.fromTo(slideElement, 
+        { opacity: 0, scale: 0.96, rotateX: direction * 4, transformOrigin: "center center" },
+        { opacity: 1, scale: 1, rotateX: 0, duration: 0.5, ease: "power3.out" }
+      );
+
+      if (banner) {
+        tl.fromTo(banner, { y: -20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "power2.out" }, "-=0.3");
+      }
+
+      if (heading) {
+        tl.fromTo(heading, { y: 15, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power2.out" }, "-=0.25");
+      }
+
+      if (cards.length > 0) {
+        tl.fromTo(cards, 
+          { y: 25, opacity: 0 }, 
+          { y: 0, opacity: 1, stagger: 0.08, duration: 0.45, ease: "power3.out" }, 
+          "-=0.2"
+        );
+      }
+    }
+
+    function showSlide(n, direction = 1) {
+      if (n < 1) n = 1;
+      if (n > totalSlides) n = totalSlides;
+      currentSlide = n;
+
+      for (let i = 1; i <= totalSlides; i++) {
+        const el = document.getElementById('slide-' + i);
+        if (el) {
+          if (i === currentSlide) {
+            el.classList.add('active');
+            animateSlideIn(el, direction);
+          } else {
+            el.classList.remove('active');
+          }
+        }
+      }
+
+      // Update counters & progress
+      const numStr = (currentSlide < 10 ? '0' : '') + currentSlide;
+      document.getElementById('slideNumber').innerText = `${numStr} / ${totalSlides}`;
+      const sel = document.getElementById('slideSelect');
+      if (sel) sel.value = currentSlide;
+      document.getElementById('progressBar').style.width = `${(currentSlide / totalSlides) * 100}%`;
+    }
+
+    function nextSlide() {
+      if (currentSlide < totalSlides) {
+        showSlide(currentSlide + 1, 1);
+      }
+    }
+
+    function prevSlide() {
+      if (currentSlide > 1) {
+        showSlide(currentSlide - 1, -1);
+      }
+    }
+
+    function toggleFullScreen() {
+      const elem = document.getElementById('viewportCard');
+      if (!document.fullscreenElement) {
+        elem.requestFullscreen().catch(err => alert(`Fullscreen error: ${err.message}`));
+      } else {
+        document.exitFullscreen();
+      }
+    }
+
+    // CLICK TO COPY HEX CODES
+    function copyColor(hex) {
+      navigator.clipboard.writeText(hex).then(() => {
+        const toast = document.getElementById('copyToast');
+        toast.innerHTML = `<span>✓</span> Copied ${hex} to clipboard!`;
+        
+        gsap.killTweensOf(toast);
+        gsap.timeline()
+          .to(toast, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(1.7)" })
+          .to(toast, { opacity: 0, y: 30, duration: 0.3, ease: "power2.in", delay: 1.5 });
+      });
+    }
+
+    // 3D TILT EFFECT ON CARDS (DESKTOP ONLY)
+    document.addEventListener('mousemove', (e) => {
+      if (window.innerWidth <= 768) return;
+      const card = document.getElementById('viewportCard');
+      if (!card) return;
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left - rect.width / 2;
+      const y = e.clientY - rect.top - rect.height / 2;
+      
+      const tiltX = (y / rect.height) * -3;
+      const tiltY = (x / rect.width) * 3;
+
+      gsap.to(card, {
+        rotateX: tiltX,
+        rotateY: tiltY,
+        duration: 0.6,
+        ease: "power1.out",
+        transformPerspective: 1000
+      });
+    });
+
+    // TOUCH SWIPE NAVIGATION FOR MOBILE PHONES & TABLETS
+    let touchStartX = 0;
+    let touchEndX = 0;
+    const viewportCard = document.getElementById('viewportCard');
+
+    if (viewportCard) {
+      viewportCard.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+      }, { passive: true });
+
+      viewportCard.addEventListener('touchend', (e) => {
+        touchEndX = e.changedTouches[0].screenX;
+        handleSwipe();
+      }, { passive: true });
+    }
+
+    function handleSwipe() {
+      const swipeDistance = touchEndX - touchStartX;
+      if (swipeDistance < -45) {
+        nextSlide();
+      } else if (swipeDistance > 45) {
+        prevSlide();
+      }
+    }
+
+    // KEYBOARD NAVIGATION
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
+        nextSlide();
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        prevSlide();
+      } else if (e.key === 'f' || e.key === 'F') {
+        toggleFullScreen();
+      }
+    });
+
+    function scrollToTop() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      const activeSlideContent = document.querySelector('.slide-pane.active .slide-content-area');
+      if (activeSlideContent) activeSlideContent.scrollTo({ top: 0, behavior: 'smooth' });
+      const stage = document.querySelector('.stage');
+      if (stage) stage.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Initial load animation
+    window.onload = function() {
+      showSlide(1, 1);
+    };
+  </script>
+
+  </body>
+</html>

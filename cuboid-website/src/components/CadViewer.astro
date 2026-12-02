@@ -1,0 +1,2610 @@
+---
+interface Props {
+  modelName?: string;
+  specsLabel?: string;
+  uniqueId?: string;
+}
+
+const {
+  modelName = "Standard Office Cabin",
+  specsLabel = "20' × 10' × 8.5' (ISMC-100)",
+  uniqueId = "cad-" + Math.random().toString(36).substring(2, 8)
+} = Astro.props;
+---
+
+<div class="cad-panel-root" data-cad-id={uniqueId}>
+  <!-- CAD Top Header HUD -->
+  <div class="cad-header-bar">
+    <div class="cad-pill-main">
+      <span class="cad-live-dot"></span>
+      <span class="cad-pill-title">{modelName}</span>
+      <span class="cad-pill-divider">·</span>
+      <span class="cad-pill-specs">{specsLabel}</span>
+    </div>
+
+    <!-- Quick View Presets Bar: Exterior, Interior, Structure, Exploded -->
+    <div class="cad-view-presets-bar">
+      <button type="button" class="view-preset-btn active" data-preset="exterior" title="Exterior Cladding, Roof Flashing & Lifting Lugs">
+        <span class="preset-icon">🏢</span>
+        <span class="preset-label">Exterior View</span>
+      </button>
+      <button type="button" class="view-preset-btn" data-preset="interior" title="Interior Cutaway: Bedroom, Bathroom Pod & Kitchenette">
+        <span class="preset-icon">🛋️</span>
+        <span class="preset-label">Interior View</span>
+      </button>
+      <button type="button" class="view-preset-btn" data-preset="structure" title="ISMC-100 Chassis, 400mm Joists & ISO Corner Castings">
+        <span class="preset-icon">🦴</span>
+        <span class="preset-label">Structure View</span>
+      </button>
+      <button type="button" class="view-preset-btn" data-preset="exploded" title="Disassembled Multi-Layer Exploded Inspection">
+        <span class="preset-icon">💥</span>
+        <span class="preset-label">Exploded View</span>
+      </button>
+    </div>
+
+    <div class="cad-header-actions">
+      <button type="button" class="cad-pill-action btn-toggle-drawer" title="Open Engineering Specs & Material Inspector">
+        <span class="action-icon">🎛️</span>
+        <span class="action-text">Specs & Materials</span>
+      </button>
+      <div class="cad-pill-hint" title="Drag to Orbit / Rotate 3D Model">
+        <span class="hint-icon">🖱️</span>
+        <span class="hint-text">Orbit</span>
+        <span class="hint-zoom">· Zoom</span>
+        <span class="cad-angle-tag">35° / -15°</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Active View Preset Toast Indicator -->
+  <div class="cad-view-indicator">
+    <span class="indicator-icon">🏢</span>
+    <span class="indicator-text">VIEW: EXTERIOR ENVELOPE</span>
+    <span class="indicator-sub">Corrugated Corten/GI Weatherproofing</span>
+  </div>
+
+  <!-- Perspective Floor Grid (CSS Backdrop) -->
+  <div class="cad-grid-backdrop"></div>
+
+  <!-- WebGL 3D Canvas (Three.js) -->
+  <canvas class="cad-canvas"></canvas>
+
+  <!-- 3D Interactive Hotspot Pins Overlay -->
+  <div class="cad-hotspots-container">
+    <button type="button" class="cad-hotspot-pin" data-hotspot="chassis" style="display: none;" title="Inspect Base Chassis & Joists">
+      <span class="pin-pulse"></span>
+      <span class="pin-core">1</span>
+      <span class="pin-label">ISMC Chassis</span>
+    </button>
+    <button type="button" class="cad-hotspot-pin" data-hotspot="corner_casting" style="display: none;" title="Inspect ISO 1161 Cast Steel Corner Castings">
+      <span class="pin-pulse"></span>
+      <span class="pin-core">2</span>
+      <span class="pin-label">ISO Casting</span>
+    </button>
+    <button type="button" class="cad-hotspot-pin" data-hotspot="insulation" style="display: none;" title="Inspect 50mm PUF Thermal Insulation Core">
+      <span class="pin-pulse"></span>
+      <span class="pin-core">3</span>
+      <span class="pin-label">50mm PUF Core</span>
+    </button>
+    <button type="button" class="cad-hotspot-pin" data-hotspot="cladding" style="display: none;" title="Inspect Corrugated Exterior Skin">
+      <span class="pin-pulse"></span>
+      <span class="pin-core">4</span>
+      <span class="pin-label">Corten Skin</span>
+    </button>
+    <button type="button" class="cad-hotspot-pin" data-hotspot="interior" style="display: none;" title="Inspect Interior Suite, Bed, Bath & Kitchen">
+      <span class="pin-pulse"></span>
+      <span class="pin-core">5</span>
+      <span class="pin-label">Interior Suite</span>
+    </button>
+    <button type="button" class="cad-hotspot-pin" data-hotspot="electrical" style="display: none;" title="Inspect Concealed Conduits & IP55 DB">
+      <span class="pin-pulse"></span>
+      <span class="pin-core">6</span>
+      <span class="pin-label">Conduits / DB</span>
+    </button>
+  </div>
+
+  <!-- Clicked Hotspot Spec Modal/Card -->
+  <div class="cad-hotspot-card" style="display: none;">
+    <div class="card-header">
+      <div class="card-tag">STRUCTURAL SPECIFICATION</div>
+      <button type="button" class="card-close-btn" aria-label="Close specification card">&times;</button>
+    </div>
+    <h4 class="card-title">Base Structural Chassis</h4>
+    <div class="card-badge-row">
+      <span class="card-badge">IS 2062 Grade Steel</span>
+      <span class="card-badge">Anti-Rust Primer</span>
+      <span class="card-badge">Floor Load: 350 kg/m²</span>
+    </div>
+    <p class="card-body">
+      Heavy ISMC 100×50mm structural steel perimeter with intermediate cross-members at 400mm pitch and 8× ISO standard crane hoisting corner castings.
+    </p>
+    <div class="card-specs-table">
+      <div class="cst-row">
+        <span class="cst-key">Material:</span>
+        <span class="cst-val">IS 2062 Grade-A Structural Steel</span>
+      </div>
+      <div class="cst-row">
+        <span class="cst-key">Anti-Corrosion:</span>
+        <span class="cst-val">Zinc Chromate Red Oxide Primer (45µm)</span>
+      </div>
+      <div class="cst-row">
+        <span class="cst-key">Lifting:</span>
+        <span class="cst-val">Cast Steel ISO 1161 Corner Castings</span>
+      </div>
+    </div>
+    <div class="card-footer">
+      <a href="https://wa.me/916363915260?text=Hello%20Cuboid%20Portable%20Cabins,%20I%20am%20inquiring%20about%20structural%20specifications%20for%20this%20model." target="_blank" rel="noopener noreferrer" class="card-wa-btn">
+        <span>Instant WhatsApp Quote</span> &rarr;
+      </a>
+    </div>
+  </div>
+
+  <!-- Right Collapsible Structural & Material Drawer -->
+  <aside class="cad-inspector-drawer" aria-label="Structural & Material Inspector">
+    <div class="drawer-header">
+      <div class="drawer-title-group">
+        <span class="drawer-icon">📐</span>
+        <div>
+          <div class="drawer-title">Engineering Inspector</div>
+          <div class="drawer-subtitle">Material & Structural Specs</div>
+        </div>
+      </div>
+      <button type="button" class="drawer-close-btn" aria-label="Close Inspector">&times;</button>
+    </div>
+
+    <!-- Inspector Tabs: Layers & Views, Materials, Specs Sheet -->
+    <div class="drawer-tabs">
+      <button type="button" class="drawer-tab-btn active" data-dtab="layers">Layers &amp; Views</button>
+      <button type="button" class="drawer-tab-btn" data-dtab="materials">Materials</button>
+      <button type="button" class="drawer-tab-btn" data-dtab="specs">Specs Sheet</button>
+    </div>
+
+    <!-- Tab 1: Layers & Views Content -->
+    <div class="drawer-tab-pane active" data-dpane="layers">
+      <div class="drawer-section">
+        <div class="section-label">VIEW PRESETS</div>
+        <div class="preset-grid-compact">
+          <button type="button" class="preset-card-btn active" data-preset="exterior">
+            <span class="pc-icon">🏢</span>
+            <div class="pc-info">
+              <span class="pc-text">Exterior View</span>
+              <small class="pc-sub">Envelope &amp; Lugs</small>
+            </div>
+          </button>
+          <button type="button" class="preset-card-btn" data-preset="interior">
+            <span class="pc-icon">🛋️</span>
+            <div class="pc-info">
+              <span class="pc-text">Interior View</span>
+              <small class="pc-sub">Suite &amp; Sanitary</small>
+            </div>
+          </button>
+          <button type="button" class="preset-card-btn" data-preset="structure">
+            <span class="pc-icon">🦴</span>
+            <div class="pc-info">
+              <span class="pc-text">Structure View</span>
+              <small class="pc-sub">ISMC Steel Skeleton</small>
+            </div>
+          </button>
+          <button type="button" class="preset-card-btn" data-preset="exploded">
+            <span class="pc-icon">💥</span>
+            <div class="pc-info">
+              <span class="pc-text">Exploded View</span>
+              <small class="pc-sub">Layer Disassembly</small>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <div class="drawer-section">
+        <div class="section-label">STRUCTURAL LAYER PEELER</div>
+        <div class="layer-checkbox-list">
+          <label class="layer-toggle-row">
+            <input type="checkbox" class="layer-chk" data-layer="cladding" checked />
+            <span class="chk-box"></span>
+            <span class="chk-info">
+              <strong class="chk-title">Exterior Cladding</strong>
+              <small class="chk-sub">0.8mm Corrugated Corten/GI Profile</small>
+            </span>
+            <span class="layer-color-dot dot-cladding"></span>
+          </label>
+
+          <label class="layer-toggle-row">
+            <input type="checkbox" class="layer-chk" data-layer="insulation" checked />
+            <span class="chk-box"></span>
+            <span class="chk-info">
+              <strong class="chk-title">Thermal Insulation</strong>
+              <small class="chk-sub">50mm High-Density PUF Core (40kg/m³)</small>
+            </span>
+            <span class="layer-color-dot dot-insulation"></span>
+          </label>
+
+          <label class="layer-toggle-row">
+            <input type="checkbox" class="layer-chk" data-layer="interior" checked />
+            <span class="chk-box"></span>
+            <span class="chk-info">
+              <strong class="chk-title">Interior &amp; Partitions</strong>
+              <small class="chk-sub">Bedroom, Bath Pod, Kitchen &amp; Desk</small>
+            </span>
+            <span class="layer-color-dot dot-interior"></span>
+          </label>
+
+          <label class="layer-toggle-row">
+            <input type="checkbox" class="layer-chk" data-layer="electrical" checked />
+            <span class="chk-box"></span>
+            <span class="chk-info">
+              <strong class="chk-title">Electrical Conduits</strong>
+              <small class="chk-sub">Concealed FRLS Copper &amp; IP55 DB</small>
+            </span>
+            <span class="layer-color-dot dot-electrical"></span>
+          </label>
+
+          <label class="layer-toggle-row">
+            <input type="checkbox" class="layer-chk" data-layer="chassis" checked />
+            <span class="chk-box"></span>
+            <span class="chk-info">
+              <strong class="chk-title">Chassis &amp; Steel Frame</strong>
+              <small class="chk-sub">ISMC-100 Base &amp; ISO Corner Castings</small>
+            </span>
+            <span class="layer-color-dot dot-chassis"></span>
+          </label>
+        </div>
+      </div>
+
+      <div class="drawer-section">
+        <div class="section-header-row">
+          <span class="section-label">EXPLOSION SPREAD</span>
+          <span class="explode-val-badge">0%</span>
+        </div>
+        <div class="slider-wrapper">
+          <input type="range" class="explode-range-slider" min="0" max="100" value="0" step="1" />
+        </div>
+        <div class="slider-ticks">
+          <span>Assembled</span>
+          <span>Disassembled</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab 2: Materials Swatches & Finishes -->
+    <div class="drawer-tab-pane" data-dpane="materials">
+      <div class="drawer-section">
+        <div class="section-label">EXTERIOR CLADDING FINISH</div>
+        <div class="material-swatches-grid">
+          <button type="button" class="swatch-btn active" data-finish="corten" title="Weathering Corten Rust">
+            <span class="swatch-color color-corten"></span>
+            <div class="swatch-info">
+              <span class="swatch-name">Corten Steel</span>
+              <small class="swatch-sub">Self-passivating rust oxide</small>
+            </div>
+          </button>
+          <button type="button" class="swatch-btn" data-finish="navy" title="Industrial Brand Navy">
+            <span class="swatch-color color-navy"></span>
+            <div class="swatch-info">
+              <span class="swatch-name">Brand Navy</span>
+              <small class="swatch-sub">PU Enamel RAL 5011</small>
+            </div>
+          </button>
+          <button type="button" class="swatch-btn" data-finish="white" title="Arctic Off-White">
+            <span class="swatch-color color-white"></span>
+            <div class="swatch-info">
+              <span class="swatch-name">Off-White</span>
+              <small class="swatch-sub">High Solar Albedo</small>
+            </div>
+          </button>
+          <button type="button" class="swatch-btn" data-finish="graphite" title="Matte Graphite Grey">
+            <span class="swatch-color color-graphite"></span>
+            <div class="swatch-info">
+              <span class="swatch-name">Graphite Grey</span>
+              <small class="swatch-sub">Industrial Matte Finish</small>
+            </div>
+          </button>
+          <button type="button" class="swatch-btn" data-finish="olive" title="Military Tactical Olive">
+            <span class="swatch-color color-olive"></span>
+            <div class="swatch-info">
+              <span class="swatch-name">Olive Drab</span>
+              <small class="swatch-sub">Defense / Tactical Spec</small>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <div class="drawer-section">
+        <div class="section-label">INTERIOR FLOORING OPTIONS</div>
+        <div class="flooring-swatches-grid">
+          <button type="button" class="floor-swatch-btn active" data-floor="wood">
+            <span class="fs-swatch fs-wood"></span>
+            <div>
+              <strong class="fs-title">18mm BWR + Teak Vinyl</strong>
+              <small class="fs-sub">Standard corporate office finish</small>
+            </div>
+          </button>
+          <button type="button" class="floor-swatch-btn" data-floor="vinyl">
+            <span class="fs-swatch fs-vinyl"></span>
+            <div>
+              <strong class="fs-title">Commercial Anti-Static Vinyl</strong>
+              <small class="fs-sub">IS 3462 seamless hospital/lab grade</small>
+            </div>
+          </button>
+          <button type="button" class="floor-swatch-btn" data-floor="chequer">
+            <span class="fs-swatch fs-chequer"></span>
+            <div>
+              <strong class="fs-title">2mm Aluminum Chequer Plate</strong>
+              <small class="fs-sub">Heavy industrial washdown spec</small>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <div class="drawer-section">
+        <div class="section-label">THERMAL CORE SPECIFICATION</div>
+        <div class="spec-card-mini">
+          <strong>50mm Injected PUF Foam (Density: 40 kg/m³)</strong>
+          <p>Rigid closed-cell polyurethane foam with thermal conductivity k=0.022 W/m·K and R-value 2.8. Provides up to 45% reduction in air conditioning load and 42 dB sound attenuation.</p>
+        </div>
+      </div>
+
+      <div class="drawer-section">
+        <div class="section-label">WALL LINING &amp; PARTITIONS</div>
+        <div class="spec-card-mini">
+          <strong>9mm Laminated PVC Flush Wall Panels</strong>
+          <p>Class-1 fire retardant (BS 476 Part 7), 100% waterproof and termite proof, seamless tongue-and-groove joint profile with concealed perimeter fixing clips.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab 3: Detailed Technical Specifications Sheet -->
+    <div class="drawer-tab-pane" data-dpane="specs">
+      <div class="drawer-section">
+        <div class="section-label">STRUCTURAL &amp; LOAD CAPACITIES</div>
+        <table class="drawer-specs-table">
+          <tbody>
+            <tr><td>Steel Grade</td><td>IS 2062 Grade A (310 MPa yield)</td></tr>
+            <tr><td>Bottom Chassis</td><td>ISMC 100×50mm / 125×65mm C-Channel</td></tr>
+            <tr><td>Floor Joists</td><td>ISMC 75×40mm @ 400mm c/c pitch</td></tr>
+            <tr><td>Corner Castings</td><td>8× Cast Steel ISO 1161 (10-Ton crane tested)</td></tr>
+            <tr><td>Wall Posts</td><td>100×100×3mm &amp; 50×50×2mm Tubular Steel</td></tr>
+            <tr><td>Floor Load Capacity</td><td>350 kg/sq.m UDL (Heavy server/office rated)</td></tr>
+            <tr><td>Roof Load Capacity</td><td>150 kg/sq.m with 1:50 rain runoff slope</td></tr>
+            <tr><td>Wind Load Resistance</td><td>150 km/h (Cyclone &amp; coastal rated)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="drawer-section">
+        <div class="section-label">THERMAL &amp; ACOUSTIC PERFORMANCE</div>
+        <table class="drawer-specs-table">
+          <tbody>
+            <tr><td>Insulation Core</td><td>50mm Rigid PUF (40 ± 2 kg/cu.m)</td></tr>
+            <tr><td>Thermal Loss</td><td>k = 0.022 W/m·K (U-Value: 0.44 W/m²K)</td></tr>
+            <tr><td>Sound Isolation</td><td>STC 42 dB acoustic transmission loss</td></tr>
+            <tr><td>Fire Performance</td><td>Class-1 Surface Flame Spread (BS 476)</td></tr>
+            <tr><td>Ozone Impact</td><td>Zero ODP &amp; Zero GWP (CFC/HCFC-free)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="drawer-section">
+        <div class="section-label">ELECTRICAL &amp; SERVICES</div>
+        <table class="drawer-specs-table">
+          <tbody>
+            <tr><td>Wiring Spec</td><td>Concealed Multi-Strand FRLS Copper (Polycab)</td></tr>
+            <tr><td>Conduits</td><td>20mm Heavy-Duty Rigid PVC inside PUF Core</td></tr>
+            <tr><td>Distribution Board</td><td>IP55 Weatherproof DB with 32A DP MCB</td></tr>
+            <tr><td>Branch Circuits</td><td>16A AC/Power + 6A Lighting MCBs</td></tr>
+            <tr><td>Earthing</td><td>Dual-point copper grounding terminals</td></tr>
+            <tr><td>Lifespan Rating</td><td>20+ Years Design Life (50+ Relocations)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Quick Spec Footer in Drawer -->
+    <div class="drawer-footer">
+      <div class="drawer-spec-pill">
+        <span>ISO 9001:2015</span> · <span>IS 10748 Steel</span> · <span>Zero Thermal Bridge</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Controls Bar (Bottom HUD) -->
+  <div class="cad-controls-bar">
+    <div class="cad-btn-group main-modes">
+      <button type="button" class="cad-btn active btn-mode-blueprint" title="Switch to Reference Isometric Blueprint Mode">
+        <span class="cad-btn-icon">📐</span>
+        <span>Blueprint</span>
+      </button>
+      <button type="button" class="cad-btn btn-mode-realistic" title="Switch to Textured Photorealistic 3D Model">
+        <span class="cad-btn-icon">🏢</span>
+        <span>Realistic</span>
+      </button>
+      <button type="button" class="cad-btn btn-mode-exploded" title="Explode Structural Layers">
+        <span class="cad-btn-icon">💥</span>
+        <span>Exploded</span>
+      </button>
+    </div>
+
+    <div class="cad-btn-group helper-modes">
+      <button type="button" class="cad-btn btn-hotspots active" title="Toggle 3D Interactive Hotspot Pins">
+        <span class="cad-btn-icon">⦿</span>
+        <span class="btn-text-responsive">Pins</span>
+      </button>
+      <button type="button" class="cad-btn active btn-spin" title="Toggle Auto-Rotation">
+        <span class="cad-btn-icon">🔄</span>
+        <span class="btn-text-responsive">Spin</span>
+      </button>
+      <button type="button" class="cad-btn btn-reset" title="Reset Camera Orientation">
+        <span class="cad-btn-icon">↺</span>
+        <span class="btn-text-responsive">Reset</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  import * as THREE from 'three';
+  import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+
+  interface HotspotData {
+    id: string;
+    pos: THREE.Vector3;
+    cameraTarget: THREE.Vector3;
+    cameraPos: THREE.Vector3;
+    title: string;
+    badges: string[];
+    description: string;
+    table: { key: string; val: string }[];
+    waSubject: string;
+    views: ('exterior' | 'interior' | 'structure' | 'exploded')[];
+  }
+
+  function initThreeCadViewer() {
+    const roots = document.querySelectorAll<HTMLElement>('.cad-panel-root:not([data-cad-initialized="true"])');
+
+    roots.forEach((root) => {
+      root.setAttribute('data-cad-initialized', 'true');
+      const canvas = root.querySelector<HTMLCanvasElement>('.cad-canvas');
+      if (!canvas) return;
+
+      // Container Dimensions
+      const rect = root.getBoundingClientRect();
+      const width = rect.width || 600;
+      const height = rect.height || 400;
+
+      // 1. Scene, Camera & WebGL Renderer
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(36, width / height, 0.1, 100);
+      camera.position.set(16, 12, 22);
+
+      const renderer = new THREE.WebGLRenderer({
+        canvas,
+        antialias: true,
+        alpha: true,
+        powerPreference: 'high-performance'
+      });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(width, height);
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.15;
+
+      // 2. OrbitControls
+      const controls = new OrbitControls(camera, canvas);
+      controls.enableDamping = true;
+      controls.dampingFactor = 0.05;
+      controls.minDistance = 6;
+      controls.maxDistance = 55;
+      controls.maxPolarAngle = Math.PI / 2 + 0.1;
+      controls.target.set(0, 1.2, 0);
+
+      // State
+      let activeMode: 'blueprint' | 'realistic' | 'exploded' = 'blueprint';
+      let activePreset: 'exterior' | 'interior' | 'structure' | 'exploded' = 'exterior';
+      let autoSpin = true;
+      let showHotspots = true;
+      let explodeProgress = 0; // 0 to 1
+      let targetExplode = 0;
+      let activeFinish: 'corten' | 'navy' | 'white' | 'graphite' | 'olive' = 'corten';
+      let activeFloorType: 'wood' | 'vinyl' | 'chequer' = 'wood';
+
+      // Lighting Setup
+      const ambientLight = new THREE.AmbientLight(0xffffff, 0.7);
+      scene.add(ambientLight);
+
+      const mainLight = new THREE.DirectionalLight(0xffffff, 1.35);
+      mainLight.position.set(18, 28, 22);
+      scene.add(mainLight);
+
+      const fillLight = new THREE.DirectionalLight(0x60a5fa, 0.5);
+      fillLight.position.set(-18, 12, -18);
+      scene.add(fillLight);
+
+      // Warm interior ceiling fixture lights
+      const interiorLight1 = new THREE.PointLight(0xffedd5, 1.2, 14);
+      interiorLight1.position.set(-3.5, 3.8, 0);
+      scene.add(interiorLight1);
+
+      const interiorLight2 = new THREE.PointLight(0xffedd5, 1.2, 14);
+      interiorLight2.position.set(3.5, 3.8, 0);
+      scene.add(interiorLight2);
+
+      // 3. Materials System (Blueprint & Realistic PBR)
+      const blueprintLineMat = new THREE.LineBasicMaterial({
+        color: 0x38bdf8,
+        linewidth: 1.5,
+        transparent: true,
+        opacity: 0.95
+      });
+
+      const blueprintWhiteLineMat = new THREE.LineBasicMaterial({
+        color: 0xffffff,
+        linewidth: 1,
+        transparent: true,
+        opacity: 0.85
+      });
+
+      const blueprintFillMat = new THREE.MeshStandardMaterial({
+        color: 0x0b152b,
+        roughness: 0.85,
+        metalness: 0.15,
+        transparent: true,
+        opacity: 0.84
+      });
+
+      const finishColors: Record<string, number> = {
+        corten: 0x8c4021,    // Weathered Rust Corten Steel
+        navy: 0x14223b,      // Industrial Brand Navy
+        white: 0xdde4ec,     // Arctic Off-White
+        graphite: 0x272e39,  // Dark Matte Steel
+        olive: 0x3d4b3c      // Military Tactical Olive
+      };
+
+      const floorColors: Record<string, number> = {
+        wood: 0x7c4f34,      // Warm Teak Deck
+        vinyl: 0x334155,     // Slate Commercial Vinyl
+        chequer: 0x94a3b8    // Industrial Aluminum Chequer Plate
+      };
+
+      const realChassisMat = new THREE.MeshStandardMaterial({
+        color: 0x1a212d,
+        metalness: 0.85,
+        roughness: 0.35
+      });
+
+      const realInsulationMat = new THREE.MeshStandardMaterial({
+        color: 0xfacc15, // Golden cellular PUF foam
+        roughness: 0.92,
+        metalness: 0.05
+      });
+
+      const realCladdingMat = new THREE.MeshStandardMaterial({
+        color: finishColors[activeFinish],
+        metalness: 0.55,
+        roughness: 0.42
+      });
+
+      const realGlassMat = new THREE.MeshStandardMaterial({
+        color: 0x93c5fd,
+        transparent: true,
+        opacity: 0.35,
+        roughness: 0.1,
+        metalness: 0.25
+      });
+
+      const realWoodDeckMat = new THREE.MeshStandardMaterial({
+        color: floorColors[activeFloorType],
+        roughness: 0.75,
+        metalness: 0.08
+      });
+
+      const realInteriorWallMat = new THREE.MeshStandardMaterial({
+        color: 0xecf0f5,
+        roughness: 0.85,
+        metalness: 0.05
+      });
+
+      const realSanitaryCeramicMat = new THREE.MeshStandardMaterial({
+        color: 0xffffff,
+        roughness: 0.15,
+        metalness: 0.1
+      });
+
+      const realConduitMat = new THREE.MeshStandardMaterial({
+        color: 0x38bdf8,
+        emissive: 0x0284c7,
+        emissiveIntensity: 0.6,
+        roughness: 0.2
+      });
+
+      // 4. Construct Layered Modular Cabin (Detailed High-Fidelity Geometry)
+      const rootModel = new THREE.Group();
+      scene.add(rootModel);
+
+      // Layer Groups
+      const groupChassis = new THREE.Group();
+      const groupInsulation = new THREE.Group();
+      const groupCladding = new THREE.Group();
+      const groupInterior = new THREE.Group();
+      const groupElectrical = new THREE.Group();
+
+      rootModel.add(groupChassis);
+      rootModel.add(groupInsulation);
+      rootModel.add(groupCladding);
+      rootModel.add(groupInterior);
+      rootModel.add(groupElectrical);
+
+      const edgeMeshes: THREE.LineSegments[] = [];
+      const fillMeshes: { mesh: THREE.Mesh; realMat: THREE.Material }[] = [];
+
+      function addComponent(
+        parent: THREE.Group,
+        geometry: THREE.BufferGeometry,
+        realMaterial: THREE.Material,
+        useWhiteLines = false
+      ) {
+        const mesh = new THREE.Mesh(geometry, blueprintFillMat);
+        parent.add(mesh);
+
+        const edges = new THREE.EdgesGeometry(geometry, 24);
+        const line = new THREE.LineSegments(edges, useWhiteLines ? blueprintWhiteLineMat : blueprintLineMat);
+        mesh.add(line);
+
+        edgeMeshes.push(line);
+        fillMeshes.push({ mesh, realMat: realMaterial });
+        return mesh;
+      }
+
+      // Dimensions (20ft x 10ft x 8.5ft scale representation)
+      const L_main = 14;   // Length
+      const W_main = 6.4;  // Width
+      const H = 4.8;       // Height
+      const beamThick = 0.24;
+
+      // ==============================================================
+      // --- A. LAYER 1: BASE CHASSIS & HEAVY STRUCTURAL STEEL SKELETON
+      // ==============================================================
+
+      // 1. ISMC 100x50 C-Channel Base Perimeter
+      const beamLongGeom = new THREE.BoxGeometry(L_main, beamThick, beamThick * 1.5);
+      const b1 = addComponent(groupChassis, beamLongGeom, realChassisMat);
+      b1.position.set(0, beamThick / 2, W_main / 2);
+      const b2 = addComponent(groupChassis, beamLongGeom, realChassisMat);
+      b2.position.set(0, beamThick / 2, -W_main / 2);
+
+      const beamCrossGeom = new THREE.BoxGeometry(beamThick * 1.5, beamThick, W_main);
+      const b3 = addComponent(groupChassis, beamCrossGeom, realChassisMat);
+      b3.position.set(-L_main / 2, beamThick / 2, 0);
+      const b4 = addComponent(groupChassis, beamCrossGeom, realChassisMat);
+      b4.position.set(L_main / 2, beamThick / 2, 0);
+
+      // Intermediate Cross Joists @ 400mm (~0.8 units pitch)
+      for (let x = -L_main / 2 + 1.0; x < L_main / 2; x += 1.0) {
+        const joist = addComponent(groupChassis, new THREE.BoxGeometry(beamThick * 0.7, beamThick * 0.8, W_main - 0.2), realChassisMat);
+        joist.position.set(x, beamThick / 2, 0);
+      }
+
+      // Forklift Pockets (Dual heavy-duty pass-through rectangular sleeves)
+      [-1.8, 1.8].forEach(fx => {
+        const forkSleeve = addComponent(groupChassis, new THREE.BoxGeometry(0.55, beamThick * 0.9, W_main + 0.1), realChassisMat);
+        forkSleeve.position.set(fx, beamThick / 2, 0);
+      });
+
+      // 8× ISO 1161 Standard Cast Steel Corner Blocks with Crane Hoisting Pockets
+      const cornerGeom = new THREE.BoxGeometry(0.55, 0.65, 0.55);
+      const cornerOffsets = [
+        [-L_main/2, 0.32, -W_main/2], [L_main/2, 0.32, -W_main/2],
+        [-L_main/2, 0.32, W_main/2],  [L_main/2, 0.32, W_main/2],
+        [-L_main/2, H, -W_main/2],    [L_main/2, H, -W_main/2],
+        [-L_main/2, H, W_main/2],     [L_main/2, H, W_main/2]
+      ];
+      cornerOffsets.forEach(([cx, cy, cz]) => {
+        const corner = addComponent(groupChassis, cornerGeom, realChassisMat);
+        corner.position.set(cx, cy, cz);
+      });
+
+      // 4× Vertical Corner Posts (100x100mm heavy hollow steel)
+      const colGeom = new THREE.BoxGeometry(beamThick * 1.6, H, beamThick * 1.6);
+      [
+        [-L_main/2, H/2, -W_main/2], [L_main/2, H/2, -W_main/2],
+        [-L_main/2, H/2, W_main/2],  [L_main/2, H/2, W_main/2]
+      ].forEach(([px, py, pz]) => {
+        const col = addComponent(groupChassis, colGeom, realChassisMat);
+        col.position.set(px, py, pz);
+      });
+
+      // Intermediate Wall Vertical Studs @ 600mm pitch (Structure View)
+      for (let x = -L_main / 2 + 1.8; x < L_main / 2; x += 1.8) {
+        // Back wall stud
+        const bStud = addComponent(groupChassis, new THREE.BoxGeometry(beamThick * 0.6, H - 0.4, beamThick * 0.6), realChassisMat);
+        bStud.position.set(x, H / 2, -W_main / 2);
+        // Front wall framing stud (except central door opening)
+        if (Math.abs(x) > 2.2) {
+          const fStud = addComponent(groupChassis, new THREE.BoxGeometry(beamThick * 0.6, H - 0.4, beamThick * 0.6), realChassisMat);
+          fStud.position.set(x, H / 2, W_main / 2);
+        }
+      }
+
+      // Diagonal Sway Braces (Cyclone wind-load resistance)
+      [-L_main / 2 + 1.0, L_main / 2 - 1.0].forEach(bx => {
+        const braceGeom = new THREE.BoxGeometry(0.08, H * 0.9, 0.08);
+        const brace = addComponent(groupChassis, braceGeom, realChassisMat);
+        brace.position.set(bx, H / 2, -W_main / 2);
+        brace.rotation.z = bx > 0 ? 0.35 : -0.35;
+      });
+
+      // Top Header Perimeter Tie Beams (ISMC-100)
+      const topLong1 = addComponent(groupChassis, beamLongGeom, realChassisMat);
+      topLong1.position.set(0, H, W_main / 2);
+      const topLong2 = addComponent(groupChassis, beamLongGeom, realChassisMat);
+      topLong2.position.set(0, H, -W_main / 2);
+      const topCross1 = addComponent(groupChassis, beamCrossGeom, realChassisMat);
+      topCross1.position.set(-L_main / 2, H, 0);
+      const topCross2 = addComponent(groupChassis, beamCrossGeom, realChassisMat);
+      topCross2.position.set(L_main / 2, H, 0);
+
+      // Roof Purlins at 600mm centers
+      for (let x = -L_main / 2 + 2; x < L_main / 2; x += 2) {
+        const purlin = addComponent(groupChassis, new THREE.BoxGeometry(beamThick * 0.6, beamThick * 0.7, W_main - 0.2), realChassisMat);
+        purlin.position.set(x, H, 0);
+      }
+
+      // ==============================================================
+      // --- B. LAYER 2: 50MM HIGH-DENSITY PUF THERMAL INSULATION CORE
+      // ==============================================================
+      const insThick = 0.18;
+      // Back wall core
+      const insBackGeom = new THREE.BoxGeometry(L_main - 0.6, H - 0.4, insThick);
+      const insBack = addComponent(groupInsulation, insBackGeom, realInsulationMat);
+      insBack.position.set(0, H / 2, -W_main / 2 + insThick / 2 + 0.05);
+
+      // Left & Right end cores
+      const insEndGeom = new THREE.BoxGeometry(insThick, H - 0.4, W_main - 0.6);
+      const insLeft = addComponent(groupInsulation, insEndGeom, realInsulationMat);
+      insLeft.position.set(-L_main / 2 + insThick / 2 + 0.05, H / 2, 0);
+
+      const insRight = addComponent(groupInsulation, insEndGeom, realInsulationMat);
+      insRight.position.set(L_main / 2 - insThick / 2 - 0.05, H / 2, 0);
+
+      // Roof insulation slab
+      const insRoofGeom = new THREE.BoxGeometry(L_main - 0.6, insThick, W_main - 0.6);
+      const insRoof = addComponent(groupInsulation, insRoofGeom, realInsulationMat);
+      insRoof.position.set(0, H - insThick / 2 - 0.05, 0);
+
+      // Front wall insulation panels
+      const insFrontLeftGeom = new THREE.BoxGeometry(3.6, H - 0.4, insThick);
+      const insFrontLeft = addComponent(groupInsulation, insFrontLeftGeom, realInsulationMat);
+      insFrontLeft.position.set(-L_main / 2 + 2, H / 2, W_main / 2 - insThick / 2 - 0.05);
+
+      const insFrontRightGeom = new THREE.BoxGeometry(3.6, H - 0.4, insThick);
+      const insFrontRight = addComponent(groupInsulation, insFrontRightGeom, realInsulationMat);
+      insFrontRight.position.set(L_main / 2 - 2, H / 2, W_main / 2 - insThick / 2 - 0.05);
+
+      // ==============================================================
+      // --- C. LAYER 3: EXTERIOR CORRUGATED CLADDING & APERTURES
+      // ==============================================================
+      const wallBackGroup = new THREE.Group();
+      groupCladding.add(wallBackGroup);
+
+      // Back corrugated roll-formed profile ribs
+      const corrugationWidth = 0.35;
+      for (let x = -L_main / 2 + 0.4; x <= L_main / 2 - 0.4; x += corrugationWidth) {
+        const ribGeom = new THREE.BoxGeometry(corrugationWidth * 0.75, H - 0.4, 0.08);
+        const rib = addComponent(wallBackGroup, ribGeom, realCladdingMat);
+        rib.position.set(x, H / 2, -W_main / 2 - 0.02);
+      }
+
+      // Side wall corrugated ribs
+      const wallSideGroup = new THREE.Group();
+      groupCladding.add(wallSideGroup);
+      for (let z = -W_main / 2 + 0.4; z <= W_main / 2 - 0.4; z += corrugationWidth) {
+        const sribGeom = new THREE.BoxGeometry(0.08, H - 0.4, corrugationWidth * 0.75);
+        const sribLeft = addComponent(wallSideGroup, sribGeom, realCladdingMat);
+        sribLeft.position.set(-L_main / 2 - 0.02, H / 2, z);
+        const sribRight = addComponent(wallSideGroup, sribGeom, realCladdingMat);
+        sribRight.position.set(L_main / 2 + 0.02, H / 2, z);
+      }
+
+      // Front wall group
+      const wallFrontGroup = new THREE.Group();
+      groupCladding.add(wallFrontGroup);
+
+      const frontPanelGeom = new THREE.BoxGeometry(3.5, H - 0.4, 0.08);
+      const fp1 = addComponent(wallFrontGroup, frontPanelGeom, realCladdingMat);
+      fp1.position.set(-L_main / 2 + 2, H / 2, W_main / 2 + 0.02);
+
+      const fp2 = addComponent(wallFrontGroup, frontPanelGeom, realCladdingMat);
+      fp2.position.set(L_main / 2 - 2, H / 2, W_main / 2 + 0.02);
+
+      // Front Sliding Glass Door Frame & Panes
+      const glassDoorGeom = new THREE.BoxGeometry(4.2, H - 0.8, 0.06);
+      const glassDoor = addComponent(wallFrontGroup, glassDoorGeom, realGlassMat);
+      glassDoor.position.set(0, (H - 0.8) / 2 + 0.3, W_main / 2 + 0.02);
+
+      const frameGeom = new THREE.BoxGeometry(4.4, H - 0.6, 0.1);
+      const doorFrame = addComponent(wallFrontGroup, frameGeom, realChassisMat);
+      doorFrame.position.set(0, (H - 0.8) / 2 + 0.3, W_main / 2 + 0.02);
+
+      // Aluminum door mullions / vertical sash dividers
+      [-1.0, 1.0].forEach(mx => {
+        const mullion = addComponent(wallFrontGroup, new THREE.BoxGeometry(0.08, H - 0.8, 0.08), realChassisMat);
+        mullion.position.set(mx, (H - 0.8) / 2 + 0.3, W_main / 2 + 0.03);
+      });
+
+      // Side sliding window with weather drip canopy
+      const winFrame = addComponent(groupCladding, new THREE.BoxGeometry(0.12, 1.6, 2.2), realChassisMat);
+      winFrame.position.set(-L_main / 2 - 0.02, 2.6, 0);
+      const winGlass = addComponent(groupCladding, new THREE.BoxGeometry(0.04, 1.4, 2.0), realGlassMat);
+      winGlass.position.set(-L_main / 2 - 0.02, 2.6, 0);
+
+      // External 32A CEE Industrial Power Inlet Socket Box
+      const powerInlet = addComponent(groupCladding, new THREE.BoxGeometry(0.25, 0.3, 0.18), realConduitMat);
+      powerInlet.position.set(-L_main / 2 - 0.05, 0.8, -W_main / 2 + 1.2);
+
+      // Roof sheet with perimeter flashing & water runoff ribs
+      const roofGroup = new THREE.Group();
+      groupCladding.add(roofGroup);
+      const roofSheetGeom = new THREE.BoxGeometry(L_main + 0.3, 0.12, W_main + 0.3);
+      const roofSheet = addComponent(roofGroup, roofSheetGeom, realCladdingMat);
+      roofSheet.position.set(0, H + 0.1, 0);
+
+      // 4× Top Lifting Lugs (Pad-eyes for crane rigging hooks)
+      [
+        [-L_main/2 + 0.4, H + 0.25, -W_main/2 + 0.4],
+        [L_main/2 - 0.4, H + 0.25, -W_main/2 + 0.4],
+        [-L_main/2 + 0.4, H + 0.25, W_main/2 - 0.4],
+        [L_main/2 - 0.4, H + 0.25, W_main/2 - 0.4]
+      ].forEach(([lx, ly, lz]) => {
+        const lug = addComponent(roofGroup, new THREE.BoxGeometry(0.18, 0.22, 0.18), realChassisMat);
+        lug.position.set(lx, ly, lz);
+      });
+
+      // ==============================================================
+      // --- D. LAYER 4: INTERIOR FIT-OUT, PARTITIONS & SUITE ARCHITECTURE
+      // (Meticulously modeled after the reference blueprint layout)
+      // ==============================================================
+
+      // 1. Sub-Floor: 18mm BWR Marine Plywood Deck
+      const floorDeckGeom = new THREE.BoxGeometry(L_main - 0.4, 0.12, W_main - 0.4);
+      const floorDeck = addComponent(groupInterior, floorDeckGeom, realWoodDeckMat);
+      floorDeck.position.set(0, beamThick + 0.06, 0);
+
+      // 2. Interior Partitions (Dividing Bedroom, Bath, Living & Kitchen)
+      // Main Bedroom dividing wall with doorway cased opening
+      const partWallGeom1 = new THREE.BoxGeometry(0.12, H - 0.6, 2.4);
+      const pWall1 = addComponent(groupInterior, partWallGeom1, realInteriorWallMat);
+      pWall1.position.set(2.4, H / 2, 1.8);
+
+      const partWallGeom2 = new THREE.BoxGeometry(0.12, H - 0.6, 1.6);
+      const pWall2 = addComponent(groupInterior, partWallGeom2, realInteriorWallMat);
+      pWall2.position.set(2.4, H / 2, -2.2);
+
+      // Bathroom cubicle partition walls (forming private en-suite bathroom)
+      const bathWallGeom1 = new THREE.BoxGeometry(2.4, H - 0.6, 0.12);
+      const pWallBath = addComponent(groupInterior, bathWallGeom1, realInteriorWallMat);
+      pWallBath.position.set(4.0, H / 2, -1.2);
+
+      // 3. MASTER BEDROOM SUITE
+      // Double Master Bed with headboard
+      const bedBase = addComponent(groupInterior, new THREE.BoxGeometry(2.6, 0.55, 3.2), realInteriorWallMat, true);
+      bedBase.position.set(5.2, 0.6, 1.1);
+
+      const mattress = addComponent(groupInterior, new THREE.BoxGeometry(2.4, 0.25, 3.0), realInteriorWallMat, true);
+      mattress.position.set(5.2, 0.95, 1.1);
+
+      // Dual Pillows
+      const pillow1 = addComponent(groupInterior, new THREE.BoxGeometry(0.8, 0.15, 1.0), realInteriorWallMat, true);
+      pillow1.position.set(6.0, 1.12, 1.8);
+      const pillow2 = addComponent(groupInterior, new THREE.BoxGeometry(0.8, 0.15, 1.0), realInteriorWallMat, true);
+      pillow2.position.set(6.0, 1.12, 0.4);
+
+      // Headboard
+      const headboard = addComponent(groupInterior, new THREE.BoxGeometry(0.2, 1.4, 3.4), realInteriorWallMat, true);
+      headboard.position.set(6.5, 1.2, 1.1);
+
+      // Bedside Nightstands (Left & Right)
+      const stand1 = addComponent(groupInterior, new THREE.BoxGeometry(0.8, 0.65, 0.8), realInteriorWallMat, true);
+      stand1.position.set(6.1, 0.65, 2.9);
+      const stand2 = addComponent(groupInterior, new THREE.BoxGeometry(0.8, 0.65, 0.8), realInteriorWallMat, true);
+      stand2.position.set(6.1, 0.65, -0.7);
+
+      // Full-Height Bedroom Wardrobe / Closet
+      const wardrobe = addComponent(groupInterior, new THREE.BoxGeometry(1.0, H - 1.2, 1.8), realInteriorWallMat, true);
+      wardrobe.position.set(3.2, (H - 1.2) / 2 + 0.3, 2.0);
+
+      // 4. SANITARY BATHROOM EN-SUITE POD
+      // Shower Enclosure (Glass partition + shower base)
+      const showerBase = addComponent(groupInterior, new THREE.BoxGeometry(1.6, 0.15, 1.6), realSanitaryCeramicMat, true);
+      showerBase.position.set(5.6, 0.4, -2.1);
+
+      const showerGlass = addComponent(groupInterior, new THREE.BoxGeometry(1.6, 2.8, 0.05), realGlassMat, true);
+      showerGlass.position.set(5.6, 1.8, -1.3);
+
+      // Overhead Shower Arm & Rose
+      const showerArm = addComponent(groupInterior, new THREE.BoxGeometry(0.4, 0.06, 0.06), realConduitMat, true);
+      showerArm.position.set(6.2, 3.4, -2.1);
+      const showerHead = addComponent(groupInterior, new THREE.CylinderGeometry(0.18, 0.18, 0.05, 12), realConduitMat, true);
+      showerHead.position.set(6.0, 3.35, -2.1);
+
+      // Ceramic WC Toilet Commode (Bowl + Tank + Seat)
+      const wcBowl = addComponent(groupInterior, new THREE.BoxGeometry(0.7, 0.65, 0.5), realSanitaryCeramicMat, true);
+      wcBowl.position.set(4.3, 0.65, -2.5);
+      const wcTank = addComponent(groupInterior, new THREE.BoxGeometry(0.3, 0.8, 0.5), realSanitaryCeramicMat, true);
+      wcTank.position.set(4.65, 0.95, -2.5);
+
+      // Vanity Washbasin Counter & Wall Mirror
+      const vanityCounter = addComponent(groupInterior, new THREE.BoxGeometry(0.8, 0.85, 0.9), realSanitaryCeramicMat, true);
+      vanityCounter.position.set(3.4, 0.75, -2.4);
+      const mirror = addComponent(groupInterior, new THREE.BoxGeometry(0.04, 1.2, 0.75), realGlassMat, true);
+      mirror.position.set(3.4, 2.2, -2.8);
+
+      // 5. KITCHENETTE / PANTRY COUNTER
+      // Base Kitchen Counter
+      const kitchenCounter = addComponent(groupInterior, new THREE.BoxGeometry(1.4, 0.95, 3.0), realInteriorWallMat, true);
+      kitchenCounter.position.set(1.4, 0.8, -1.4);
+
+      // Kitchen Stainless Steel Sink Basin & Gooseneck Tap
+      const sinkBasin = addComponent(groupInterior, new THREE.BoxGeometry(0.8, 0.35, 0.8), realSanitaryCeramicMat, true);
+      sinkBasin.position.set(1.4, 1.05, -0.6);
+      const tapGeom = new THREE.BoxGeometry(0.06, 0.35, 0.18);
+      const tap = addComponent(groupInterior, tapGeom, realConduitMat, true);
+      tap.position.set(1.4, 1.35, -0.9);
+
+      // Built-in 2-Burner Cooktop Hob
+      const cooktop = addComponent(groupInterior, new THREE.BoxGeometry(0.7, 0.05, 1.1), realChassisMat, true);
+      cooktop.position.set(1.4, 1.32, -2.2);
+
+      // 6. LIVING & WORKSTATION SUITE
+      // Modern Living Room 3-Seater Sofa
+      const sofaBase = addComponent(groupInterior, new THREE.BoxGeometry(3.2, 0.5, 1.4), realInteriorWallMat, true);
+      sofaBase.position.set(-3.5, 0.65, -1.8);
+      const sofaBack = addComponent(groupInterior, new THREE.BoxGeometry(3.2, 0.8, 0.4), realInteriorWallMat, true);
+      sofaBack.position.set(-3.5, 1.0, -2.4);
+      const sofaArmL = addComponent(groupInterior, new THREE.BoxGeometry(0.4, 0.7, 1.4), realInteriorWallMat, true);
+      sofaArmL.position.set(-5.0, 0.8, -1.8);
+      const sofaArmR = addComponent(groupInterior, new THREE.BoxGeometry(0.4, 0.7, 1.4), realInteriorWallMat, true);
+      sofaArmR.position.set(-2.0, 0.8, -1.8);
+
+      // Low Center Coffee Table
+      const coffeeTable = addComponent(groupInterior, new THREE.BoxGeometry(1.8, 0.45, 0.9), realWoodDeckMat, true);
+      coffeeTable.position.set(-3.5, 0.55, -0.4);
+
+      // Executive Desk & Laptop Station
+      const deskTop = addComponent(groupInterior, new THREE.BoxGeometry(2.4, 0.1, 1.3), realWoodDeckMat, true);
+      deskTop.position.set(-5.2, 0.95, 1.6);
+      const deskLegL = addComponent(groupInterior, new THREE.BoxGeometry(0.1, 0.9, 1.3), realChassisMat, true);
+      deskLegL.position.set(-6.3, 0.5, 1.6);
+      const deskLegR = addComponent(groupInterior, new THREE.BoxGeometry(0.1, 0.9, 1.3), realChassisMat, true);
+      deskLegR.position.set(-4.1, 0.5, 1.6);
+
+      // Executive Chair
+      const chairSeat = addComponent(groupInterior, new THREE.BoxGeometry(0.8, 0.1, 0.8), realInteriorWallMat, true);
+      chairSeat.position.set(-5.2, 0.65, 0.6);
+      const chairBack = addComponent(groupInterior, new THREE.BoxGeometry(0.8, 0.7, 0.1), realInteriorWallMat, true);
+      chairBack.position.set(-5.2, 1.0, 0.2);
+
+      // ==============================================================
+      // --- E. LAYER 5: CONCEALED ELECTRICAL CONDUITS & DISTRIBUTION
+      // ==============================================================
+      // Ceiling perimeter conduit trunking
+      const conduitGeom = new THREE.BoxGeometry(L_main - 1.0, 0.06, 0.06);
+      const conduit = addComponent(groupElectrical, conduitGeom, realConduitMat, true);
+      conduit.position.set(0, H - 0.3, W_main / 2 - 0.3);
+
+      const conduitCross = addComponent(groupElectrical, new THREE.BoxGeometry(0.06, 0.06, W_main - 1.0), realConduitMat, true);
+      conduitCross.position.set(2.4, H - 0.3, 0);
+
+      // Main Electrical Distribution Board (IP55 DB Box)
+      const dbBoxGeom = new THREE.BoxGeometry(0.6, 0.8, 0.18);
+      const dbBox = addComponent(groupElectrical, dbBoxGeom, realChassisMat, true);
+      dbBox.position.set(-L_main / 2 + 0.3, 2.8, 0);
+
+      // ==============================================================
+      // --- 5. 3D HOTSPOT DATA SPECIFICATIONS
+      // ==============================================================
+      const hotspots: HotspotData[] = [
+        {
+          id: 'chassis',
+          pos: new THREE.Vector3(-L_main / 2 + 1.2, 0.5, W_main / 2),
+          cameraPos: new THREE.Vector3(-12, 5, 14),
+          cameraTarget: new THREE.Vector3(-L_main / 2 + 1.2, 0.5, W_main / 2),
+          title: 'ISMC 100 Structural Steel Chassis',
+          badges: ['IS 2062 Grade A', 'Anti-Rust Primer', 'Floor Load: 350 kg/m²'],
+          description: 'Heavy ISMC 100×50mm perimeter channel with reinforced floor cross-members at 400mm centers. Integrates two heavy-duty forklift pocket sleeves and is primed with 45µm zinc chromate red oxide.',
+          table: [
+            { key: 'Perimeter Channel:', val: 'ISMC 100×50mm (Optional 125×65mm)' },
+            { key: 'Joist Spacing:', val: '400mm Center-to-Center Cross Members' },
+            { key: 'Forklift Pockets:', val: 'Dual IS 2062 Box Sleeves (3-Ton rated)' }
+          ],
+          waSubject: 'ISMC structural steel chassis & joist engineering specs',
+          views: ['exterior', 'structure', 'exploded']
+        },
+        {
+          id: 'corner_casting',
+          pos: new THREE.Vector3(L_main / 2 - 0.3, H, W_main / 2 - 0.3),
+          cameraPos: new THREE.Vector3(12, 8, 12),
+          cameraTarget: new THREE.Vector3(L_main / 2 - 0.3, H, W_main / 2 - 0.3),
+          title: 'ISO 1161 Cast Steel Corner Castings',
+          badges: ['10-Ton Rigging Tested', 'Multi-Tier Stackable', 'Cast Steel'],
+          description: 'Heavy cast-steel ISO corner castings at all 8 corners with standardized oval pockets for crane hook rigging, twist-lock container chassis transit, and multi-tier modular stacking.',
+          table: [
+            { key: 'Standard:', val: 'ISO 1161 Container Corner Spec' },
+            { key: 'Load Rating:', val: '10,000 kg Crane Hoisting Certified' },
+            { key: 'Stacking:', val: 'Up to 3 Tiers with Twist-Locks' }
+          ],
+          waSubject: 'ISO 1161 corner casting and crane rigging certifications',
+          views: ['exterior', 'structure', 'exploded']
+        },
+        {
+          id: 'insulation',
+          pos: new THREE.Vector3(2.5, H - 1.2, -W_main / 2 + 0.3),
+          cameraPos: new THREE.Vector3(6, 9, -12),
+          cameraTarget: new THREE.Vector3(2.5, H - 1.2, -W_main / 2),
+          title: '50mm High-Density PUF Core',
+          badges: ['R-Value 2.8', 'CFC-Free', '42 dB Sound Isolation'],
+          description: 'Injected 40 kg/m³ polyurethane foam sandwich panels providing extreme thermal insulation in harsh ambient climates (-10°C to +50°C) and substantial HVAC energy savings.',
+          table: [
+            { key: 'Density:', val: '40 ± 2 kg/cu.m Rigid Foam Core' },
+            { key: 'Conductivity:', val: 'k = 0.022 W/mK (Ultra Low Loss)' },
+            { key: 'Fire Rating:', val: 'Class-1 Surface Spread of Flame' }
+          ],
+          waSubject: '50mm PUF thermal insulation core panels',
+          views: ['exterior', 'exploded']
+        },
+        {
+          id: 'cladding',
+          pos: new THREE.Vector3(-3.5, H / 2, W_main / 2 + 0.1),
+          cameraPos: new THREE.Vector3(-8, 6, 12),
+          cameraTarget: new THREE.Vector3(-3.5, H / 2, W_main / 2),
+          title: 'Corrugated Weathering Cladding',
+          badges: ['0.8mm GI Skin', '7-Tank Pre-Treated', 'Polyurethane Enamel'],
+          description: 'Industrial roll-formed profile sheet with vertical water-shedding ribs, sealed with weather-tight EPDM gaskets and zinc-plated fasteners for 15+ years field lifespan.',
+          table: [
+            { key: 'Thickness:', val: '0.8mm High-Tensile Cold Rolled Sheet' },
+            { key: 'Zinc Layer:', val: '120 GSM Galvanized Coating' },
+            { key: 'Finish Coat:', val: '40µm Polyurethane Enamel (RAL Colors)' }
+          ],
+          waSubject: 'Exterior corrugated steel cladding & weatherproofing',
+          views: ['exterior', 'exploded']
+        },
+        {
+          id: 'interior',
+          pos: new THREE.Vector3(0, 1.8, 0),
+          cameraPos: new THREE.Vector3(4, 11, 14),
+          cameraTarget: new THREE.Vector3(0, 1.2, 0),
+          title: 'Modular Interior Suite & Partitions',
+          badges: ['18mm Marine Ply', 'PVC False Ceiling', 'En-Suite Bathroom'],
+          description: 'Factory-partitioned turnkey living and executive suite featuring master bedroom with wardrobe, en-suite bathroom pod with shower & vanity, kitchenette bar, and living desk suite.',
+          table: [
+            { key: 'Sub-Floor:', val: '18mm Boiling Water Resistant (IS 303 BWR)' },
+            { key: 'Wall Lining:', val: '9mm Decorative Laminated PVC Panels' },
+            { key: 'Bathroom Pod:', val: 'Shower Enclosure, WC & Washbasin Vanity' }
+          ],
+          waSubject: 'Turnkey interior suite fit-out and layout customization',
+          views: ['interior', 'exploded']
+        },
+        {
+          id: 'electrical',
+          pos: new THREE.Vector3(-L_main / 2 + 0.6, 2.8, 0.4),
+          cameraPos: new THREE.Vector3(-10, 4.5, 4),
+          cameraTarget: new THREE.Vector3(-L_main / 2 + 0.3, 2.8, 0),
+          title: 'Concealed FRLS Electrical & IP55 DB',
+          badges: ['FRLS Copper', 'Individual MCBs', 'Polycab / Havells'],
+          description: 'Industrial-grade multi-strand copper wiring routed through concealed rigid PVC conduits inside the PUF panel core, terminating into a safe IP55 distribution board with RCCB protection.',
+          table: [
+            { key: 'Conductors:', val: 'Multi-strand FRLS Copper (Polycab)' },
+            { key: 'Protection:', val: '32A DP MCB + 16A/6A Circuit Breakers' },
+            { key: 'Fixtures:', val: 'LED Flat Panels & Modular Power Sockets' }
+          ],
+          waSubject: 'Concealed electrical distribution board specifications',
+          views: ['interior', 'structure', 'exploded']
+        }
+      ];
+
+      // ==============================================================
+      // --- 6. CAMERA TWEENING HELPER
+      // ==============================================================
+      function tweenCamera(targetCamPos: THREE.Vector3, targetLookAt: THREE.Vector3, durationMs = 850) {
+        autoSpin = false;
+        btnSpin?.classList.remove('active');
+
+        const startPos = camera.position.clone();
+        const startTarget = controls.target.clone();
+        const startTime = performance.now();
+
+        function step(now: number) {
+          const elapsed = now - startTime;
+          const progress = Math.min(elapsed / durationMs, 1);
+          const t = 1 - Math.pow(1 - progress, 3); // easeOutCubic
+
+          camera.position.lerpVectors(startPos, targetCamPos, t);
+          controls.target.lerpVectors(startTarget, targetLookAt, t);
+
+          if (progress < 1) {
+            requestAnimationFrame(step);
+          }
+        }
+        requestAnimationFrame(step);
+      }
+
+      // ==============================================================
+      // --- 7. VIEW PRESETS HANDLER (Exterior, Interior, Structure, Exploded)
+      // ==============================================================
+      function applyViewPreset(preset: 'exterior' | 'interior' | 'structure' | 'exploded') {
+        activePreset = preset;
+
+        // Update Preset Buttons state
+        root.querySelectorAll('.view-preset-btn').forEach(b => {
+          b.classList.toggle('active', b.getAttribute('data-preset') === preset);
+        });
+        root.querySelectorAll('.preset-card-btn').forEach(b => {
+          b.classList.toggle('active', b.getAttribute('data-preset') === preset);
+        });
+
+        // Update Toast View Indicator
+        const indicator = root.querySelector('.cad-view-indicator');
+        const indIcon = root.querySelector('.indicator-icon');
+        const indText = root.querySelector('.indicator-text');
+        const indSub = root.querySelector('.indicator-sub');
+
+        if (preset === 'exterior') {
+          // 1. Full Assembled Exterior Envelope
+          groupChassis.visible = true;
+          groupInsulation.visible = true;
+          groupCladding.visible = true;
+          groupInterior.visible = false;
+          groupElectrical.visible = true;
+          roofGroup.visible = true;
+          wallFrontGroup.visible = true;
+          targetExplode = 0;
+
+          if (indIcon) indIcon.textContent = '🏢';
+          if (indText) indText.textContent = 'VIEW: EXTERIOR ENVELOPE';
+          if (indSub) indSub.textContent = 'Corrugated Corten/GI Weatherproofing & Lifting Lugs';
+
+          // Fly to exterior isometric hero angle
+          tweenCamera(new THREE.Vector3(16, 12, 22), new THREE.Vector3(0, 1.2, 0));
+
+        } else if (preset === 'interior') {
+          // 2. Interior Isometric Cutaway (Exact Blueprint View)
+          // Keep chassis, back & side corrugated walls, but remove roof and front wall
+          groupChassis.visible = true;
+          groupInsulation.visible = true;
+          groupCladding.visible = true;
+          groupInterior.visible = true;
+          groupElectrical.visible = true;
+          roofGroup.visible = false;       // Remove roof to look down
+          wallFrontGroup.visible = false;  // Remove front wall for cutaway perspective
+          targetExplode = 0;
+
+          if (indIcon) indIcon.textContent = '🛋️';
+          if (indText) indText.textContent = 'VIEW: INTERIOR SUITE CUTAWAY';
+          if (indSub) indSub.textContent = 'Bedroom Suite, Sanitary Bath Pod & Kitchenette';
+
+          // Elevated isometric lookdown angle matching CAD reference
+          tweenCamera(new THREE.Vector3(12, 17, 16), new THREE.Vector3(0.5, 1.0, 0));
+
+        } else if (preset === 'structure') {
+          // 3. Structural Steel Skeleton View (Raw ISMC Framing)
+          groupChassis.visible = true;
+          groupInsulation.visible = false;
+          groupCladding.visible = false;
+          groupInterior.visible = false;
+          groupElectrical.visible = true;
+          targetExplode = 0;
+
+          if (indIcon) indIcon.textContent = '🦴';
+          if (indText) indText.textContent = 'VIEW: STRUCTURAL STEEL SKELETON';
+          if (indSub) indSub.textContent = 'ISMC-100 Chassis, 400mm Joists & ISO Castings';
+
+          // Perspective focusing on chassis and joists
+          tweenCamera(new THREE.Vector3(15, 9, 17), new THREE.Vector3(0, 1.2, 0));
+
+        } else if (preset === 'exploded') {
+          // 4. Multi-Layer Exploded Inspection
+          groupChassis.visible = true;
+          groupInsulation.visible = true;
+          groupCladding.visible = true;
+          groupInterior.visible = true;
+          groupElectrical.visible = true;
+          roofGroup.visible = true;
+          wallFrontGroup.visible = true;
+          targetExplode = 1.0;
+
+          if (indIcon) indIcon.textContent = '💥';
+          if (indText) indText.textContent = 'VIEW: EXPLODED LAYER DISASSEMBLY';
+          if (indSub) indSub.textContent = 'Axial Separation of Chassis, Insulation & Cladding';
+
+          applyMode('exploded');
+          tweenCamera(new THREE.Vector3(18, 14, 24), new THREE.Vector3(0, 1.8, 0));
+        }
+
+        // Synchronize Slider UI
+        const slider = root.querySelector<HTMLInputElement>('.explode-range-slider');
+        if (slider) slider.value = Math.round(targetExplode * 100).toString();
+        const badge = root.querySelector('.explode-val-badge');
+        if (badge) badge.textContent = `${Math.round(targetExplode * 100)}%`;
+      }
+
+      // ==============================================================
+      // --- 8. BLUEPRINT VS REALISTIC VS EXPLODED MODE SWITCHER
+      // ==============================================================
+      function applyMode(mode: 'blueprint' | 'realistic' | 'exploded') {
+        activeMode = mode;
+
+        root.querySelector('.btn-mode-blueprint')?.classList.toggle('active', mode === 'blueprint');
+        root.querySelector('.btn-mode-realistic')?.classList.toggle('active', mode === 'realistic');
+        root.querySelector('.btn-mode-exploded')?.classList.toggle('active', mode === 'exploded');
+
+        if (mode === 'blueprint') {
+          fillMeshes.forEach(({ mesh }) => {
+            mesh.material = blueprintFillMat;
+          });
+          edgeMeshes.forEach(line => {
+            line.visible = true;
+          });
+          renderer.toneMappingExposure = 1.0;
+          ambientLight.color.setHex(0x38bdf8);
+          ambientLight.intensity = 0.55;
+          targetExplode = 0;
+        } else if (mode === 'realistic') {
+          fillMeshes.forEach(({ mesh, realMat }) => {
+            mesh.material = realMat;
+          });
+          edgeMeshes.forEach(line => {
+            line.visible = false;
+          });
+          renderer.toneMappingExposure = 1.25;
+          ambientLight.color.setHex(0xffffff);
+          ambientLight.intensity = 0.85;
+          targetExplode = 0;
+        } else if (mode === 'exploded') {
+          targetExplode = 1.0;
+          openDrawer();
+        }
+
+        const slider = root.querySelector<HTMLInputElement>('.explode-range-slider');
+        if (slider) slider.value = Math.round(targetExplode * 100).toString();
+        const badge = root.querySelector('.explode-val-badge');
+        if (badge) badge.textContent = `${Math.round(targetExplode * 100)}%`;
+      }
+
+      // Cladding finish selector
+      function applyCladdingFinish(finish: 'corten' | 'navy' | 'white' | 'graphite' | 'olive') {
+        activeFinish = finish;
+        realCladdingMat.color.setHex(finishColors[finish]);
+        root.querySelectorAll('.swatch-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.getAttribute('data-finish') === finish);
+        });
+        if (activeMode === 'blueprint') {
+          applyMode('realistic');
+        }
+      }
+
+      // Interior flooring selector
+      function applyFlooringType(floor: 'wood' | 'vinyl' | 'chequer') {
+        activeFloorType = floor;
+        realWoodDeckMat.color.setHex(floorColors[floor]);
+        root.querySelectorAll('.floor-swatch-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.getAttribute('data-floor') === floor);
+        });
+        if (activeMode === 'blueprint') {
+          applyMode('realistic');
+        }
+      }
+
+      // Event Listeners for Preset Buttons
+      root.querySelectorAll('.view-preset-btn, .preset-card-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const preset = btn.getAttribute('data-preset') as any;
+          if (preset) applyViewPreset(preset);
+        });
+      });
+
+      // Controls Bar Buttons
+      root.querySelector('.btn-mode-blueprint')?.addEventListener('click', () => applyMode('blueprint'));
+      root.querySelector('.btn-mode-realistic')?.addEventListener('click', () => applyMode('realistic'));
+      root.querySelector('.btn-mode-exploded')?.addEventListener('click', () => applyMode('exploded'));
+
+      const btnSpin = root.querySelector('.btn-spin');
+      btnSpin?.addEventListener('click', () => {
+        autoSpin = !autoSpin;
+        btnSpin.classList.toggle('active', autoSpin);
+      });
+
+      const btnHotspots = root.querySelector('.btn-hotspots');
+      btnHotspots?.addEventListener('click', () => {
+        showHotspots = !showHotspots;
+        btnHotspots.classList.toggle('active', showHotspots);
+        const container = root.querySelector<HTMLElement>('.cad-hotspots-container');
+        if (container) container.style.display = showHotspots ? 'block' : 'none';
+      });
+
+      root.querySelector('.btn-reset')?.addEventListener('click', () => {
+        autoSpin = false;
+        btnSpin?.classList.remove('active');
+        applyViewPreset('exterior');
+        applyMode('blueprint');
+        closeDrawer();
+        closeSpecCard();
+      });
+
+      // Drawer Open / Close / Tabs
+      const drawer = root.querySelector<HTMLElement>('.cad-inspector-drawer');
+      function openDrawer() {
+        drawer?.classList.add('open');
+      }
+      function closeDrawer() {
+        drawer?.classList.remove('open');
+      }
+      root.querySelector('.btn-toggle-drawer')?.addEventListener('click', () => {
+        drawer?.classList.toggle('open');
+      });
+      root.querySelector('.drawer-close-btn')?.addEventListener('click', closeDrawer);
+
+      // Drawer Tabs Switcher
+      root.querySelectorAll<HTMLButtonElement>('.drawer-tab-btn').forEach(tabBtn => {
+        tabBtn.addEventListener('click', () => {
+          const target = tabBtn.getAttribute('data-dtab');
+          if (!target) return;
+          root.querySelectorAll('.drawer-tab-btn').forEach(b => b.classList.toggle('active', b === tabBtn));
+          root.querySelectorAll('.drawer-tab-pane').forEach(p => {
+            const isMatch = p.getAttribute('data-dpane') === target;
+            p.classList.toggle('active', isMatch);
+          });
+        });
+      });
+
+      // Layer Checkboxes
+      root.querySelectorAll<HTMLInputElement>('.layer-chk').forEach(chk => {
+        chk.addEventListener('change', () => {
+          const layerKey = chk.getAttribute('data-layer');
+          const isChecked = chk.checked;
+          if (layerKey === 'chassis') groupChassis.visible = isChecked;
+          if (layerKey === 'insulation') groupInsulation.visible = isChecked;
+          if (layerKey === 'cladding') groupCladding.visible = isChecked;
+          if (layerKey === 'interior') groupInterior.visible = isChecked;
+          if (layerKey === 'electrical') groupElectrical.visible = isChecked;
+        });
+      });
+
+      // Explode Slider
+      const slider = root.querySelector<HTMLInputElement>('.explode-range-slider');
+      slider?.addEventListener('input', () => {
+        targetExplode = parseFloat(slider.value) / 100;
+        const badge = root.querySelector('.explode-val-badge');
+        if (badge) badge.textContent = `${slider.value}%`;
+      });
+
+      // Swatch finish buttons
+      root.querySelectorAll<HTMLButtonElement>('.swatch-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const finish = btn.getAttribute('data-finish') as any;
+          if (finish) applyCladdingFinish(finish);
+        });
+      });
+
+      // Flooring selector buttons
+      root.querySelectorAll<HTMLButtonElement>('.floor-swatch-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const floor = btn.getAttribute('data-floor') as any;
+          if (floor) applyFlooringType(floor);
+        });
+      });
+
+      // Hotspot click interaction
+      const specCard = root.querySelector<HTMLElement>('.cad-hotspot-card');
+      function closeSpecCard() {
+        if (specCard) specCard.style.display = 'none';
+      }
+      root.querySelector('.card-close-btn')?.addEventListener('click', closeSpecCard);
+
+      root.querySelectorAll<HTMLElement>('.cad-hotspot-pin').forEach(pin => {
+        pin.addEventListener('click', () => {
+          const id = pin.getAttribute('data-hotspot');
+          const data = hotspots.find(h => h.id === id);
+          if (!data) return;
+
+          tweenCamera(data.cameraPos, data.cameraTarget, 750);
+
+          // Populate Spec Card
+          if (specCard) {
+            const titleEl = specCard.querySelector('.card-title');
+            if (titleEl) titleEl.textContent = data.title;
+            const bodyEl = specCard.querySelector('.card-body');
+            if (bodyEl) bodyEl.textContent = data.description;
+            const badgeRow = specCard.querySelector('.card-badge-row');
+            if (badgeRow) {
+              badgeRow.innerHTML = data.badges.map(b => `<span class="card-badge">${b}</span>`).join('');
+            }
+            const tableBox = specCard.querySelector('.card-specs-table');
+            if (tableBox && data.table) {
+              tableBox.innerHTML = data.table.map(row => `
+                <div class="cst-row">
+                  <span class="cst-key">${row.key}</span>
+                  <span class="cst-val">${row.val}</span>
+                </div>
+              `).join('');
+            }
+            const waLink = specCard.querySelector<HTMLAnchorElement>('.card-wa-btn');
+            if (waLink) {
+              const waText = encodeURIComponent(
+                `Hello Cuboid Portable Cabins,\n` +
+                `I am reviewing your 3D Layer Inspector for ${modelName}:\n` +
+                `• Component: ${data.title}\n` +
+                `• Specification: ${data.badges.join(' | ')}\n\n` +
+                `Please provide pricing and structural test certificates.`
+              );
+              waLink.href = `https://wa.me/916363915260?text=${waText}`;
+            }
+            specCard.style.display = 'block';
+          }
+        });
+      });
+
+      // Stop auto spin on user interaction
+      controls.addEventListener('start', () => {
+        autoSpin = false;
+        btnSpin?.classList.remove('active');
+      });
+
+      // Update angle HUD
+      function updateAngleHUD() {
+        const angleTag = root.querySelector('.cad-angle-tag');
+        if (!angleTag) return;
+        const spherical = new THREE.Spherical().setFromVector3(camera.position.clone().sub(controls.target));
+        const yaw = Math.round((spherical.theta * 180 / Math.PI) % 360);
+        const pitch = Math.round(90 - spherical.phi * 180 / Math.PI);
+        angleTag.textContent = `${yaw}° / ${pitch}°`;
+      }
+
+      // Responsive Resize
+      function resizeRenderer() {
+        const r = root.getBoundingClientRect();
+        if (r.width === 0 || r.height === 0) return;
+        camera.aspect = r.width / r.height;
+        camera.updateProjectionMatrix();
+        renderer.setSize(r.width, r.height);
+      }
+      window.addEventListener('resize', resizeRenderer);
+      if ('ResizeObserver' in window) {
+        new ResizeObserver(resizeRenderer).observe(root);
+      }
+      window.addEventListener('cad-refresh', resizeRenderer);
+
+      // Main Render Loop
+      let isVisible = true;
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver((entries) => {
+          isVisible = entries[0].isIntersecting;
+        }).observe(root);
+      }
+
+      const tempVec = new THREE.Vector3();
+      const hotspotPins = root.querySelectorAll<HTMLElement>('.cad-hotspot-pin');
+
+      function animate() {
+        requestAnimationFrame(animate);
+        if (!isVisible) return;
+
+        if (autoSpin) {
+          rootModel.rotation.y += 0.005;
+        }
+
+        // Exploded View Interpolation
+        explodeProgress += (targetExplode - explodeProgress) * 0.1;
+        if (Math.abs(targetExplode - explodeProgress) > 0.001 || explodeProgress > 0.005) {
+          roofGroup.position.y = explodeProgress * 4.4;
+          insRoof.position.y = (H - insThick / 2 - 0.05) + explodeProgress * 2.8;
+          wallFrontGroup.position.z = explodeProgress * 3.0;
+          insBack.position.z = (-W_main / 2 + insThick / 2 + 0.05) - explodeProgress * 2.4;
+          insLeft.position.x = (-L_main / 2 + insThick / 2 + 0.05) - explodeProgress * 2.2;
+          insRight.position.x = (L_main / 2 - insThick / 2 - 0.05) + explodeProgress * 2.2;
+          wallBackGroup.position.z = -explodeProgress * 2.8;
+          groupInterior.position.y = explodeProgress * 0.6;
+          groupElectrical.position.y = explodeProgress * 1.6;
+        }
+
+        controls.update();
+        updateAngleHUD();
+        renderer.render(scene, camera);
+
+        // Project 3D Hotspot Pins to 2D Screen
+        if (showHotspots) {
+          hotspotPins.forEach(pin => {
+            const id = pin.getAttribute('data-hotspot');
+            const data = hotspots.find(h => h.id === id);
+            if (!data) return;
+
+            // Only show pins relevant to the current preset or if in exploded
+            const isRelevant = data.views.includes(activePreset) || activePreset === 'exploded';
+            if (!isRelevant) {
+              pin.style.display = 'none';
+              return;
+            }
+
+            tempVec.copy(data.pos).applyMatrix4(rootModel.matrixWorld);
+            tempVec.project(camera);
+
+            if (tempVec.z > 1) {
+              pin.style.display = 'none';
+              return;
+            }
+
+            const r = root.getBoundingClientRect();
+            const sx = (tempVec.x * 0.5 + 0.5) * r.width;
+            const sy = (-(tempVec.y * 0.5) + 0.5) * r.height;
+
+            pin.style.display = 'flex';
+            pin.style.transform = `translate3d(${sx}px, ${sy}px, 0)`;
+          });
+        }
+      }
+
+      // Initialize default
+      applyViewPreset('exterior');
+      applyMode('blueprint');
+      resizeRenderer();
+      animate();
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initThreeCadViewer);
+  } else {
+    initThreeCadViewer();
+  }
+  window.addEventListener('cad-refresh', initThreeCadViewer);
+</script>
+
+<style>
+  .cad-panel-root {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-height: 100%;
+    background: radial-gradient(ellipse at 50% 25%, #101c35 0%, #080D1A 85%);
+    border: 1px solid rgba(70, 116, 159, 0.4);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    container-type: inline-size;
+    container-name: cadroot;
+  }
+
+  .cad-grid-backdrop {
+    position: absolute;
+    inset: 0;
+    background-image: 
+      linear-gradient(rgba(56, 189, 248, 0.12) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(56, 189, 248, 0.12) 1px, transparent 1px);
+    background-size: 28px 28px;
+    pointer-events: none;
+    opacity: 0.5;
+  }
+
+  .cad-canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    cursor: grab;
+    position: relative;
+    z-index: 2;
+    touch-action: none;
+  }
+
+  .cad-canvas:active {
+    cursor: grabbing;
+  }
+
+  /* Header Bar HUD */
+  .cad-header-bar {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    z-index: 10;
+    pointer-events: none;
+    box-sizing: border-box;
+  }
+
+  .cad-pill-main {
+    pointer-events: auto;
+    background: rgba(11, 15, 25, 0.94);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    padding: 6px 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+    min-width: 0;
+    flex-shrink: 1;
+    overflow: hidden;
+  }
+
+  .cad-live-dot {
+    width: 7px;
+    height: 7px;
+    background: #10B981;
+    box-shadow: 0 0 8px #10B981;
+    display: inline-block;
+    flex-shrink: 0;
+    animation: cadDotPulse 2s infinite;
+  }
+
+  @keyframes cadDotPulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.35; transform: scale(0.8); }
+  }
+
+  .cad-pill-title {
+    font-family: var(--font-family-display, sans-serif);
+    font-size: 12px;
+    font-weight: 700;
+    color: #FFFFFF;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .cad-pill-divider {
+    color: rgba(255, 255, 255, 0.3);
+    flex-shrink: 0;
+  }
+
+  .cad-pill-specs {
+    font-family: var(--font-family-mono, monospace);
+    font-size: 11px;
+    font-weight: 600;
+    color: #38BDF8;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  /* Quick View Presets Bar (Exterior, Interior, Structure, Exploded) */
+  .cad-view-presets-bar {
+    display: flex;
+    gap: 4px;
+    pointer-events: auto;
+    background: rgba(11, 15, 25, 0.92);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(70, 116, 159, 0.4);
+    padding: 3px;
+  }
+
+  .view-preset-btn {
+    background: transparent;
+    border: none;
+    color: #94A3B8;
+    font-family: var(--font-family-display, sans-serif);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 5px 9px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+
+  .view-preset-btn:hover {
+    color: #FFFFFF;
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .view-preset-btn.active {
+    color: #FFFFFF;
+    background: #1E436A;
+    box-shadow: inset 0 -2px 0 #38BDF8;
+  }
+
+  .preset-icon {
+    font-size: 12px;
+  }
+
+  .cad-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    pointer-events: auto;
+  }
+
+  .cad-pill-action {
+    background: rgba(30, 67, 106, 0.9);
+    backdrop-filter: blur(8px);
+    border: 1px solid #38BDF8;
+    color: #FFFFFF;
+    font-family: var(--font-family-display, sans-serif);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 6px 11px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    box-shadow: 0 4px 12px rgba(56, 189, 248, 0.25);
+    transition: all 0.2s ease;
+  }
+
+  .cad-pill-action:hover {
+    background: #1E436A;
+    box-shadow: 0 0 14px rgba(56, 189, 248, 0.5);
+    transform: translateY(-1px);
+  }
+
+  .cad-pill-hint {
+    background: rgba(11, 15, 25, 0.88);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    padding: 6px 9px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.9);
+    font-weight: 600;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .hint-icon {
+    font-size: 11.5px;
+  }
+
+  .cad-angle-tag {
+    font-family: var(--font-family-mono, monospace);
+    font-size: 9.5px;
+    color: #38BDF8;
+    background: rgba(56, 189, 248, 0.12);
+    padding: 2px 6px;
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    margin-left: 2px;
+  }
+
+  /* Active View Indicator Banner */
+  .cad-view-indicator {
+    position: absolute;
+    top: 52px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(11, 15, 25, 0.9);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    backdrop-filter: blur(10px);
+    padding: 4px 12px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    z-index: 9;
+    pointer-events: none;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+    animation: indicatorFade 0.3s ease;
+  }
+
+  @keyframes indicatorFade {
+    from { opacity: 0; transform: translate(-50%, -6px); }
+    to { opacity: 1; transform: translate(-50%, 0); }
+  }
+
+  .indicator-icon {
+    font-size: 13px;
+  }
+
+  .indicator-text {
+    font-family: var(--font-family-mono, monospace);
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #38BDF8;
+    letter-spacing: 0.05em;
+  }
+
+  .indicator-sub {
+    font-size: 9.5px;
+    color: #94A3B8;
+    border-left: 1px solid rgba(255, 255, 255, 0.2);
+    padding-left: 6px;
+  }
+
+  /* Hotspot 3D Pins */
+  .cad-hotspots-container {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 8;
+  }
+
+  .cad-hotspot-pin {
+    position: absolute;
+    top: 0;
+    left: 0;
+    pointer-events: auto;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transform: translate3d(-50%, -50%, 0);
+    z-index: 10;
+    padding: 4px;
+  }
+
+  .pin-core {
+    width: 22px;
+    height: 22px;
+    background: #0B0F19;
+    border: 2px solid #38BDF8;
+    color: #38BDF8;
+    font-family: var(--font-family-mono, monospace);
+    font-size: 11px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 10px rgba(56, 189, 248, 0.6);
+    position: relative;
+    z-index: 2;
+    transition: all 0.2s ease;
+  }
+
+  .pin-pulse {
+    position: absolute;
+    top: 50%;
+    left: 11px;
+    width: 32px;
+    height: 32px;
+    background: rgba(56, 189, 248, 0.4);
+    transform: translate(-50%, -50%);
+    border-radius: 50% !important;
+    animation: pinRadar 2s infinite cubic-bezier(0.2, 0.8, 0.2, 1);
+    pointer-events: none;
+  }
+
+  @keyframes pinRadar {
+    0% { transform: translate(-50%, -50%) scale(0.6); opacity: 0.9; }
+    100% { transform: translate(-50%, -50%) scale(1.6); opacity: 0; }
+  }
+
+  .pin-label {
+    background: rgba(11, 15, 25, 0.92);
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    color: #F8FAFC;
+    font-family: var(--font-family-display, sans-serif);
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 7px;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    white-space: nowrap;
+    opacity: 0.85;
+    transition: all 0.2s ease;
+  }
+
+  .cad-hotspot-pin:hover .pin-core {
+    background: #38BDF8;
+    color: #0B0F19;
+    transform: scale(1.15);
+  }
+
+  .cad-hotspot-pin:hover .pin-label {
+    opacity: 1;
+    border-color: #38BDF8;
+    color: #38BDF8;
+  }
+
+  /* Hotspot Spec Modal/Card */
+  .cad-hotspot-card {
+    position: absolute;
+    bottom: 60px;
+    left: 16px;
+    max-width: 360px;
+    background: rgba(11, 15, 25, 0.96);
+    backdrop-filter: blur(14px);
+    border: 1.5px solid #38BDF8;
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.7);
+    padding: 16px;
+    z-index: 25;
+    animation: cardSlideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  @keyframes cardSlideUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+  }
+
+  .card-tag {
+    font-family: var(--font-family-mono, monospace);
+    font-size: 9.5px;
+    font-weight: 700;
+    color: #38BDF8;
+    letter-spacing: 0.08em;
+  }
+
+  .card-close-btn {
+    background: transparent;
+    border: none;
+    color: #94A3B8;
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0 4px;
+  }
+
+  .card-close-btn:hover {
+    color: #FFFFFF;
+  }
+
+  .card-title {
+    font-family: var(--font-family-display, sans-serif);
+    font-size: 15px;
+    font-weight: 800;
+    color: #FFFFFF;
+    margin-bottom: 8px;
+    line-height: 1.25;
+  }
+
+  .card-badge-row {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+
+  .card-badge {
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    color: #93C5FD;
+    font-family: var(--font-family-mono, monospace);
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 6px;
+  }
+
+  .card-body {
+    font-size: 11.5px;
+    color: #CBD5E1;
+    line-height: 1.55;
+    margin-bottom: 10px;
+  }
+
+  .card-specs-table {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 8px 10px;
+    margin-bottom: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .cst-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10.5px;
+    gap: 8px;
+  }
+
+  .cst-key {
+    color: #94A3B8;
+    font-family: var(--font-family-mono, monospace);
+  }
+
+  .cst-val {
+    color: #FFFFFF;
+    font-weight: 600;
+    text-align: right;
+  }
+
+  .card-footer {
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    padding-top: 10px;
+  }
+
+  .card-wa-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #38BDF8;
+    font-family: var(--font-family-display, sans-serif);
+    font-size: 11.5px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .card-wa-btn:hover {
+    color: #FFFFFF;
+    text-decoration: underline;
+  }
+
+  /* Right Collapsible Layer Drawer */
+  .cad-inspector-drawer {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 330px;
+    max-width: 90%;
+    background: rgba(11, 15, 25, 0.97);
+    backdrop-filter: blur(16px);
+    border-left: 1.5px solid rgba(56, 189, 248, 0.4);
+    box-shadow: -8px 0 28px rgba(0, 0, 0, 0.7);
+    z-index: 30;
+    transform: translateX(100%);
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    display: flex;
+    flex-direction: column;
+    padding: 16px;
+    overflow-y: auto;
+  }
+
+  .cad-inspector-drawer.open {
+    transform: translateX(0);
+  }
+
+  .drawer-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    padding-bottom: 12px;
+    margin-bottom: 12px;
+  }
+
+  .drawer-title-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .drawer-icon {
+    font-size: 20px;
+  }
+
+  .drawer-title {
+    font-family: var(--font-family-display, sans-serif);
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #FFFFFF;
+  }
+
+  .drawer-subtitle {
+    font-size: 10px;
+    color: #94A3B8;
+  }
+
+  .drawer-close-btn {
+    background: transparent;
+    border: none;
+    color: #94A3B8;
+    font-size: 24px;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .drawer-close-btn:hover {
+    color: #FFFFFF;
+  }
+
+  .drawer-tabs {
+    display: flex;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    margin-bottom: 14px;
+  }
+
+  .drawer-tab-btn {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: #94A3B8;
+    font-family: var(--font-family-display, sans-serif);
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 7px 4px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: center;
+  }
+
+  .drawer-tab-btn.active {
+    background: #1E436A;
+    color: #FFFFFF;
+    box-shadow: inset 0 -2px 0 #38BDF8;
+  }
+
+  .drawer-tab-pane {
+    display: none;
+    flex-direction: column;
+  }
+
+  .drawer-tab-pane.active {
+    display: flex;
+  }
+
+  .drawer-section {
+    margin-bottom: 16px;
+  }
+
+  .section-label {
+    font-family: var(--font-family-mono, monospace);
+    font-size: 10px;
+    font-weight: 700;
+    color: #38BDF8;
+    letter-spacing: 0.06em;
+    margin-bottom: 8px;
+  }
+
+  .preset-grid-compact {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+  }
+
+  .preset-card-btn {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    padding: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: left;
+  }
+
+  .preset-card-btn:hover {
+    background: rgba(30, 67, 106, 0.5);
+    border-color: #38BDF8;
+  }
+
+  .preset-card-btn.active {
+    background: #1E436A;
+    border-color: #38BDF8;
+    box-shadow: 0 0 10px rgba(56, 189, 248, 0.35);
+  }
+
+  .pc-icon {
+    font-size: 16px;
+  }
+
+  .pc-info {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .pc-text {
+    font-family: var(--font-family-display, sans-serif);
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #FFFFFF;
+  }
+
+  .pc-sub {
+    font-size: 8px;
+    color: #94A3B8;
+  }
+
+  .section-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+  }
+
+  .explode-val-badge {
+    font-family: var(--font-family-mono, monospace);
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #FFFFFF;
+    background: #1E436A;
+    padding: 2px 6px;
+    border: 1px solid #38BDF8;
+  }
+
+  .layer-checkbox-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .layer-toggle-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 7px 9px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .layer-toggle-row:hover {
+    background: rgba(30, 67, 106, 0.4);
+    border-color: rgba(56, 189, 248, 0.4);
+  }
+
+  .layer-chk {
+    display: none;
+  }
+
+  .chk-box {
+    width: 15px;
+    height: 15px;
+    border: 1.5px solid #64748B;
+    background: #0B0F19;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.15s ease;
+  }
+
+  .layer-chk:checked + .chk-box {
+    background: #1E436A;
+    border-color: #38BDF8;
+  }
+
+  .layer-chk:checked + .chk-box::after {
+    content: "✓";
+    color: #FFFFFF;
+    font-size: 10px;
+    font-weight: 800;
+  }
+
+  .chk-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .chk-title {
+    font-family: var(--font-family-display, sans-serif);
+    font-size: 10.5px;
+    color: #FFFFFF;
+    font-weight: 700;
+  }
+
+  .chk-sub {
+    font-size: 8.5px;
+    color: #94A3B8;
+  }
+
+  .layer-color-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50% !important;
+  }
+
+  .dot-cladding { background: #8C4021; }
+  .dot-insulation { background: #FACC15; }
+  .dot-interior { background: #ECF0F5; }
+  .dot-electrical { background: #38BDF8; }
+  .dot-chassis { background: #60A5FA; }
+
+  /* Range Slider */
+  .slider-wrapper {
+    margin: 6px 0;
+  }
+
+  .explode-range-slider {
+    width: 100%;
+    accent-color: #38BDF8;
+    cursor: pointer;
+  }
+
+  .slider-ticks {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-family-mono, monospace);
+    font-size: 9px;
+    color: #64748B;
+  }
+
+  /* Material Swatches Grid */
+  .material-swatches-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+  }
+
+  .swatch-btn {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    padding: 7px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .swatch-btn:hover {
+    border-color: #38BDF8;
+  }
+
+  .swatch-btn.active {
+    background: rgba(30, 67, 106, 0.6);
+    border-color: #38BDF8;
+    box-shadow: 0 0 10px rgba(56, 189, 248, 0.35);
+  }
+
+  .swatch-color {
+    width: 16px;
+    height: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    flex-shrink: 0;
+  }
+
+  .color-corten { background: #8C4021; }
+  .color-navy { background: #14223B; }
+  .color-white { background: #DDE4EC; }
+  .color-graphite { background: #272E39; }
+  .color-olive { background: #3D4B3C; }
+
+  .swatch-info {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+  }
+
+  .swatch-name {
+    font-family: var(--font-family-display, sans-serif);
+    font-size: 10px;
+    font-weight: 700;
+    color: #FFFFFF;
+  }
+
+  .swatch-sub {
+    font-size: 8px;
+    color: #94A3B8;
+  }
+
+  /* Flooring Swatches Grid */
+  .flooring-swatches-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .floor-swatch-btn {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    padding: 7px 9px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: left;
+  }
+
+  .floor-swatch-btn:hover {
+    border-color: #38BDF8;
+  }
+
+  .floor-swatch-btn.active {
+    background: rgba(30, 67, 106, 0.6);
+    border-color: #38BDF8;
+  }
+
+  .fs-swatch {
+    width: 18px;
+    height: 18px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    flex-shrink: 0;
+  }
+
+  .fs-wood { background: #7C4F34; }
+  .fs-vinyl { background: #334155; }
+  .fs-chequer { background: #94A3B8; }
+
+  .fs-title {
+    font-family: var(--font-family-display, sans-serif);
+    font-size: 10px;
+    color: #FFFFFF;
+    display: block;
+  }
+
+  .fs-sub {
+    font-size: 8px;
+    color: #94A3B8;
+  }
+
+  .spec-card-mini {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 10px;
+  }
+
+  .spec-card-mini strong {
+    font-family: var(--font-family-display, sans-serif);
+    font-size: 11px;
+    color: #38BDF8;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .spec-card-mini p {
+    font-size: 10px;
+    color: #CBD5E1;
+    line-height: 1.45;
+  }
+
+  .drawer-specs-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 10px;
+  }
+
+  .drawer-specs-table td {
+    padding: 6px 4px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .drawer-specs-table td:first-child {
+    color: #94A3B8;
+    font-family: var(--font-family-mono, monospace);
+    width: 44%;
+  }
+
+  .drawer-specs-table td:last-child {
+    color: #FFFFFF;
+    font-weight: 600;
+  }
+
+  .drawer-footer {
+    margin-top: auto;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 10px;
+  }
+
+  .drawer-spec-pill {
+    font-family: var(--font-family-mono, monospace);
+    font-size: 8.5px;
+    color: #94A3B8;
+    text-align: center;
+    line-height: 1.4;
+  }
+
+  /* Controls HUD (Bottom Pill Bar) */
+  .cad-controls-bar {
+    position: absolute;
+    bottom: 12px;
+    left: 12px;
+    right: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    pointer-events: none;
+    z-index: 10;
+    gap: 8px;
+  }
+
+  .cad-btn-group {
+    display: flex;
+    gap: 6px;
+    pointer-events: auto;
+    flex-wrap: wrap;
+  }
+
+  .cad-btn {
+    background: rgba(11, 15, 25, 0.9);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: #E2E8F0;
+    font-family: var(--font-family-display, sans-serif);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 7px 11px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+  }
+
+  .cad-btn-icon {
+    font-size: 12px;
+  }
+
+  .cad-btn:hover {
+    color: #FFFFFF;
+    border-color: #38BDF8;
+    background: rgba(30, 67, 106, 0.95);
+    transform: translateY(-1px);
+  }
+
+  .cad-btn.active {
+    color: #FFFFFF;
+    background: #1E436A;
+    border-color: #38BDF8;
+    box-shadow: 0 0 14px rgba(56, 189, 248, 0.45);
+  }
+
+  /* Responsive Container Queries */
+  @container cadroot (max-width: 720px) {
+    .cad-view-presets-bar {
+      display: none;
+    }
+  }
+
+  @container cadroot (max-width: 580px) {
+    .cad-header-bar {
+      top: 6px;
+      left: 6px;
+      right: 6px;
+      gap: 6px;
+    }
+    .cad-pill-main {
+      padding: 4px 8px;
+      gap: 5px;
+    }
+    .cad-pill-title {
+      font-size: 11px;
+    }
+    .cad-pill-specs {
+      font-size: 10px;
+    }
+    .cad-pill-action {
+      padding: 4px 8px;
+      font-size: 10px;
+    }
+    .cad-controls-bar {
+      bottom: 6px;
+      left: 6px;
+      right: 6px;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 5px;
+    }
+    .cad-btn-group {
+      justify-content: flex-start;
+      gap: 4px;
+    }
+    .cad-btn {
+      padding: 5px 8px;
+      font-size: 9.5px;
+      gap: 4px;
+    }
+    .cad-hotspot-card {
+      left: 8px;
+      right: 8px;
+      bottom: 50px;
+      max-width: none;
+    }
+    .cad-view-indicator {
+      top: 44px;
+      padding: 3px 8px;
+    }
+    .indicator-sub {
+      display: none;
+    }
+  }
+
+  @container cadroot (max-width: 380px) {
+    .cad-pill-specs,
+    .cad-pill-divider,
+    .cad-pill-hint {
+      display: none;
+    }
+    .btn-text-responsive {
+      display: none;
+    }
+  }
+</style>

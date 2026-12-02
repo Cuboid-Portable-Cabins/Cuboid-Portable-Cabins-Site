@@ -1,0 +1,661 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import EmptyMediaFrame from '../components/EmptyMediaFrame.astro';
+import { withBase } from '../utils/url';
+---
+
+<BaseLayout
+  title="About Us & Leadership — Cuboid Portable Cabins"
+  description="Discover Cuboid Portable Cabins. Led by Managing Director Alquam Shibli, delivering ISO certified prefabricated site offices and industrial cabins across India."
+  activePage="about"
+>
+  <!-- Architectural Hero Section (Matching About Mockup) -->
+  <section class="about-hero">
+    <div class="container">
+      <div class="about-hero-grid">
+        <div class="about-hero-content">
+          <span class="badge badge-blue">About Our Enterprise</span>
+          <h1 class="about-hero-h1">Precision Modular Engineering. <em>Built to Endure.</em></h1>
+          <p class="about-hero-p">
+            Cuboid Portable Cabins was founded with an unyielding standard: to replace flimsy temporary site sheds with precision-welded, thermally insulated, and aesthetically sharp modular workspaces engineered for the toughest industrial environments in India.
+          </p>
+          <div class="hero-actions">
+            <a href={withBase('/products')} class="btn btn-primary">Explore 14-Model Catalog</a>
+            <a href={withBase('/contact')} class="btn btn-outline" style="color: #fff; border-color: rgba(255,255,255,0.3);">Schedule Plant Visit</a>
+          </div>
+        </div>
+
+        <div class="about-hero-media-wrapper">
+          <EmptyMediaFrame
+            type="image"
+            src={withBase('/images/showcase/cuboid-standard-office-cabin-white.jpg')}
+            aspectRatio="4/3"
+            dimensionsLabel="Fabrication Yard"
+            modelCode="FACILITY-BLR"
+            caption="State-of-the-art 25,000 sq.ft fabrication yard and CNC shearing bay"
+            alt="Cuboid Fabrication Yard and Standard Office Cabin"
+          />
+          <div class="hero-stat-badge">
+            <div class="hsb-item">
+              <div class="hsb-val">10+</div>
+              <div class="hsb-label">Years of Rigour</div>
+            </div>
+            <div class="hsb-divider"></div>
+            <div class="hsb-item">
+              <div class="hsb-val">500+</div>
+              <div class="hsb-label">Units Installed</div>
+            </div>
+            <div class="hsb-divider"></div>
+            <div class="hsb-item">
+              <div class="hsb-val">98%</div>
+              <div class="hsb-label">Repeat Rate</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MD Leadership Card Section (Elevated Overlap from Mockup) -->
+  <section class="section section-md-quote">
+    <div class="container">
+      <div class="md-quote-card">
+        <div class="md-quote-grid">
+          <div class="md-photo-col">
+            <EmptyMediaFrame
+              type="image"
+              src={withBase('/images/showcase/cuboid-villa-exterior-entrance.jpg')}
+              aspectRatio="1/1"
+              dimensionsLabel="Factory Director"
+              modelCode="MD-LEADERSHIP"
+              caption="Alquam Shibli — Managing Director"
+              alt="Alquam Shibli — Managing Director"
+            />
+          </div>
+          <div class="md-text-col">
+            <span class="badge badge-navy">Leadership Directive</span>
+            <h2 class="md-quote-heading">"We do not build makeshift sheds. We engineer mobile industrial assets."</h2>
+            <blockquote class="md-quote-body">
+              "When an infrastructure conglomerate or plant director invests in relocatable site infrastructure, they require structural integrity that withstands punishing summer temperatures, torrential monsoons, and repeated 40-tonne crane lifts. Every Cuboid modular cabin is calculated to zero-deflection standards, ensuring your team works in quiet, climate-controlled comfort anywhere across India."
+            </blockquote>
+            <div class="md-sign-meta">
+              <div>
+                <strong class="md-name">Alquam Shibli</strong>
+                <span class="md-role">Managing Director & Chief Structural Engineer</span>
+              </div>
+              <div class="md-contact-direct">
+                <span class="mono-label">DIRECT DESK:</span>
+                <a href="tel:+916363915260" class="md-phone-link">+91 6363 915 260</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4-Step Engineering Methodology (from Mockup) -->
+  <section class="section section-grey">
+    <div class="container">
+      <div class="section-center-header">
+        <span class="badge badge-navy">Manufacturing Rigour</span>
+        <h2 class="section-title">Standardized 4-Step Fabrication Protocol</h2>
+        <p class="section-subtitle">Zero structural shortcuts. Every cabin undergoes robotic tolerance alignment and quality sign-off.</p>
+      </div>
+
+      <div class="grid-4 process-grid">
+        <div class="sharp-card process-card">
+          <div class="step-num">01</div>
+          <h4 class="step-title">Heavy ISMC Chassis Fabrication</h4>
+          <p class="step-desc">
+            Base chassis welded from certified Tata / SAIL ISMC 100mm/125mm channels with 4 crane lifting eyelets engineered for zero torsional warp.
+          </p>
+          <div class="step-badge">IS 2062 Structural Steel</div>
+        </div>
+
+        <div class="sharp-card process-card">
+          <div class="step-num">02</div>
+          <h4 class="step-title">Polyurethane Thermal Envelope</h4>
+          <p class="step-desc">
+            50mm or 80mm high-density (40 kg/m³) PUF insulated wall and ceiling panels locked with airtight cam/tongue-and-groove joints.
+          </p>
+          <div class="step-badge">R-Value: 2.8 m²K/W</div>
+        </div>
+
+        <div class="sharp-card process-card">
+          <div class="step-num">03</div>
+          <h4 class="step-title">Concealed FRLS Electrical & Fit-out</h4>
+          <p class="step-desc">
+            Concealed fire-retardant low-smoke copper conduits with Schneider/Havells MCB modular boards, 18mm marine plywood, and vinyl flooring.
+          </p>
+          <div class="step-badge">IS 694 FRLS Certified</div>
+        </div>
+
+        <div class="sharp-card process-card">
+          <div class="step-num">04</div>
+          <h4 class="step-title">Pre-Dispatch Monsoonal Pressure QA</h4>
+          <p class="step-desc">
+            Simulated 4-bar overhead shower water leak testing, insulation thermal scanning, and crane sling load test before release.
+          </p>
+          <div class="step-badge">100% Water-Tight Guaranteed</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Certified Standards Grid (Mockup Section) -->
+  <section class="section section-dark">
+    <div class="container">
+      <div class="section-center-header">
+        <span class="badge badge-blue">Compliance & Quality</span>
+        <h2 class="section-title" style="color: #fff;">Certified Indian & International Standards</h2>
+        <p class="section-subtitle" style="color: rgba(255,255,255,0.7);">
+          Every component sourced is backed by Mill Test Certificates (MTC) and rigorous compliance verification.
+        </p>
+      </div>
+
+      <div class="grid-4 cert-grid">
+        <div class="cert-card">
+          <div class="cert-code">ISO 9001:2015</div>
+          <h4 class="cert-title">Quality Management</h4>
+          <p class="cert-desc">Audited manufacturing processes ensuring standardized dimensions, weld penetration, and paint DFT.</p>
+        </div>
+
+        <div class="cert-card">
+          <div class="cert-code">IS 2062:2011</div>
+          <h4 class="cert-title">Structural Steel Grade E250</h4>
+          <p class="cert-desc">High yield strength steel sections ensuring cabins can be double-stacked without risk of column buckling.</p>
+        </div>
+
+        <div class="cert-card">
+          <div class="cert-code">IS 12436:1988</div>
+          <h4 class="cert-title">Rigid PUF Core Insulation</h4>
+          <p class="cert-desc">CFC/HCFC-free foam envelope offering superior acoustic attenuation and drastic reduction in AC power bills.</p>
+        </div>
+
+        <div class="cert-card">
+          <div class="cert-code">IS 710:2010</div>
+          <h4 class="cert-title">BWP Grade Marine Plywood</h4>
+          <p class="cert-desc">Boiling water proof 18mm high-density base boards resistant to moisture rot, fungal decay, and heavy pallet trucks.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Core Engineering Values Grid (Mockup Section) -->
+  <section class="section">
+    <div class="container">
+      <div class="section-center-header">
+        <span class="badge badge-navy">Our Ethos</span>
+        <h2 class="section-title">The Cuboid Commitment to Industrial Buyers</h2>
+      </div>
+
+      <div class="values-grid">
+        <div class="value-box">
+          <div class="value-icon-box">01</div>
+          <div>
+            <h3 class="value-h3">Zero Compromise on Gauge Thickness</h3>
+            <p class="value-p">
+              We never downgrade sheet or steel channel gauges to undercut bids. When we specify 100mm ISMC or 0.5mm PPGI coil, that exact gauge is delivered with full mill documentation.
+            </p>
+          </div>
+        </div>
+
+        <div class="value-box">
+          <div class="value-icon-box">02</div>
+          <div>
+            <h3 class="value-h3">Hermetic Climate Sealing</h3>
+            <p class="value-p">
+              Dust, rain, and extreme humidity ruin computers and test equipment inside site offices. Every seam on a Cuboid cabin receives industrial polyurethane elastomeric sealant.
+            </p>
+          </div>
+        </div>
+
+        <div class="value-box">
+          <div class="value-icon-box">03</div>
+          <div>
+            <h3 class="value-h3">Complete BOM Transparency</h3>
+            <p class="value-p">
+              Our instant price calculator and official quotes outline structural weight, panel thickness, and fixture brands item by item. No hidden surcharges or surprise extras.
+            </p>
+          </div>
+        </div>
+
+        <div class="value-box">
+          <div class="value-icon-box">04</div>
+          <div>
+            <h3 class="value-h3">On-Time Pan-India Dispatch</h3>
+            <p class="value-p">
+              Site mobilization delays cost millions. We maintain ready fabricated chassis in stock, enabling standard unit delivery within 5 to 7 days to any job site across India.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bottom CTA -->
+  <section class="section section-darker cta-banner-section">
+    <div class="container">
+      <div class="cta-banner-content">
+        <h2 class="cta-banner-title">Ready to Discuss Your Project's Mobile Infrastructure?</h2>
+        <p class="cta-banner-p">
+          Connect directly with Managing Director Alquam Shibli or our senior engineering desk for custom floor plans, load calculations, and formal RFQ proposals.
+        </p>
+        <div class="cta-banner-btns">
+          <a
+            href="https://wa.me/916363915260?text=Hi%20Cuboid%20Team%2C%20I%20would%20like%20to%20discuss%20a%20modular%20cabin%20requirement%20for%20our%20site."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-whatsapp btn-lg"
+          >
+            Direct WhatsApp Discussion (+91 6363 915 260)
+          </a>
+          <a href={withBase('/calculator')} class="btn btn-outline btn-lg" style="color: #fff; border-color: rgba(255,255,255,0.4);">
+            Instant Price Calculator
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  /* About Hero */
+  .about-hero {
+    background: radial-gradient(circle at 80% 20%, rgba(30, 67, 106, 0.45) 0%, #14223B 80%);
+    color: #fff;
+    padding: 80px 0 100px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .about-hero-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .about-hero-h1 {
+    font-family: var(--font-family-display);
+    font-size: clamp(2rem, 4vw, 3.25rem);
+    font-weight: 900;
+    line-height: 1.15;
+    letter-spacing: -0.8px;
+    margin: 1rem 0 1.25rem;
+    color: #FFFFFF;
+  }
+
+  .about-hero-h1 em {
+    font-style: normal;
+    color: #38BDF8;
+  }
+
+  .about-hero-p {
+    font-size: 1.05rem;
+    line-height: 1.65;
+    color: rgba(255, 255, 255, 0.85);
+    margin-bottom: 2rem;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .about-hero-media-wrapper {
+    position: relative;
+  }
+
+  .hero-stat-badge {
+    position: absolute;
+    bottom: -24px;
+    left: 20px;
+    right: 20px;
+    background: rgba(11, 15, 25, 0.95);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    padding: 16px 24px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+  }
+
+  .hsb-item {
+    text-align: center;
+  }
+
+  .hsb-val {
+    font-family: var(--font-family-display);
+    font-size: 1.6rem;
+    font-weight: 900;
+    color: #38BDF8;
+    line-height: 1;
+  }
+
+  .hsb-label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    color: #94A3B8;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    margin-top: 4px;
+  }
+
+  .hsb-divider {
+    width: 1px;
+    height: 32px;
+    background: rgba(255, 255, 255, 0.15);
+  }
+
+  /* MD Leadership Message Card (Elevated Overlap) */
+  .section-md-quote {
+    padding-top: 50px;
+  }
+
+  .md-quote-card {
+    background: #FFFFFF;
+    border: 1.5px solid var(--color-card-border);
+    box-shadow: 0 16px 40px rgba(20, 34, 59, 0.08);
+    padding: 48px;
+    position: relative;
+    z-index: 10;
+  }
+
+  .md-quote-grid {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 3.5rem;
+    align-items: center;
+  }
+
+  .md-photo-col {
+    width: 100%;
+  }
+
+  .md-quote-heading {
+    font-family: var(--font-family-display);
+    font-size: clamp(1.4rem, 2.5vw, 1.85rem);
+    font-weight: 800;
+    color: var(--color-brand-primary);
+    line-height: 1.25;
+    margin: 0.75rem 0 1.25rem;
+  }
+
+  .md-quote-body {
+    font-size: 1rem;
+    line-height: 1.65;
+    color: #334155;
+    border-left: 3px solid var(--color-brand-primary-light);
+    padding-left: 1.25rem;
+    margin-bottom: 1.75rem;
+    font-style: italic;
+  }
+
+  .md-sign-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    border-top: 1px solid var(--color-card-border);
+    padding-top: 1.25rem;
+  }
+
+  .md-name {
+    display: block;
+    font-family: var(--font-family-display);
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--color-brand-primary);
+  }
+
+  .md-role {
+    display: block;
+    font-size: 0.85rem;
+    color: #64748B;
+  }
+
+  .md-contact-direct {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .mono-label {
+    font-family: var(--font-family-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    color: #64748B;
+  }
+
+  .md-phone-link {
+    font-family: var(--font-family-mono);
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--color-brand-primary);
+  }
+
+  .md-phone-link:hover {
+    color: var(--color-brand-primary-light);
+    text-decoration: underline;
+  }
+
+  /* Process Cards */
+  .process-card {
+    background: #FFFFFF;
+    position: relative;
+    padding: 28px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .step-num {
+    font-family: var(--font-family-mono);
+    font-size: 2.25rem;
+    font-weight: 800;
+    color: rgba(70, 116, 159, 0.3);
+    line-height: 1;
+    margin-bottom: 1rem;
+  }
+
+  .step-title {
+    font-family: var(--font-family-display);
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: var(--color-brand-primary);
+    margin-bottom: 0.75rem;
+  }
+
+  .step-desc {
+    font-size: 0.875rem;
+    color: #64748B;
+    line-height: 1.55;
+    margin-bottom: 1.25rem;
+  }
+
+  .step-badge {
+    display: inline-block;
+    background: var(--color-bg-section);
+    border: 1px solid var(--color-card-border);
+    padding: 4px 8px;
+    font-family: var(--font-family-mono);
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--color-brand-primary);
+    align-self: flex-start;
+  }
+
+  /* Certifications Grid */
+  .section-dark {
+    background-color: var(--color-dark-bg, #0B0F19);
+    color: #FFFFFF;
+    border-top: 1px solid var(--color-dark-border, rgba(70, 116, 159, 0.25));
+    border-bottom: 1px solid var(--color-dark-border, rgba(70, 116, 159, 0.25));
+  }
+
+  .cert-grid {
+    margin-top: 2.5rem;
+  }
+
+  .cert-card {
+    background: rgba(20, 34, 59, 0.65);
+    border: 1.5px solid rgba(70, 116, 159, 0.35);
+    padding: 28px 22px;
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .cert-card:hover {
+    background: rgba(30, 67, 106, 0.65);
+    border-color: #38BDF8;
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+  }
+
+  .cert-code {
+    font-family: var(--font-family-mono);
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #38BDF8;
+    margin-bottom: 0.75rem;
+    letter-spacing: 0.05em;
+  }
+
+  .cert-title {
+    font-family: var(--font-family-display);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #FFFFFF;
+    margin-bottom: 0.5rem;
+  }
+
+  .cert-desc {
+    font-size: 0.825rem;
+    color: rgba(255, 255, 255, 0.75);
+    line-height: 1.55;
+  }
+
+  /* Values Grid */
+  .values-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+  }
+
+  .value-box {
+    background: #FFFFFF;
+    border: 1.5px solid var(--color-card-border);
+    padding: clamp(1.25rem, 3vw, 2rem);
+    display: flex;
+    gap: 1.25rem;
+    align-items: flex-start;
+    transition: all 0.25s ease;
+  }
+
+  .value-box:hover {
+    border-color: var(--color-brand-secondary);
+    box-shadow: 0 8px 24px rgba(20, 34, 59, 0.06);
+  }
+
+  .value-icon-box {
+    width: 48px;
+    height: 48px;
+    background: rgba(30, 67, 106, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-family: var(--font-family-mono);
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--color-brand-secondary);
+  }
+
+  .value-h3 {
+    font-family: var(--font-family-display);
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--color-brand-primary);
+    margin-bottom: 0.5rem;
+  }
+
+  .value-p {
+    font-size: 0.875rem;
+    color: #64748B;
+    line-height: 1.6;
+  }
+
+  /* Bottom CTA Banner */
+  .section-darker {
+    background-color: var(--color-dark-bg, #0B0F19);
+    border-top: 1px solid var(--color-dark-border, rgba(70, 116, 159, 0.25));
+    color: #FFFFFF;
+  }
+
+  .cta-banner-section {
+    padding: 70px 0;
+    text-align: center;
+  }
+
+  .cta-banner-content {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .cta-banner-title {
+    font-family: var(--font-family-display);
+    font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+    font-weight: 800;
+    color: #FFFFFF;
+    margin-bottom: 1rem;
+    line-height: 1.2;
+  }
+
+  .cta-banner-p {
+    font-size: 1.05rem;
+    color: rgba(255, 255, 255, 0.75);
+    margin-bottom: 2rem;
+    line-height: 1.6;
+  }
+
+  .cta-banner-btns {
+    display: flex;
+    justify-content: center;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+  }
+
+  @media (max-width: 960px) {
+    .about-hero-grid {
+      grid-template-columns: 1fr;
+      gap: 3rem;
+    }
+
+    .hero-stat-badge {
+      position: static;
+      margin-top: 1rem;
+    }
+
+    .md-quote-grid {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    .values-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .cta-banner-btns {
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .cta-banner-btns .btn {
+      width: 100%;
+    }
+  }
+</style>

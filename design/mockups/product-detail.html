@@ -1,0 +1,1865 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cuboid Portable Cabins — Product Specification & Engineering Details</title>
+  <meta name="description"
+    content="Technical specifications, multi-angle imagery, and quotation builder for Cuboid Portable Cabins." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap"
+    rel="stylesheet" />
+  <style>
+    /* ============================================================
+       DESIGN TOKENS — Cuboid Brand System
+    ============================================================ */
+    :root {
+      --brand-navy: #14223B;
+      --brand-blue: #46749F;
+      --brand-marine: #1E436A;
+      --bg: #FFFFFF;
+      --bg-section: #F4F5F7;
+      --card-bg: #FFFFFF;
+      --card-border: #E2E8F0;
+      --text-heading: #14223B;
+      --text-body: #26292C;
+      --text-muted: #64748B;
+      --dark-bg: #26292C;
+      --dark-surface: #1D1F22;
+      --dark-card: #303438;
+      --dark-border: rgba(255, 255, 255, 0.10);
+      --font-display: 'Outfit', system-ui, sans-serif;
+      --font-body: 'Inter', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --shadow-sm: 0 1px 3px rgba(20, 34, 59, 0.08);
+      --shadow-md: 0 4px 12px rgba(20, 34, 59, 0.08), 0 1px 2px rgba(20, 34, 59, 0.04);
+      --shadow-lg: 0 12px 30px rgba(20, 34, 59, 0.12);
+      --t: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      border-radius: 0 !important;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--text-body);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      font-family: inherit;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    .section {
+      padding: 80px 0;
+    }
+
+    .section--alt {
+      background: var(--bg-section);
+    }
+
+    .section--dark {
+      background: var(--dark-bg);
+    }
+
+    .section--darker {
+      background: var(--dark-surface);
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--brand-blue);
+      display: block;
+      margin-bottom: 12px;
+    }
+
+    .section-h2 {
+      font-family: var(--font-display);
+      font-size: clamp(26px, 3.5vw, 36px);
+      font-weight: 800;
+      color: var(--text-heading);
+      line-height: 1.2;
+      letter-spacing: -0.5px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 14px;
+      padding: 13px 26px;
+      border: none;
+      cursor: pointer;
+      transition: all var(--t);
+      letter-spacing: 0.01em;
+    }
+
+    .btn-primary {
+      background: var(--brand-marine);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--brand-navy);
+      box-shadow: var(--shadow-lg);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: var(--bg-section);
+      color: var(--brand-navy);
+      border: 1.5px solid var(--card-border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--brand-navy);
+      color: #fff;
+      border-color: var(--brand-navy);
+    }
+
+    .btn-whatsapp {
+      background: #25D366;
+      color: #fff;
+    }
+
+    .btn-whatsapp:hover {
+      background: #1DA851;
+      box-shadow: 0 8px 24px rgba(37, 211, 102, 0.35);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline-white {
+      background: transparent;
+      color: #fff;
+      border: 1.5px solid rgba(255, 255, 255, 0.4);
+    }
+
+    .btn-outline-white:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.7);
+    }
+
+    /* Announcement Bar */
+    .ann-bar {
+      background: var(--brand-navy);
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 12px;
+      font-weight: 500;
+      text-align: center;
+      padding: 9px 16px;
+      letter-spacing: 0.03em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .ann-bar strong {
+      color: #fff;
+    }
+
+    .ann-bar a {
+      color: var(--brand-blue);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .ann-pulse {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      background: #25D366;
+      animation: annPulse 2s infinite;
+    }
+
+    @keyframes annPulse {
+
+      0%,
+      100% {
+        opacity: 1
+      }
+
+      50% {
+        opacity: 0.4
+      }
+    }
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      height: 72px;
+      padding: 0 32px;
+      display: flex;
+      align-items: center;
+      background: var(--dark-surface);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .navbar-inner {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .navbar-logo-img {
+      height: 38px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .navbar-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .navbar-links a {
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 14px;
+      font-weight: 500;
+      transition: color var(--t);
+    }
+
+    .navbar-links a:hover,
+    .navbar-links a.active {
+      color: #fff;
+    }
+
+    .navbar-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .navbar-phone {
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 13.5px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .navbar-phone svg {
+      width: 14px;
+      height: 14px;
+      stroke: var(--brand-blue);
+    }
+
+    /* Breadcrumbs */
+    .breadcrumb-bar {
+      background: #F8FAFC;
+      border-bottom: 1px solid var(--card-border);
+      padding: 14px 0;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .breadcrumb-bar a {
+      color: var(--brand-blue);
+      transition: color var(--t);
+    }
+
+    .breadcrumb-bar a:hover {
+      color: var(--brand-navy);
+      text-decoration: underline;
+    }
+
+    .breadcrumb-current {
+      color: var(--text-heading);
+      font-weight: 600;
+    }
+
+    /* Product Showcase Split */
+    .product-showcase {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 40px;
+      margin-top: 32px;
+      align-items: start;
+    }
+
+    /* Left: Gallery */
+    .gallery-stage {
+      position: relative;
+      background: #0B0F19;
+      aspect-ratio: 16/10;
+      overflow: hidden;
+      border: 1px solid var(--card-border);
+      box-shadow: var(--shadow-md);
+    }
+
+    .gallery-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: opacity 0.25s ease, transform 0.4s ease;
+    }
+
+    .gallery-tag {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(6px);
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .gallery-dim-tag {
+      position: absolute;
+      bottom: 16px;
+      right: 16px;
+      background: rgba(20, 34, 59, 0.9);
+      color: #38BDF8;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+
+    .gallery-thumbs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .gallery-thumb-btn {
+      position: relative;
+      aspect-ratio: 4/3;
+      border: 2px solid transparent;
+      overflow: hidden;
+      background: #1E293B;
+      cursor: pointer;
+      padding: 0;
+      transition: all var(--t);
+    }
+
+    .gallery-thumb-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .gallery-thumb-btn.active {
+      border-color: var(--brand-marine);
+      box-shadow: 0 0 12px rgba(30, 67, 106, 0.4);
+    }
+
+    .gallery-thumb-btn:hover:not(.active) {
+      border-color: rgba(30, 67, 106, 0.5);
+    }
+
+    /* Media Switcher Row */
+    .media-mode-bar {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .media-mode-btn {
+      flex: 1;
+      padding: 10px 14px;
+      background: var(--bg-section);
+      border: 1px solid var(--card-border);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-heading);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all var(--t);
+    }
+
+    .media-mode-btn.active,
+    .media-mode-btn:hover {
+      background: var(--brand-navy);
+      color: #fff;
+      border-color: var(--brand-navy);
+    }
+
+    /* Right: Specs & Live Customizer */
+    .prod-details-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .badge-cat {
+      background: var(--brand-marine);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .badge-code {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .prod-h1 {
+      font-family: var(--font-display);
+      font-size: clamp(28px, 3.5vw, 36px);
+      font-weight: 900;
+      color: var(--text-heading);
+      line-height: 1.15;
+      margin-bottom: 12px;
+      letter-spacing: -0.5px;
+    }
+
+    .rating-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .rating-stars {
+      color: #F59E0B;
+      font-weight: bold;
+    }
+
+    /* Price Box */
+    .price-box {
+      background: #F8FAFC;
+      border-left: 4px solid var(--brand-marine);
+      padding: 18px 22px;
+      margin-bottom: 24px;
+      border-top: 1px solid var(--card-border);
+      border-right: 1px solid var(--card-border);
+      border-bottom: 1px solid var(--card-border);
+    }
+
+    .price-amount {
+      font-family: var(--font-display);
+      font-size: 32px;
+      font-weight: 900;
+      color: var(--brand-marine);
+      letter-spacing: -0.8px;
+      line-height: 1;
+    }
+
+    .price-disclaimer {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    /* Key Metrics Matrix */
+    .metrics-matrix {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .metric-cell {
+      background: var(--bg-section);
+      border: 1px solid var(--card-border);
+      padding: 12px 14px;
+    }
+
+    .metric-cell-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .metric-cell-val {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text-heading);
+    }
+
+    /* Interactive Customizer */
+    .customizer-box {
+      border: 1.5px solid var(--card-border);
+      background: #FFFFFF;
+      padding: 20px 22px;
+      margin-bottom: 24px;
+    }
+
+    .customizer-title {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text-heading);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .opt-group {
+      margin-bottom: 14px;
+    }
+
+    .opt-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .opt-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-heading);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .opt-radios {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .opt-radio-label {
+      flex: 1;
+      min-width: 140px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 12px;
+      background: var(--bg-section);
+      border: 1.5px solid var(--card-border);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-body);
+      cursor: pointer;
+      transition: all var(--t);
+    }
+
+    .opt-radio-label input {
+      accent-color: var(--brand-marine);
+    }
+
+    .opt-radio-label.checked {
+      border-color: var(--brand-marine);
+      background: rgba(30, 67, 106, 0.06);
+      color: var(--brand-marine);
+    }
+
+    /* Actions */
+    .actions-row {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .actions-row .btn {
+      flex: 1;
+      justify-content: center;
+      padding: 14px 20px;
+      font-size: 14px;
+    }
+
+    /* Specification Tabs */
+    .spec-tabs-nav {
+      display: flex;
+      border-bottom: 2px solid var(--card-border);
+      gap: 8px;
+      overflow-x: auto;
+      margin-bottom: 24px;
+    }
+
+    .spec-tab-btn {
+      padding: 12px 20px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: transparent;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -2px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all var(--t);
+    }
+
+    .spec-tab-btn.active {
+      color: var(--brand-marine);
+      border-bottom-color: var(--brand-marine);
+    }
+
+    .spec-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 32px;
+      background: #FFFFFF;
+      border: 1px solid var(--card-border);
+    }
+
+    .spec-table th,
+    .spec-table td {
+      padding: 14px 18px;
+      text-align: left;
+      border-bottom: 1px solid var(--card-border);
+      font-size: 13.5px;
+    }
+
+    .spec-table th {
+      background: var(--bg-section);
+      font-family: var(--font-display);
+      font-weight: 700;
+      color: var(--text-heading);
+      width: 32%;
+    }
+
+    .spec-table td {
+      color: var(--text-body);
+      line-height: 1.5;
+    }
+
+    .spec-table tr:last-child th,
+    .spec-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* CAD Blueprint Section */
+    .cad-schematic-box {
+      background: var(--dark-surface);
+      color: #fff;
+      padding: 32px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      margin-bottom: 40px;
+    }
+
+    .cad-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .cad-canvas-wrap {
+      background: #0B0F19;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 280px;
+      position: relative;
+    }
+
+    .cad-legend-row {
+      display: flex;
+      gap: 16px;
+      margin-top: 12px;
+      font-size: 11px;
+      color: #94A3B8;
+      font-family: var(--font-mono);
+    }
+
+    .cad-legend-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      margin-right: 4px;
+    }
+
+    /* Similar Products */
+    .similar-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 24px;
+    }
+
+    .product-card {
+      background: var(--card-bg);
+      border: 1.5px solid var(--card-border);
+      overflow: hidden;
+      transition: all var(--t);
+    }
+
+    .product-card:hover {
+      box-shadow: var(--shadow-lg);
+      transform: translateY(-4px);
+    }
+
+    .prod-img-wrap {
+      position: relative;
+      aspect-ratio: 4/3;
+      overflow: hidden;
+      background: var(--bg-section);
+    }
+
+    .prod-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .prod-cat-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      background: var(--brand-navy);
+      color: #fff;
+      padding: 4px 9px;
+    }
+
+    .prod-dim-badge {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      font-size: 10.5px;
+      font-weight: 800;
+      background: #fff;
+      color: var(--brand-navy);
+      padding: 4px 9px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+    }
+
+    .prod-body {
+      padding: 18px 20px 20px;
+    }
+
+    .prod-name {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-heading);
+      margin-bottom: 6px;
+    }
+
+    .prod-price {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--brand-marine);
+      margin-bottom: 14px;
+    }
+
+    .prod-price span {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+      font-family: var(--font-body);
+    }
+
+    .prod-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .prod-actions .btn {
+      flex: 1;
+      justify-content: center;
+      padding: 10px;
+      font-size: 12.5px;
+    }
+
+    /* Footer */
+    .footer {
+      background: var(--dark-bg);
+      color: rgba(255, 255, 255, 0.7);
+      padding: 64px 0 32px;
+      border-top: 1px solid var(--dark-border);
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 32px;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1.5fr;
+      gap: 40px;
+    }
+
+    .footer-logo-img {
+      height: 36px;
+      width: auto;
+      object-fit: contain;
+      margin-bottom: 16px;
+      filter: brightness(1.2);
+    }
+
+    .footer-heading {
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 16px;
+    }
+
+    .footer-links li {
+      margin-bottom: 10px;
+    }
+
+    .footer-links a {
+      color: rgba(255, 255, 255, 0.6);
+      font-size: 13.5px;
+      transition: color var(--t);
+    }
+
+    .footer-links a:hover {
+      color: #fff;
+    }
+
+    .footer-contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 12px;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    .footer-contact-item svg {
+      width: 16px;
+      height: 16px;
+      stroke: var(--brand-blue);
+      flex-shrink: 0;
+      margin-top: 3px;
+    }
+
+    .footer-bottom {
+      max-width: 1200px;
+      margin: 40px auto 0;
+      padding: 24px 32px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+    }
+
+    /* Floating WA FAB */
+    .whatsapp-fab {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      z-index: 500;
+      width: 58px;
+      height: 58px;
+      background: #25D366;
+      border-radius: 50% !important;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 24px rgba(37, 211, 102, 0.45);
+      transition: all var(--t);
+    }
+
+    .whatsapp-fab:hover {
+      transform: scale(1.1);
+      box-shadow: 0 12px 30px rgba(37, 211, 102, 0.6);
+    }
+
+    .whatsapp-fab svg {
+      width: 30px;
+      height: 30px;
+    }
+
+    /* Notification Toast */
+    .toast-msg {
+      position: fixed;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: var(--dark-surface);
+      color: #fff;
+      padding: 14px 24px;
+      font-size: 13px;
+      font-weight: 600;
+      border-left: 4px solid #10B981;
+      box-shadow: var(--shadow-lg);
+      transition: transform 0.3s ease;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .toast-msg.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 900px) {
+      .product-showcase {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .metrics-matrix {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .cad-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .similar-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-inner {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .navbar-links,
+      .navbar-phone {
+        display: none;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .footer-inner {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Hide scrollbars across browsers while keeping smooth movement */
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 76px;
+    }
+
+    .spec-tabs-nav,
+    .gallery-thumbs,
+    body {
+      scrollbar-width: none !important;
+      -ms-overflow-style: none !important;
+    }
+
+    .spec-tabs-nav::-webkit-scrollbar,
+    .gallery-thumbs::-webkit-scrollbar {
+      display: none !important;
+      width: 0 !important;
+      height: 0 !important;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- 00 — ANNOUNCEMENT BAR -->
+  <div class="ann-bar">
+    <span class="ann-pulse"></span>
+    <span>🚚 <strong>Pan-India 7–10 Day Delivery</strong> · Turnkey Site Offices ·
+      <a href="https://wa.me/918884986140">WhatsApp Engineering Desk ↗</a></span>
+  </div>
+
+  <!-- 01 — NAVBAR -->
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="navbar-inner">
+      <a href="home-page-design.html" class="navbar-logo">
+        <img src="../../branding/logos/cuboid-logo-horizontal-dark.png" alt="Cuboid Portable Cabins"
+          class="navbar-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+        <div style="display:none; align-items:center; gap:8px;">
+          <div
+            style="width:32px;height:32px;background:var(--brand-marine);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;">
+            C</div>
+          <span
+            style="font-family:var(--font-display);font-weight:900;font-size:17px;color:#fff;letter-spacing:0.06em;">CUBOID</span>
+        </div>
+      </a>
+
+      <ul class="navbar-links">
+        <li><a href="home-page-design.html#home">Home</a></li>
+        <li><a href="home-page-design.html#categories" class="active">Cabins Catalogue</a></li>
+        <li><a href="home-page-design.html#calculator">Price Calculator</a></li>
+        <li><a href="home-page-design.html#lookbook">Lookbook</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="home-page-design.html#contact-section">Contact</a></li>
+      </ul>
+
+      <div class="navbar-right">
+        <div class="navbar-phone">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+            <path
+              d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 8.81 19.79 19.79 0 01.12 2.18 2 2 0 012.11 0h3a2 2 0 012 1.72c.247.737.493 1.474.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c1.336.207 2.073.453 2.81.7A2 2 0 0122 14.92z" />
+          </svg>
+          +91 88849 86140
+        </div>
+        <a href="https://wa.me/918884986140" class="btn btn-whatsapp" style="padding:9px 16px;font-size:12.5px;">Get
+          Quote</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 02 — BREADCRUMBS -->
+  <div class="breadcrumb-bar">
+    <div class="container">
+      <a href="home-page-design.html">Home</a> &nbsp;/&nbsp;
+      <a href="home-page-design.html#products">Featured Cabins</a> &nbsp;/&nbsp;
+      <span id="bcCategory">Office Cabins</span> &nbsp;/&nbsp;
+      <span class="breadcrumb-current" id="bcTitle">Standard Office Cabin (20ft × 10ft)</span>
+    </div>
+  </div>
+
+  <!-- 03 — PRODUCT SHOWCASE -->
+  <section class="section" style="padding-top: 32px;">
+    <div class="container">
+      <div class="product-showcase">
+
+        <!-- Left Column: Gallery & Multi-Media -->
+        <div>
+          <div class="gallery-stage" id="galleryStage">
+            <img src="./assets/office_cabin_card_1792775020648.jpg" id="galleryActiveImg" alt="Main View" />
+            <div class="gallery-tag" id="galleryActiveTag">📸 Elevation 01 — Isometric Exterior</div>
+            <div class="gallery-dim-tag" id="galleryDimTag">20' (L) × 10' (W) × 8.5' (H)</div>
+          </div>
+
+          <!-- Thumbnails Strip -->
+          <div class="gallery-thumbs" id="galleryThumbsRow">
+            <!-- Populated dynamically -->
+          </div>
+
+          <!-- View Mode Toggles -->
+          <div class="media-mode-bar">
+            <button class="media-mode-btn active" id="btnModePhoto" onclick="switchMediaMode('photo')">📸 8K
+              Multi-View</button>
+            <button class="media-mode-btn" id="btnModeBlueprint" onclick="switchMediaMode('blueprint')">📐 CAD
+              Blueprint</button>
+            <button class="media-mode-btn" id="btnModeVideo" onclick="switchMediaMode('video')">🎬 4K Video
+              Tour</button>
+          </div>
+
+          <!-- Factory Certifications Callout -->
+          <div
+            style="margin-top: 24px; padding: 18px 20px; background: #F8FAFC; border: 1px solid var(--card-border); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;">
+            <div
+              style="font-size: 12px; color: var(--text-heading); font-weight: 700; display:flex; align-items:center; gap:8px;">
+              <span style="color:#059669;font-size:16px;">🛡️</span> ISO 9001:2015 Certified Manufacturing Facility
+            </div>
+            <button class="btn btn-secondary" onclick="triggerDownloadBrochure()"
+              style="padding: 7px 14px; font-size: 11.5px;">
+              📥 Download CAD PDF Sheet
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Column: Specs, Customizer, & RFQ -->
+        <div>
+          <div class="prod-details-meta">
+            <span class="badge-cat" id="badgeCat">OFFICE CABIN</span>
+            <span class="badge-code" id="badgeCode">MODEL: CP-OFF-2010</span>
+            <span style="font-size: 12px; color: #059669; font-weight: 700;">● Available for Immediate Dispatch</span>
+          </div>
+
+          <h1 class="prod-h1" id="prodH1">Standard Office Cabin (20ft × 10ft)</h1>
+
+          <div class="rating-row">
+            <span class="rating-stars">★★★★★</span>
+            <strong style="color:var(--text-heading);">4.9 / 5.0</strong>
+            <span>(140+ Corporate & Infra Site Deployments)</span>
+          </div>
+
+          <p style="font-size: 14.5px; color: var(--text-body); line-height: 1.6; margin-bottom: 20px;"
+            id="prodSummary">
+            Engineered with high-tensile 100mm ISMC steel channel base, 50mm PUF thermal insulated sandwich panels, and
+            pre-wired concealed copper circuits. Ready for immediate plug-and-play site operations.
+          </p>
+
+          <!-- Pricing Banner -->
+          <div class="price-box">
+            <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px;">
+              <div>
+                <span
+                  style="font-size:12px; color:var(--text-muted); font-weight:600; text-transform:uppercase; letter-spacing:0.06em;">Configured
+                  Starting Rate</span>
+                <div class="price-amount" id="configuredPrice">₹1,85,000</div>
+              </div>
+              <div style="background:#D1FAE5; color:#065F46; font-size:11.5px; font-weight:700; padding:4px 10px;"
+                id="deliveryBadge">
+                ⏱️ 7–10 Days Lead Time
+              </div>
+            </div>
+            <div class="price-disclaimer">* Ex-Factory Bengaluru. Price excludes 18% GST and inter-state logistics.
+              Final quotation confirmed upon site survey.</div>
+          </div>
+
+          <!-- Key Metrics Matrix -->
+          <div class="metrics-matrix">
+            <div class="metric-cell">
+              <div class="metric-cell-label">Floor Area</div>
+              <div class="metric-cell-val" id="metricArea">200 sq.ft</div>
+            </div>
+            <div class="metric-cell">
+              <div class="metric-cell-label">Clear Height</div>
+              <div class="metric-cell-val" id="metricHeight">8.5 ft</div>
+            </div>
+            <div class="metric-cell">
+              <div class="metric-cell-label">Chassis Base</div>
+              <div class="metric-cell-val" id="metricChassis">100mm ISMC</div>
+            </div>
+            <div class="metric-cell">
+              <div class="metric-cell-label">Capacity</div>
+              <div class="metric-cell-val" id="metricCapacity">4–6 Desks</div>
+            </div>
+          </div>
+
+          <!-- Live Specification Customizer -->
+          <div class="customizer-box">
+            <div class="customizer-title">
+              <span>🎛️ Configure Cabin Options</span>
+              <span style="font-size:11px; font-weight:600; color:var(--brand-blue);">Live Price Recalculation</span>
+            </div>
+
+            <!-- Option 1: Wall Insulation -->
+            <div class="opt-group">
+              <span class="opt-label">1. Wall & Roof Thermal Insulation:</span>
+              <div class="opt-radios">
+                <label class="opt-radio-label checked" onclick="selectOption('insulation', 0, this)">
+                  <input type="radio" name="opt_ins" checked />
+                  <span>50mm PUF Core (Standard)</span>
+                  <strong style="color:var(--text-muted);">Incl.</strong>
+                </label>
+                <label class="opt-radio-label" onclick="selectOption('insulation', 18000, this)">
+                  <input type="radio" name="opt_ins" />
+                  <span>80mm Extreme Thermal PUF</span>
+                  <strong style="color:var(--brand-marine);">+₹18,000</strong>
+                </label>
+              </div>
+            </div>
+
+            <!-- Option 2: Interior Finishing -->
+            <div class="opt-group">
+              <span class="opt-label">2. Ceiling & Interior Fit-Out:</span>
+              <div class="opt-radios">
+                <label class="opt-radio-label checked" onclick="selectOption('ceiling', 0, this)">
+                  <input type="radio" name="opt_ceil" checked />
+                  <span>Standard PPGI Ribbed Ceiling</span>
+                  <strong style="color:var(--text-muted);">Incl.</strong>
+                </label>
+                <label class="opt-radio-label" onclick="selectOption('ceiling', 18000, this)">
+                  <input type="radio" name="opt_ceil" />
+                  <span>Acoustic False Ceiling + LED</span>
+                  <strong style="color:var(--brand-marine);">+₹18,000</strong>
+                </label>
+              </div>
+            </div>
+
+            <!-- Option 3: Restroom Attachment -->
+            <div class="opt-group">
+              <span class="opt-label">3. Attached Self-Contained Toilet:</span>
+              <div class="opt-radios">
+                <label class="opt-radio-label checked" onclick="selectOption('toilet', 0, this)">
+                  <input type="radio" name="opt_toi" checked />
+                  <span>No Washroom Attached</span>
+                  <strong style="color:var(--text-muted);">None</strong>
+                </label>
+                <label class="opt-radio-label" onclick="selectOption('toilet', 35000, this)">
+                  <input type="radio" name="opt_toi" />
+                  <span>Attached Ceramic Toilet Unit</span>
+                  <strong style="color:var(--brand-marine);">+₹35,000</strong>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- CTAs -->
+          <div class="actions-row">
+            <a href="#" class="btn btn-whatsapp" id="btnQuoteWa" target="_blank" rel="noopener">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+              </svg>
+              Get Official WhatsApp Quote
+            </a>
+            <a href="tel:+918884986140" class="btn btn-secondary">
+              📞 Call Sales Desk
+            </a>
+          </div>
+
+          <div style="font-size: 12px; color: var(--text-muted); text-align: center;">
+            🔒 Official quotation includes GST registration invoice, manufacturer test certificate & 10-year chassis
+            warranty.
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 — TABBED TECHNICAL SPECIFICATIONS -->
+  <section class="section section--alt" id="technical-specs">
+    <div class="container">
+      <div style="text-align: center; max-width: 680px; margin: 0 auto 36px;">
+        <span class="eyebrow">Comprehensive Engineering Specifications</span>
+        <h2 class="section-h2">Built to industrial structural codes.</h2>
+        <p style="font-size: 14.5px; color: var(--text-muted); margin-top: 8px;">
+          Manufactured in compliance with Indian Standards (IS 2062 steel & IS 12436 thermal performance).
+        </p>
+      </div>
+
+      <!-- Specification Tabs -->
+      <div class="spec-tabs-nav">
+        <button class="spec-tab-btn active" onclick="switchSpecTab('structure', this)">🏗️ Structural Frame &
+          Chassis</button>
+        <button class="spec-tab-btn" onclick="switchSpecTab('panels', this)">🛡️ Insulation & Wall Panels</button>
+        <button class="spec-tab-btn" onclick="switchSpecTab('electrical', this)">⚡ Electricals & HVAC</button>
+        <button class="spec-tab-btn" onclick="switchSpecTab('doors', this)">🚪 Doors, Windows & Flooring</button>
+        <button class="spec-tab-btn" onclick="switchSpecTab('logistics', this)">🚚 Rigging & Site Prep</button>
+      </div>
+
+      <!-- Active Table View -->
+      <table class="spec-table" id="specTable">
+        <tbody id="specTableBody">
+          <!-- Populated by JS -->
+        </tbody>
+      </table>
+
+      <!-- 05 — CAD SCHEMATIC OVERVIEW -->
+      <div class="cad-schematic-box">
+        <div class="cad-grid">
+          <div>
+            <span class="eyebrow" style="color:#38BDF8;">Engineering Blueprint & Floorplan</span>
+            <h3 style="font-family:var(--font-display); font-size: 22px; font-weight:800; margin-bottom: 12px;">
+              Dimensional CAD Layout & Load Distribution
+            </h3>
+            <p style="font-size: 13.5px; color: #CBD5E1; line-height: 1.6; margin-bottom: 18px;">
+              Equipped with structural corner lifting lugs certified for 5-tonne vertical crane sling rigging. Floor
+              joists spaced at 400mm c/c with 250 kg/m² uniform distributed live load capacity.
+            </p>
+            <ul style="font-size: 13px; color: #94A3B8; line-height: 1.8; margin-bottom: 20px;">
+              <li>• Heavy-duty ISMC 100 × 50mm perimeter steel members</li>
+              <li>• Pre-routed conduit channels avoiding thermal bridge leakage</li>
+              <li>• Dual 100mm forklift pockets with 1200mm center spacing</li>
+              <li>• Weatherproof exterior silicone seal along all modular seams</li>
+            </ul>
+            <button class="btn btn-secondary" onclick="triggerDownloadBrochure()"
+              style="background:rgba(255,255,255,0.08); border-color:rgba(255,255,255,0.2); color:#fff;">
+              📐 Download 2D AutoCAD .DWG / PDF
+            </button>
+          </div>
+
+          <div class="cad-canvas-wrap">
+            <svg width="340" height="190" viewBox="0 0 340 190" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Outer Frame -->
+              <rect x="20" y="20" width="300" height="150" stroke="#38BDF8" stroke-width="2.5" stroke-dasharray="0"
+                fill="rgba(14, 165, 233, 0.05)" />
+              <!-- Cross Joists -->
+              <line x1="80" y1="20" x2="80" y2="170" stroke="rgba(56, 189, 248, 0.4)" stroke-width="1.5"
+                stroke-dasharray="3 3" />
+              <line x1="140" y1="20" x2="140" y2="170" stroke="rgba(56, 189, 248, 0.4)" stroke-width="1.5"
+                stroke-dasharray="3 3" />
+              <line x1="200" y1="20" x2="200" y2="170" stroke="rgba(56, 189, 248, 0.4)" stroke-width="1.5"
+                stroke-dasharray="3 3" />
+              <line x1="260" y1="20" x2="260" y2="170" stroke="rgba(56, 189, 248, 0.4)" stroke-width="1.5"
+                stroke-dasharray="3 3" />
+              <!-- Door Swing -->
+              <path d="M 270 170 A 40 40 0 0 1 310 130" stroke="#F59E0B" stroke-width="2" stroke-dasharray="4 4"
+                fill="none" />
+              <line x1="270" y1="170" x2="310" y2="170" stroke="#F59E0B" stroke-width="2.5" />
+              <!-- Windows -->
+              <rect x="50" y="16" width="60" height="8" fill="#10B981" />
+              <rect x="170" y="16" width="60" height="8" fill="#10B981" />
+              <!-- Dimension markers -->
+              <text x="145" y="10" fill="#38BDF8" font-family="monospace" font-size="10" font-weight="bold">20'
+                (6096mm)</text>
+              <text x="325" y="100" fill="#38BDF8" font-family="monospace" font-size="10" font-weight="bold">10'
+                (3048mm)</text>
+              <!-- Center label -->
+              <text x="110" y="100" fill="#94A3B8" font-family="sans-serif" font-size="12" font-weight="bold">USABLE
+                AREA: 200 SQ.FT</text>
+            </svg>
+            <div class="cad-legend-row">
+              <span><span class="cad-legend-dot" style="background:#38BDF8;"></span>ISMC Steel</span>
+              <span><span class="cad-legend-dot" style="background:#10B981;"></span>Aluminium Window</span>
+              <span><span class="cad-legend-dot" style="background:#F59E0B;"></span>Flush Door</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 06 — SIMILAR / RELATED CABINS -->
+  <section class="section">
+    <div class="container">
+      <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom: 32px;">
+        <div>
+          <span class="eyebrow">Related Cabin Variants</span>
+          <h2 class="section-h2">Explore alternate configurations.</h2>
+        </div>
+        <a href="home-page-design.html#products" class="btn btn-secondary">
+          View All 36 Cabins →
+        </a>
+      </div>
+
+      <div class="similar-grid" id="similarCardsGrid">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 — FOOTER -->
+  <footer class="footer" role="contentinfo">
+    <div class="footer-inner">
+      <div>
+        <img src="../../branding/logos/cuboid-logo-horizontal-dark.png" alt="Cuboid Portable Cabins"
+          class="footer-logo-img" onerror="this.style.display='none';" />
+        <p style="font-size:13px; line-height:1.6; color:rgba(255,255,255,0.65);">
+          ISO 9001:2015 certified modular cabin manufacturing and engineering. Delivering rugged, all-weather portable
+          offices across India since 2010.
+        </p>
+      </div>
+      <div>
+        <div class="footer-heading">Categories</div>
+        <ul class="footer-links">
+          <li><a href="product-detail.html?id=prod-1">Office Cabins</a></li>
+          <li><a href="product-detail.html?id=prod-2">Security Cabins</a></li>
+          <li><a href="product-detail.html?id=prod-3">Accommodation Units</a></li>
+          <li><a href="product-detail.html?id=prod-6">Sanitary Blocks</a></li>
+          <li><a href="product-detail.html?id=prod-5">Double-Unit Modular</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-heading">Tools & Resources</div>
+        <ul class="footer-links">
+          <li><a href="home-page-design.html#calculator">Instant Price Calculator</a></li>
+          <li><a href="home-page-design.html#lookbook">Architectural Lookbook</a></li>
+          <li><a href="home-page-design.html#manufacturing">Fabrication Facility</a></li>
+          <li><a href="home-page-design.html#faq">Warranty & Testing</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-heading">Factory & Sales</div>
+        <div class="footer-contact-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+            <path
+              d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 8.81 19.79 19.79 0 01.12 2.18 2 2 0 012.11 0h3a2 2 0 012 1.72c.247.737.493 1.474.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c1.336.207 2.073.453 2.81.7A2 2 0 0122 14.92z" />
+          </svg>
+          <span>+91 88849 86140</span>
+        </div>
+        <div class="footer-contact-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+            <polyline points="22,6 12,13 2,6" />
+          </svg>
+          <span>info@cuboidcabins.com</span>
+        </div>
+        <a href="https://wa.me/918884986140" class="btn btn-whatsapp"
+          style="width:100%; justify-content:center; margin-top:10px; font-size:12.5px;">
+          Message on WhatsApp
+        </a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Cuboid Portable Cabins Pvt. Ltd. All rights reserved.</span>
+      <div><a href="#" style="color:rgba(255,255,255,0.5);">Privacy Policy</a> &nbsp;•&nbsp; <a href="#"
+          style="color:rgba(255,255,255,0.5);">Terms & Conditions</a></div>
+    </div>
+  </footer>
+
+  <!-- FLOATING WHATSAPP BUTTON -->
+  <a href="https://wa.me/918884986140" class="whatsapp-fab" aria-label="Chat on WhatsApp">
+    <svg viewBox="0 0 24 24" fill="white">
+      <path
+        d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+    </svg>
+  </a>
+
+  <!-- NOTIFICATION TOAST -->
+  <div class="toast-msg" id="toastMsg">
+    <span>✅</span>
+    <span id="toastText">Technical CAD Datasheet downloaded successfully.</span>
+  </div>
+
+  <!-- SCRIPT -->
+  <script>
+    const CATALOGUE_DATA = {
+      'prod-1': {
+        id: 'prod-1',
+        code: 'CP-OFF-2010',
+        name: 'Standard Office Cabin (20ft × 10ft)',
+        category: 'Office Cabins',
+        dimensions: '20ft (L) × 10ft (W) × 8.5ft (H)',
+        area: '200 sq.ft',
+        height: '8.5 ft',
+        capacity: '4–6 Persons',
+        chassis: '100mm ISMC Base',
+        basePrice: 185000,
+        delivery: '7–10 Days Lead Time',
+        summary: 'Engineered with heavy-gauge 100mm ISMC steel channel base, 50mm high-density PUF thermal panels, and concealed electrical circuits. Built to withstand extreme climate zones with zero foundation requirements.',
+        images: [
+          { src: './assets/office_cabin_card_1792775020648.jpg', label: '📸 Elevation 01 — Isometric Exterior' },
+          { src: './assets/cabin_interior_1792774996871.jpg', label: '📸 Elevation 02 — Executive Office Interior' },
+          { src: './assets/cabin_fabrication_hub.jpg', label: '📸 Elevation 03 — Structural Chassis Welding' },
+          { src: './assets/cabin_exterior_modern.jpg', label: '📸 Elevation 04 — On-Site Infrastructure Deployment' }
+        ],
+        specs: {
+          structure: [
+            ['Main Chassis Skid', 'Heavy ISMC 100 × 50mm steel channel runners with continuous cross bracing'],
+            ['Vertical Columns', '60 × 60 × 2.5mm square hollow sections (SHS) with ISO 1161 corner castings'],
+            ['Roof Trusses', 'Pressed steel purlins pitched at 1:20 for active rainwater discharge'],
+            ['Surface Treatment', '2 coats zinc-phosphate epoxy primer + 2 coats polyurethane (PU) finish'],
+            ['Lifting Provision', '4-point crane lifting eye bolts (5T SWL) and dual forklift entry slots']
+          ],
+          panels: [
+            ['Wall Panels', '50mm Rigid Polyurethane Foam (PUF) sandwich panel, density 40 ± 2 kg/m³'],
+            ['External Skin', '0.50mm Pre-painted Galvanized Iron (PPGI) sheet in RAL 5010 Navy'],
+            ['Internal Skin', '0.45mm Off-white PPGI sheet with micro-ribbing for acoustic absorption'],
+            ['Thermal Performance', 'Thermal conductivity λ = 0.024 W/mK (Reduces AC power consumption by 35%)'],
+            ['Fire Resistance', 'Class B1 flame-retardant as per IS 12436 / ASTM D1692']
+          ],
+          electrical: [
+            ['Concealed Conduiting', '20mm / 25mm heavy-gauge PVC conduit embedded in wall panels'],
+            ['Wiring Standards', 'Polycab / Havells FRLS fire-retardant copper wires (1.5mm² light, 4.0mm² power)'],
+            ['Illumination', '4x 18W Slim square LED panel luminaires (120 lumens/watt)'],
+            ['Distribution Box', 'Schneider 4-way single-door DB with 32A DP MCB + individual 10A circuits'],
+            ['External Connection', 'Industrial 32A 3-pin weatherproof plug & socket with lock ring']
+          ],
+          doors: [
+            ['Sub-Floor Decking', '18mm Boiling Water Resistant (BWR) marine plywood (IS 303 certified)'],
+            ['Floor Finish', '1.5mm Heavy-duty anti-static, anti-skid seamless vinyl matting'],
+            ['Windows', '2x Powder-coated aluminium sliding windows (3ft × 3ft) with safety grill & insect mesh'],
+            ['Main Door', '1x (6.5ft × 3ft) Insulated flush door with heavy cylindrical key lock and hydraulic closer']
+          ],
+          logistics: [
+            ['Foundation Requirement', 'No concrete foundation required; simple PCC pedestals or level ground'],
+            ['Transport Footprint', 'Can be transported on standard 22ft flatbed truck; crane unloads in 20 minutes'],
+            ['Stackability', 'Engineered to support 2-tier vertical stacking with corner twist-locks']
+          ]
+        }
+      },
+      'prod-2': {
+        id: 'prod-2',
+        code: 'CP-SEC-0806',
+        name: 'Security Guard Cabin (8ft × 6ft)',
+        category: 'Security Cabins',
+        dimensions: '8ft (L) × 6ft (W) × 8.0ft (H)',
+        area: '48 sq.ft',
+        height: '8.0 ft',
+        capacity: '1–2 Guards',
+        chassis: '75mm ISMC Channel',
+        basePrice: 65000,
+        delivery: '5–7 Days Lead Time',
+        summary: 'Compact galvanized security checkpoint providing 360-degree perimeter visibility, pre-fitted duty writing desk, sliding aluminium windows, and heavy weather eaves for all-season sentry duties.',
+        images: [
+          { src: './assets/security_cabin_card_1792774970293.jpg', label: '📸 Sentry Elevation — 3-Sided Sliding Glass' },
+          { src: './assets/cabin_luxury_interior.jpg', label: '📸 Interior Duty Station & Control Outlets' },
+          { src: './assets/cabin_fabrication_hub.jpg', label: '📸 High-Tensile Structural Frame Welding' },
+          { src: './assets/cabin_architectural_night.jpg', label: '🌙 Night Guard Operations — Sentry Illumination' }
+        ],
+        specs: {
+          structure: [
+            ['Chassis Frame', 'ISMC 75 × 40mm steel base with cross joists'],
+            ['Corner Pillars', '40 × 40 × 2.0mm ERW hollow steel tube'],
+            ['Weather Canopy', '150mm rain protection roof overhang with drip channel']
+          ],
+          panels: [
+            ['Wall Panels', '40mm High-density PUF insulated sandwich panel with PPGI facings'],
+            ['Acoustics', 'STC 28dB acoustic attenuation for noise suppression']
+          ],
+          electrical: [
+            ['Fixtures', '1x 18W LED tube light fixture + 1x 16A power socket for winter heater / table fan'],
+            ['Wiring', 'Concealed copper with 16A DP MCB protection']
+          ],
+          doors: [
+            ['Windows', '3-Sided 3ft × 3ft aluminium sliding windows with clear float glass'],
+            ['Door', 'Steel framed insulated flush door with vision glass and security latch']
+          ],
+          logistics: [
+            ['Weight & Rigging', 'Approx 650 kg; can be shifted easily using standard 2-tonne forklift']
+          ]
+        }
+      },
+      'prod-3': {
+        id: 'prod-3',
+        code: 'CP-ACC-3010',
+        name: 'Accommodation Unit / Bunkhouse (30ft × 10ft)',
+        category: 'Accommodation Units',
+        dimensions: '30ft (L) × 10ft (W) × 8.5ft (H)',
+        area: '300 sq.ft',
+        height: '8.5 ft',
+        capacity: '8–10 Staff / Labourers',
+        chassis: '125mm ISMC Heavy',
+        basePrice: 240000,
+        delivery: '10–12 Days Lead Time',
+        summary: 'High-density multi-worker dormitory bunkhouse cabin equipped with heavy-duty exhaust ventilation, double-tier bunk arrangements, anti-static vinyl, and 3-phase power safety distribution.',
+        images: [
+          { src: './assets/accommodation_cabin_card_1792774985088.jpg', label: '📸 30ft Exterior Multi-Window Elevation' },
+          { src: './assets/cabin_interior_1792774996871.jpg', label: '📸 Living Quarters & Bunk Space Layout' },
+          { src: './assets/cabin_site_crane.jpg', label: '🏗️ Remote Infrastructure Crane Deployment' },
+          { src: './assets/project_gallery_site_1792775037990.jpg', label: '🏢 Multi-Unit Worker Colony Setup' }
+        ],
+        specs: {
+          structure: [
+            ['Chassis Frame', 'ISMC 125 × 65mm heavy base runners spaced at 400mm c/c'],
+            ['Roof Framing', 'Pre-pitched structural steel RHS trusses with waterproof eaves']
+          ],
+          panels: [
+            ['Insulation', '50mm High-density PUF tongue-and-groove joint panels'],
+            ['Fire Rating', 'Class 1 flame retardant core (IS 12436)']
+          ],
+          electrical: [
+            ['DB System', '8-way DB box with 40A 4-pole MCB + ELCB earth protection'],
+            ['Outlets', '8x Individual charging sockets at bunk bed locations']
+          ],
+          doors: [
+            ['Flooring', '18mm marine plywood with 2mm chemical-resistant commercial vinyl'],
+            ['Windows', '4x (3ft × 3ft) aluminium sliding windows with safety grills']
+          ],
+          logistics: [
+            ['Transport', 'Requires 32ft trailer; delivered directly to worksite']
+          ]
+        }
+      },
+      'prod-4': {
+        id: 'prod-4',
+        code: 'CP-PREM-2010',
+        name: 'Premium Office — Fully Fitted (20ft × 10ft)',
+        category: 'Premium Office',
+        dimensions: '20ft (L) × 10ft (W) × 9.0ft (H)',
+        area: '200 sq.ft',
+        height: '9.0 ft',
+        capacity: 'Boardroom / 6 Persons',
+        chassis: '100mm ISMC Channel',
+        basePrice: 280000,
+        delivery: '10–12 Days Lead Time',
+        summary: 'Architectural executive workspace featuring an acoustic false ceiling, square recessed LED ambient panels, 3mm commercial wood-grain vinyl, and tinted UV-filtering aluminium windows.',
+        images: [
+          { src: './assets/cabin_interior_1792774996871.jpg', label: '📸 Executive Suite — False Ceiling & Recessed LEDs' },
+          { src: './assets/cabin_luxury_interior.jpg', label: '📸 Boardroom Presentation Setup & Timber Cladding' },
+          { src: './assets/office_cabin_card_1792775020648.jpg', label: '📸 Powder-Coated Navy Blue Exterior Shell' },
+          { src: './assets/cabin_architectural_night.jpg', label: '🌙 Twilight Exterior Architectural Capture' }
+        ],
+        specs: {
+          structure: [
+            ['Chassis Frame', 'Heavy ISMC 100mm channel with boxed reinforcement brackets'],
+            ['Corner Blocks', 'ISO 1161 container corner castings for stackable deployment']
+          ],
+          panels: [
+            ['Insulation', '60mm Soundproof PUF core with vapor-sealed internal layer'],
+            ['Interior Panelling', 'Seamless flush laminate finish with dark walnut accents']
+          ],
+          electrical: [
+            ['Lighting', '6x 15W Architectural square LED flat panels'],
+            ['HVAC Point', 'Dedicated 2.0 Ton split AC copper lines pre-installed']
+          ],
+          doors: [
+            ['Flooring', '3mm Anti-scratch commercial vinyl wood-plank finish'],
+            ['Glazing', '5mm Grey-tinted toughened float glass with mosquito mesh']
+          ],
+          logistics: [
+            ['Delivery', 'Plug-and-play delivery; connect external power cable to operate']
+          ]
+        }
+      },
+      'prod-5': {
+        id: 'prod-5',
+        code: 'CP-DBL-4010',
+        name: 'Double-Unit Site Office (40ft × 10ft)',
+        category: 'Modular Office',
+        dimensions: '40ft (L) × 10ft (W) × 8.5ft (H)',
+        area: '400 sq.ft',
+        height: '8.5 ft',
+        capacity: '12–16 Team Members',
+        chassis: 'Twin Linked ISMC 100mm',
+        basePrice: 360000,
+        delivery: '12–15 Days Lead Time',
+        summary: 'Two linked 20ft modules coupled on-site with an internal partition wall and connecting doorway. Allows dedicated cabins for site directors and general staff collaboration.',
+        images: [
+          { src: './assets/cabin_exterior_modern.jpg', label: '📸 Twin Coupled Modules Exterior Elevation' },
+          { src: './assets/project_gallery_site_1792775037990.jpg', label: '📸 Multi-Module Site Office Cluster' },
+          { src: './assets/cabin_luxury_interior.jpg', label: '📸 Interior Connecting Room Walkthrough' },
+          { src: './assets/cabin_site_crane.jpg', label: '🏗️ Tandem Crane Placement & Seam Bolting' }
+        ],
+        specs: {
+          structure: [
+            ['Coupling Flange', 'High-tensile zinc-plated bolts with weather EPDM rubber seal gasket'],
+            ['Chassis Runner', 'Dual parallel 100mm ISMC channel bases']
+          ],
+          panels: [
+            ['Partition Wall', '50mm PUF modular dividing wall with hollow frame door cutout']
+          ],
+          electrical: [
+            ['Distribution', '2x Independent DB boards allowing zone-isolated power control']
+          ],
+          doors: [
+            ['Doors', '1x External heavy steel door + 1x Internal connecting passage door']
+          ],
+          logistics: [
+            ['Assembly', 'Shipped as 2 separate units; site bolted in 4 hours']
+          ]
+        }
+      },
+      'prod-6': {
+        id: 'prod-6',
+        code: 'CP-SAN-1008',
+        name: 'Portable Toilet & Sanitary Block (10ft × 8ft)',
+        category: 'Sanitation',
+        dimensions: '10ft (L) × 8ft (W) × 8.0ft (H)',
+        area: '80 sq.ft',
+        height: '8.0 ft',
+        capacity: '2 Ceramic Cubicles',
+        chassis: 'Galvanized & Epoxy Sub-Base',
+        basePrice: 85000,
+        delivery: '5–7 Days Lead Time',
+        summary: 'Hygienic 2-cubicle portable restroom block with corrosion-proof galvanized steel, ceramic sanitary fixtures, concealed CPVC water plumbing, and high-velocity exhaust fans.',
+        images: [
+          { src: './assets/cabin_architectural_night.jpg', label: '📸 Sanitary Block Exterior & Ventilation Louvers' },
+          { src: './assets/cabin_luxury_interior.jpg', label: '📸 Ceramic Fixtures & Non-Slip Flooring' },
+          { src: './assets/cabin_fabrication_hub.jpg', label: '🏭 Substructure Epoxy Anti-Corrosion Treatment' },
+          { src: './assets/hero_cabin_main_1792774955322.jpg', label: '🏭 Factory Final Testing & Quality Signoff' }
+        ],
+        specs: {
+          structure: [
+            ['Sub-Base', 'Hot-dip galvanized steel grid with triple-coat epoxy barrier']
+          ],
+          panels: [
+            ['Interior Lining', 'Waterproof washable PVC antibacterial seamless sheets']
+          ],
+          electrical: [
+            ['Waterproof Fixtures', 'IP65 rated moisture-resistant LED bulkheads']
+          ],
+          doors: [
+            ['Plumbing Lines', 'Concealed Astral CPVC water inlet + 110mm PVC waste line']
+          ],
+          logistics: [
+            ['Plumbing Connection', 'Ready to connect to municipal inlet and septic tank / soak pit']
+          ]
+        }
+      }
+    };
+
+    // Parse product ID from URL query param (?id=prod-X)
+    const urlParams = new URLSearchParams(window.location.search);
+    let activeProdId = urlParams.get('id') || 'prod-1';
+    if (!CATALOGUE_DATA[activeProdId]) activeProdId = 'prod-1';
+
+    let selectedAddons = { insulation: 0, ceiling: 0, toilet: 0 };
+    let currentSpecTab = 'structure';
+
+    function initPage() {
+      const data = CATALOGUE_DATA[activeProdId];
+      if (!data) return;
+
+      // Update text
+      document.title = `${data.name} — Cuboid Portable Cabins Specs`;
+      document.getElementById('bcCategory').textContent = data.category;
+      document.getElementById('bcTitle').textContent = data.name;
+      document.getElementById('badgeCat').textContent = data.category.toUpperCase();
+      document.getElementById('badgeCode').textContent = `MODEL: ${data.code}`;
+      document.getElementById('prodH1').textContent = data.name;
+      document.getElementById('prodSummary').textContent = data.summary;
+      document.getElementById('deliveryBadge').textContent = `⏱️ ${data.delivery}`;
+
+      // Metrics
+      document.getElementById('metricArea').textContent = data.area;
+      document.getElementById('metricHeight').textContent = data.height;
+      document.getElementById('metricChassis').textContent = data.chassis;
+      document.getElementById('metricCapacity').textContent = data.capacity;
+      document.getElementById('galleryDimTag').textContent = data.dimensions;
+
+      // Gallery
+      renderGallery(data);
+
+      // Specs
+      renderSpecTable(data, 'structure');
+
+      // Similar Products
+      renderSimilarProducts();
+
+      // Price calculation
+      updateCalculatedPrice();
+    }
+
+    function renderGallery(data) {
+      const thumbsContainer = document.getElementById('galleryThumbsRow');
+      thumbsContainer.innerHTML = '';
+      data.images.forEach((imgObj, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'gallery-thumb-btn' + (idx === 0 ? ' active' : '');
+        btn.innerHTML = `<img src="${imgObj.src}" alt="${imgObj.label}"/>`;
+        btn.onclick = () => setGalleryImage(imgObj.src, imgObj.label, btn);
+        thumbsContainer.appendChild(btn);
+      });
+      setGalleryImage(data.images[0].src, data.images[0].label, thumbsContainer.children[0]);
+    }
+
+    function setGalleryImage(src, label, btn) {
+      const mainImg = document.getElementById('galleryActiveImg');
+      mainImg.style.opacity = '0.3';
+      setTimeout(() => {
+        mainImg.src = src;
+        mainImg.style.opacity = '1';
+      }, 120);
+      document.getElementById('galleryActiveTag').textContent = label;
+      document.querySelectorAll('.gallery-thumb-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+    }
+
+    function switchMediaMode(mode) {
+      document.querySelectorAll('.media-mode-btn').forEach(b => b.classList.remove('active'));
+      if (mode === 'photo') {
+        document.getElementById('btnModePhoto').classList.add('active');
+        const data = CATALOGUE_DATA[activeProdId];
+        setGalleryImage(data.images[0].src, data.images[0].label, document.querySelector('.gallery-thumb-btn'));
+      } else if (mode === 'blueprint') {
+        document.getElementById('btnModeBlueprint').classList.add('active');
+        document.getElementById('technical-specs').scrollIntoView({ behavior: 'smooth' });
+        showToast('📐 Navigated to 2D CAD Blueprint & Engineering Schematics');
+      } else if (mode === 'video') {
+        document.getElementById('btnModeVideo').classList.add('active');
+        showToast('🎬 4K Virtual Walkthrough loading for ' + CATALOGUE_DATA[activeProdId].code);
+      }
+    }
+
+    function selectOption(category, amount, labelEl) {
+      selectedAddons[category] = amount;
+      const parent = labelEl.parentElement;
+      parent.querySelectorAll('.opt-radio-label').forEach(l => l.classList.remove('checked'));
+      labelEl.classList.add('checked');
+      updateCalculatedPrice();
+    }
+
+    function updateCalculatedPrice() {
+      const data = CATALOGUE_DATA[activeProdId];
+      const total = data.basePrice + selectedAddons.insulation + selectedAddons.ceiling + selectedAddons.toilet;
+      const formatted = '₹' + total.toLocaleString('en-IN');
+      document.getElementById('configuredPrice').textContent = formatted;
+
+      // Update WhatsApp URL
+      const waText = encodeURIComponent(`Hello Cuboid Portable Cabins,\nI would like an official quotation for:\nProduct: ${data.name}\nModel Code: ${data.code}\nConfigured Estimate: ${formatted}\nInsulation: ${selectedAddons.insulation > 0 ? '80mm Heavy PUF' : '50mm Standard PUF'}\nCeiling: ${selectedAddons.ceiling > 0 ? 'Acoustic False Ceiling' : 'Standard PPGI'}\nRestroom: ${selectedAddons.toilet > 0 ? 'Attached Restroom Included' : 'None'}\nPlease share formal quotation and delivery schedule.`);
+      document.getElementById('btnQuoteWa').href = `https://wa.me/918884986140?text=${waText}`;
+    }
+
+    function switchSpecTab(tabKey, btn) {
+      currentSpecTab = tabKey;
+      document.querySelectorAll('.spec-tab-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      const data = CATALOGUE_DATA[activeProdId];
+      renderSpecTable(data, tabKey);
+    }
+
+    function renderSpecTable(data, tabKey) {
+      const tbody = document.getElementById('specTableBody');
+      tbody.innerHTML = '';
+      const rows = data.specs[tabKey] || [];
+      rows.forEach(([key, val]) => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<th>${key}</th><td>${val}</td>`;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function renderSimilarProducts() {
+      const grid = document.getElementById('similarCardsGrid');
+      grid.innerHTML = '';
+      const allKeys = Object.keys(CATALOGUE_DATA);
+      const others = allKeys.filter(k => k !== activeProdId).slice(0, 3);
+      others.forEach(key => {
+        const item = CATALOGUE_DATA[key];
+        const card = document.createElement('div');
+        card.className = 'product-card';
+        card.innerHTML = `
+          <div class="prod-img-wrap">
+            <img src="${item.images[0].src}" alt="${item.name}"/>
+            <span class="prod-cat-badge">${item.category}</span>
+            <span class="prod-dim-badge">${item.dimensions.split(' ')[0]} × ${item.dimensions.split(' ')[2]}</span>
+          </div>
+          <div class="prod-body">
+            <div class="prod-name">${item.name}</div>
+            <div class="prod-price">₹${item.basePrice.toLocaleString('en-IN')} <span>starting rate</span></div>
+            <div class="prod-actions">
+              <a href="product-detail.html?id=${item.id}" class="btn btn-secondary">View Details</a>
+              <a href="https://wa.me/918884986140" class="btn btn-whatsapp" target="_blank">Get Quote</a>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function triggerDownloadBrochure() {
+      const data = CATALOGUE_DATA[activeProdId];
+      showToast(`📥 Downloading ${data.code}_Technical_Specification.pdf (Simulated)`);
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toastMsg');
+      document.getElementById('toastText').textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 3500);
+    }
+
+    window.addEventListener('DOMContentLoaded', initPage);
+  </script>
+</body>
+
+</html>
