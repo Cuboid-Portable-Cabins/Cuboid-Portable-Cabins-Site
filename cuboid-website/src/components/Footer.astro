@@ -1,0 +1,309 @@
+---
+import { withBase } from '../utils/url';
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container footer-top">
+    <div class="footer-grid">
+      <!-- Col 1: Brand Info -->
+      <div class="footer-col brand-col">
+        <a href={withBase('/')} class="brand-link-footer" aria-label="Cuboid Portable Cabins Home">
+          <img
+            src={withBase('/logos/cuboid-logo-horizontal-dark.png')}
+            alt="Cuboid Portable Cabins"
+            class="footer-logo-img"
+            width="200"
+            height="46"
+          />
+        </a>
+
+        <p class="footer-desc">
+          India's leading engineering enterprise for prefabricated modular cabins, site offices, bunkhouses, security kiosks, and sanitary modules. Built with heavy-duty structural steel and high-efficiency thermal insulation.
+        </p>
+
+        <div class="leadership-badge">
+          <span>MD: Alquam Shibli</span>
+          <span class="dot">•</span>
+          <span>ISO Standards Compliant</span>
+        </div>
+      </div>
+
+      <!-- Col 2: Cabin Categories -->
+      <div class="footer-col">
+        <h4 class="footer-heading">Cabin Categories</h4>
+        <ul class="footer-links">
+          <li><a href={withBase('/products?category=Porta+Cabin')}>Porta Cabin</a></li>
+          <li><a href={withBase('/products?category=Portable+Office+Cabin')}>Portable Office Cabin</a></li>
+          <li><a href={withBase('/products?category=Premium+Office+Cabins')}>Premium Office Cabins</a></li>
+          <li><a href={withBase('/products?category=Container+Office')}>Container Office</a></li>
+          <li><a href={withBase('/products?category=Container+Cafe')}>Container Cafe</a></li>
+          <li><a href={withBase('/products?category=Labour+Colony')}>Labour Colony</a></li>
+          <li><a href={withBase('/products?category=Container+House')}>Container House</a></li>
+          <li><a href={withBase('/products?category=Security+Cabin')}>Security Cabin</a></li>
+          <li><a href={withBase('/products?category=Portable+Toilet')}>Portable Toilet</a></li>
+          <li><a href={withBase('/products?category=Industrial+Shed')}>Industrial Shed</a></li>
+          <li><a href={withBase('/products?category=Pre-Engineered+Building')}>Pre-Engineered Building</a></li>
+          <li><a href={withBase('/products?category=Prefab+Building')}>Prefab Building</a></li>
+          <li><a href={withBase('/products?category=Prefabricated+House')}>Prefabricated House</a></li>
+          <li><a href={withBase('/products?category=PUF+Panel')}>PUF Panel</a></li>
+        </ul>
+      </div>
+
+      <!-- Col 3: Quick Navigation -->
+      <div class="footer-col">
+        <h4 class="footer-heading">Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href={withBase('/products')}>All 14 Cabin Models</a></li>
+          <li><a href={withBase('/calculator')}>Interactive Price Calculator</a></li>
+          <li><a href={withBase('/about')}>About Us & Manufacturing</a></li>
+          <li><a href="https://maps.app.goo.gl/6krZqDiCHQdKPYkX9" target="_blank" rel="noopener noreferrer">Factory Map on Google Maps ↗</a></li>
+          <li><a href={withBase('/contact#quoteForm')}>Request Official Proforma</a></li>
+        </ul>
+      </div>
+
+      <!-- Col 4: Contact & Factory -->
+      <div class="footer-col contact-col">
+        <h4 class="footer-heading">Contact & Factory Works</h4>
+        <div class="footer-contact-item">
+          <span class="contact-label">Factory Address:</span>
+          <a
+            href="https://maps.app.goo.gl/6krZqDiCHQdKPYkX9"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="contact-val"
+            style="color: #cbd5e1; line-height: 1.45; display: inline-block; font-size: 0.85rem;"
+            title="Open in Google Maps"
+          >
+            Site No. 164/3, near Hittarahalli, near Ayyappa Bakery and juice, gate, Budigere, Bengaluru, Karnataka 562165 ↗
+          </a>
+        </div>
+        <div class="footer-contact-item">
+          <span class="contact-label">Phone & WhatsApp:</span>
+          <a href="tel:+916363915260" class="contact-val">+91 6363 915 260</a>
+        </div>
+        <div class="footer-contact-item">
+          <span class="contact-label">Email:</span>
+          <a href="mailto:info@cuboidportablecabins.com" class="contact-val">info@cuboidportablecabins.com</a>
+        </div>
+        <div class="footer-contact-item">
+          <span class="contact-label">Working Hours:</span>
+          <span class="contact-val-text">Mon – Sat: 9:00 AM – 7:30 PM IST</span>
+        </div>
+        <div class="footer-contact-item">
+          <span class="contact-label">Dispatch:</span>
+          <span class="contact-val-text">Pan-India Freight Logistics</span>
+        </div>
+
+        <a
+          href="https://wa.me/916363915260?text=Hello%20Cuboid%20Portable%20Cabins,%20I%20would%20like%20to%20request%20a%20quotation."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-whatsapp btn-sm footer-wa-btn"
+        >
+          Chat on WhatsApp Now
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Bar -->
+  <div class="footer-bottom">
+    <div class="container footer-bottom-inner">
+      <div class="copyright-text">
+        &copy; {currentYear} Cuboid Portable Cabins. All rights reserved.
+      </div>
+      <div class="tech-spec-tag">
+        Architectural Precision • 90° Sharp Geometry • Zero JS SSG Architecture
+      </div>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: #0B0F19;
+    border-top: 1px solid rgba(70, 116, 159, 0.3);
+    color: #94A3B8;
+    margin-top: auto;
+  }
+
+  .footer-top {
+    padding: 4rem 1.5rem 3rem;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1.2fr 1.2fr 1.5fr;
+    gap: 3rem;
+  }
+
+  .brand-link-footer {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1.2rem;
+    text-decoration: none;
+  }
+
+  .footer-logo-img {
+    height: 46px;
+    width: auto;
+    max-width: 220px;
+    object-fit: contain;
+    display: block;
+    image-rendering: -webkit-optimize-contrast;
+  }
+
+  .brand-cube-icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .cube-svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .brand-text-block {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .brand-name {
+    font-family: var(--font-family-display);
+    font-size: 18px;
+    font-weight: 900;
+    letter-spacing: 0.1em;
+    color: #FFFFFF;
+  }
+
+  .brand-tagline {
+    font-family: var(--font-family-mono);
+    font-size: 8.5px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    color: #60A5FA;
+  }
+
+  .footer-desc {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: #94A3B8;
+    margin-bottom: 1.5rem;
+  }
+
+  .leadership-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(20, 34, 59, 0.6);
+    border: 1px solid rgba(70, 116, 159, 0.3);
+    padding: 5px 10px;
+    font-family: var(--font-family-mono);
+    font-size: 11px;
+    color: #93C5FD;
+  }
+
+  .leadership-badge .dot {
+    color: #46749F;
+  }
+
+  .footer-heading {
+    font-family: var(--font-family-display);
+    font-size: 1.05rem;
+    color: #FFFFFF;
+    margin-bottom: 1.2rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .footer-links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+
+  .footer-links a {
+    color: #94A3B8;
+    font-size: 0.9rem;
+  }
+
+  .footer-links a:hover {
+    color: #60A5FA;
+  }
+
+  .footer-contact-item {
+    margin-bottom: 0.8rem;
+    font-size: 0.9rem;
+  }
+
+  .contact-label {
+    display: block;
+    font-size: 0.75rem;
+    color: #64748B;
+    text-transform: uppercase;
+    font-family: var(--font-family-mono);
+    margin-bottom: 2px;
+  }
+
+  .contact-val {
+    color: #FFFFFF;
+    font-weight: 600;
+  }
+
+  .contact-val:hover {
+    color: #60A5FA;
+  }
+
+  .contact-val-text {
+    color: #E2E8F0;
+  }
+
+  .footer-wa-btn {
+    margin-top: 1.2rem;
+    width: 100%;
+  }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 1.25rem 0;
+    font-size: 0.8rem;
+    color: #64748B;
+  }
+
+  .footer-bottom-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .tech-spec-tag {
+    font-family: var(--font-family-mono);
+    font-size: 0.75rem;
+    color: #46749F;
+  }
+
+  @media (max-width: 1024px) {
+    .footer-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 2.5rem;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .footer-grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2rem;
+    }
+    .footer-top {
+      padding: 3rem 1rem 2rem;
+    }
+    .footer-bottom-inner {
+      flex-direction: column;
+      text-align: center;
+    }
+  }
+</style>

@@ -1,0 +1,751 @@
+---
+interface Props {
+  isEmbedded?: boolean;
+}
+
+const { isEmbedded = false } = Astro.props;
+---
+
+<div class={`calculator-wrapper ${isEmbedded ? 'embedded' : 'standalone'}`} id="priceCalculatorEngine">
+  <div class="calculator-grid">
+    <!-- Configuration Panel (Left) -->
+    <div class="calc-panel config-panel">
+      <div class="panel-header">
+        <span class="badge badge-navy">Step 1 — Configure Cabin Specifications</span>
+        <h3 class="panel-title">Choose Dimensions, Materials & Fit-outs</h3>
+      </div>
+
+      <!-- 1. Category -->
+      <div class="calc-group">
+        <label class="calc-label" for="calcCategory">1. Cabin Purpose / Category</label>
+        <div class="category-pill-selector">
+          <label class="pill-radio">
+            <input type="radio" name="calcCategory" value="office_cabin" data-rate="780" checked />
+            <span class="pill-box">Portable Office Cabin</span>
+          </label>
+          <label class="pill-radio">
+            <input type="radio" name="calcCategory" value="premium_office_cabins" data-rate="1325" />
+            <span class="pill-box">Premium Office Cabins</span>
+          </label>
+          <label class="pill-radio">
+            <input type="radio" name="calcCategory" value="porta_cabin" data-rate="750" />
+            <span class="pill-box">Porta Cabin</span>
+          </label>
+          <label class="pill-radio">
+            <input type="radio" name="calcCategory" value="container_office" data-rate="820" />
+            <span class="pill-box">Container Office</span>
+          </label>
+          <label class="pill-radio">
+            <input type="radio" name="calcCategory" value="container_cafe" data-rate="950" />
+            <span class="pill-box">Container Cafe</span>
+          </label>
+          <label class="pill-radio">
+            <input type="radio" name="calcCategory" value="labour_colony" data-rate="720" />
+            <span class="pill-box">Labour Colony</span>
+          </label>
+          <label class="pill-radio">
+            <input type="radio" name="calcCategory" value="container_house" data-rate="1100" />
+            <span class="pill-box">Container House</span>
+          </label>
+          <label class="pill-radio">
+            <input type="radio" name="calcCategory" value="security_cabin" data-rate="850" />
+            <span class="pill-box">Security Cabin</span>
+          </label>
+          <label class="pill-radio">
+            <input type="radio" name="calcCategory" value="portable_toilet" data-rate="1150" />
+            <span class="pill-box">Portable Toilet</span>
+          </label>
+          <label class="pill-radio">
+            <input type="radio" name="calcCategory" value="industrial_shed" data-rate="800" />
+            <span class="pill-box">Industrial Shed</span>
+          </label>
+          <label class="pill-radio">
+            <input type="radio" name="calcCategory" value="peb" data-rate="880" />
+            <span class="pill-box">Pre-Engineered Building</span>
+          </label>
+          <label class="pill-radio">
+            <input type="radio" name="calcCategory" value="prefab_building" data-rate="850" />
+            <span class="pill-box">Prefab Building</span>
+          </label>
+          <label class="pill-radio">
+            <input type="radio" name="calcCategory" value="prefab_house" data-rate="1200" />
+            <span class="pill-box">Prefabricated House</span>
+          </label>
+          <label class="pill-radio">
+            <input type="radio" name="calcCategory" value="puf_panel" data-rate="700" />
+            <span class="pill-box">PUF Panel</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- 2. Dimensions -->
+      <div class="calc-group">
+        <label class="calc-label" for="calcPresetSize">2. Dimensions (Length × Width)</label>
+        <div class="dimension-preset-grid">
+          <label class="dimension-card">
+            <input type="radio" name="calcPresetSize" value="100" data-dim="10' × 10'" />
+            <div class="dim-box">
+              <span class="dim-text">10' × 10'</span>
+              <span class="dim-sub">100 sq.ft</span>
+            </div>
+          </label>
+          <label class="dimension-card">
+            <input type="radio" name="calcPresetSize" value="200" data-dim="20' × 10'" checked />
+            <div class="dim-box">
+              <span class="dim-text">20' × 10'</span>
+              <span class="dim-sub">200 sq.ft (Popular)</span>
+            </div>
+          </label>
+          <label class="dimension-card">
+            <input type="radio" name="calcPresetSize" value="300" data-dim="30' × 10'" />
+            <div class="dim-box">
+              <span class="dim-text">30' × 10'</span>
+              <span class="dim-sub">300 sq.ft</span>
+            </div>
+          </label>
+          <label class="dimension-card">
+            <input type="radio" name="calcPresetSize" value="400" data-dim="40' × 10'" />
+            <div class="dim-box">
+              <span class="dim-text">40' × 10'</span>
+              <span class="dim-sub">400 sq.ft</span>
+            </div>
+          </label>
+        </div>
+
+        <!-- Custom Dimension Sliders Toggle -->
+        <details class="custom-dim-details">
+          <summary>Or enter custom dimensions (Length & Width)</summary>
+          <div class="custom-dim-row">
+            <div class="custom-dim-input">
+              <label for="customLength">Length (ft): <span id="lenDisplay">20</span> ft</label>
+              <input type="range" id="customLength" min="6" max="40" value="20" step="1" />
+            </div>
+            <div class="custom-dim-input">
+              <label for="customWidth">Width (ft): <span id="widDisplay">10</span> ft</label>
+              <input type="range" id="customWidth" min="6" max="14" value="10" step="1" />
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <!-- 3. Wall & Insulation -->
+      <div class="calc-group">
+        <label class="calc-label" for="calcInsulation">3. Wall & Insulation Specification</label>
+        <select id="calcInsulation" class="calc-select">
+          <option value="0" data-name="50mm PUF Insulated Sandwich Panel (Standard)">50mm PUF Sandwich Panel (Base Included)</option>
+          <option value="15000" data-name="60mm EPS High-Density Panel (+₹15,000)">60mm High-Density EPS Panel (+₹15,000)</option>
+          <option value="32000" data-name="80mm Rockwool Fire-Rated Panel (+₹32,000)">80mm Rockwool Fire-Rated Class-0 (+₹32,000)</option>
+          <option value="18000" data-name="Corrugated MS Steel Sheet with Glasswool (+₹18,000)">Corrugated MS Sheet with Glasswool (+₹18,000)</option>
+        </select>
+      </div>
+
+      <!-- 4. Flooring Option -->
+      <div class="calc-group">
+        <label class="calc-label" for="calcFlooring">4. Flooring Surface</label>
+        <select id="calcFlooring" class="calc-select">
+          <option value="0" data-name="1.5mm Heavy Duty Anti-Static Vinyl Mat">1.5mm Heavy Duty Vinyl Mat (Base Included)</option>
+          <option value="14000" data-name="2.0mm Aluminum Checker Plate (+₹14,000)">2.0mm Heavy Aluminum Checker Plate (+₹14,000)</option>
+          <option value="22000" data-name="Waterproof Wooden Laminate Planks (+₹22,000)">Waterproof Wooden Plank Laminate (+₹22,000)</option>
+        </select>
+      </div>
+
+      <!-- 5. Electricals -->
+      <div class="calc-group">
+        <label class="calc-label" for="calcElectrical">5. Electrical & Lighting Package</label>
+        <select id="calcElectrical" class="calc-select">
+          <option value="12000" data-name="Standard Commercial (Concealed copper, LED battens, MCB, 4 sockets)">Standard Commercial (Concealed, LED, MCB) (+₹12,000)</option>
+          <option value="24000" data-name="Heavy Industrial 3-Phase (Fire-retardant, 32A points, dual MCB)">Heavy Industrial 3-Phase (Industrial sockets, AC provision) (+₹24,000)</option>
+        </select>
+      </div>
+
+      <!-- 6. Optional Add-ons -->
+      <div class="calc-group">
+        <label class="calc-label">6. Optional Add-ons & Fit-outs</label>
+        <div class="addons-grid">
+          <label class="addon-checkbox-card">
+            <input type="checkbox" class="addon-input" value="25000" data-name="Attached Toilet with Plumbing (+₹25,000)" />
+            <div class="addon-content">
+              <span class="addon-title">Attached Restroom Unit</span>
+              <span class="addon-cost">+₹25,000</span>
+            </div>
+          </label>
+
+          <label class="addon-checkbox-card">
+            <input type="checkbox" class="addon-input" value="4500" data-name="AC Wall Bracket & Pre-Wiring (+₹4,500)" />
+            <div class="addon-content">
+              <span class="addon-title">AC Bracket & Dedicated Wiring</span>
+              <span class="addon-cost">+₹4,500</span>
+            </div>
+          </label>
+
+          <label class="addon-checkbox-card">
+            <input type="checkbox" class="addon-input" value="7500" data-name="Exterior Weather Rain Shed (+₹7,500)" />
+            <div class="addon-content">
+              <span class="addon-title">Rain Canopy & Weather Sheds</span>
+              <span class="addon-cost">+₹7,500</span>
+            </div>
+          </label>
+
+          <label class="addon-checkbox-card">
+            <input type="checkbox" class="addon-input" value="16000" data-name="Double Glazed Acoustic Windows (+₹16,000)" />
+            <div class="addon-content">
+              <span class="addon-title">Double Glazed Sound Windows</span>
+              <span class="addon-cost">+₹16,000</span>
+            </div>
+          </label>
+
+          <label class="addon-checkbox-card">
+            <input type="checkbox" class="addon-input" value="18000" data-name="Internal Partition Wall with Door (+₹18,000)" />
+            <div class="addon-content">
+              <span class="addon-title">Internal Partition Wall + Door</span>
+              <span class="addon-cost">+₹18,000</span>
+            </div>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Live Calculation & WhatsApp Quote (Right) -->
+    <div class="calc-panel summary-panel">
+      <div class="panel-header">
+        <span class="badge badge-blue">Step 2 — Live Cost Estimate</span>
+        <h3 class="panel-title">Calculation Breakdown</h3>
+      </div>
+
+      <div class="estimate-hero-card">
+        <span class="est-label">Estimated Fabrication Budget</span>
+        <div class="est-amount" id="totalEstimateDisplay">₹1,62,000*</div>
+        <span class="est-disclaimer-sub">*Indicative ex-factory rate (Excl. 18% GST & Freight)</span>
+      </div>
+
+      <!-- Line item breakdown -->
+      <div class="breakdown-list">
+        <div class="breakdown-row">
+          <span class="breakdown-name" id="itemBaseLabel">Base Cabin Shell (200 sq.ft @ ₹750/sq.ft)</span>
+          <span class="breakdown-val" id="itemBaseVal">₹1,50,000</span>
+        </div>
+        <div class="breakdown-row">
+          <span class="breakdown-name" id="itemInsulationLabel">Wall Insulation Panel</span>
+          <span class="breakdown-val" id="itemInsulationVal">Included</span>
+        </div>
+        <div class="breakdown-row">
+          <span class="breakdown-name" id="itemFlooringLabel">Flooring Surface</span>
+          <span class="breakdown-val" id="itemFlooringVal">Included</span>
+        </div>
+        <div class="breakdown-row">
+          <span class="breakdown-name" id="itemElectricalLabel">Electrical & Lighting Package</span>
+          <span class="breakdown-val" id="itemElectricalVal">₹12,000</span>
+        </div>
+        <div class="breakdown-row">
+          <span class="breakdown-name" id="itemAddonsLabel">Selected Add-ons</span>
+          <span class="breakdown-val" id="itemAddonsVal">₹0</span>
+        </div>
+      </div>
+
+      <div class="summary-specs-recap">
+        <h4 class="recap-title">Configured Specifications</h4>
+        <ul class="recap-list" id="recapList">
+          <li><strong>Purpose:</strong> <span id="recapCat">Office Cabin</span></li>
+          <li><strong>Dimensions:</strong> <span id="recapDim">20' × 10' (200 sq.ft)</span></li>
+          <li><strong>Insulation:</strong> <span id="recapIns">50mm PUF Sandwich Panel</span></li>
+          <li><strong>Flooring:</strong> <span id="recapFloor">1.5mm Heavy Duty Vinyl Mat</span></li>
+        </ul>
+      </div>
+
+      <!-- Direct WhatsApp Button -->
+      <a
+        href="#"
+        id="calcWhatsAppBtn"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn-whatsapp btn-lg calc-cta-btn"
+      >
+        <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+          <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.63C8.75 21.42 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.29C4.24 15 3.8 13.47 3.8 11.91C3.81 7.37 7.5 3.67 12.05 3.67M9.53 7.34C9.33 7.34 9 7.41 8.74 7.69C8.47 7.96 7.74 8.64 7.74 10.04C7.74 11.44 8.77 12.79 8.91 12.98C9.05 13.17 11.02 16.21 14.04 17.5C14.76 17.81 15.33 18 15.77 18.14C16.5 18.37 17.15 18.34 17.67 18.26C18.25 18.17 19.46 17.52 19.71 16.81C19.96 16.1 19.96 15.5 19.89 15.37C19.82 15.24 19.63 15.17 19.34 15.03C19.05 14.89 17.62 14.19 17.35 14.09C17.08 13.99 16.89 13.94 16.7 14.23C16.51 14.52 15.96 15.17 15.79 15.37C15.62 15.57 15.45 15.59 15.16 15.45C14.87 15.31 13.94 15 12.83 14.02C11.97 13.25 11.39 12.3 11.22 12.01C11.05 11.72 11.2 11.56 11.35 11.42C11.48 11.29 11.64 11.08 11.79 10.91C11.93 10.74 11.98 10.62 12.08 10.43C12.18 10.24 12.13 10.07 12.06 9.93C11.98 9.79 11.41 8.39 11.17 7.81C10.93 7.24 10.7 7.32 10.53 7.31C10.37 7.31 10.18 7.34 9.99 7.34H9.53Z"/>
+        </svg>
+        <span>Request Official WhatsApp Quote</span>
+      </a>
+
+      <p class="calc-legal-disclaimer">
+        <strong>Important Note:</strong> Estimated figures are indicative calculations based on standard engineering specifications. Final rate is confirmed via formal proforma from Cuboid Portable Cabins based on site delivery location and customized fabrication requirements.
+      </p>
+    </div>
+  </div>
+</div>
+
+<script>
+  function initCalculator() {
+    const root = document.getElementById('priceCalculatorEngine');
+    if (!root) return;
+
+    function formatINR(val: number) {
+      return new Intl.NumberFormat('en-IN', {
+        style: 'currency',
+        currency: 'INR',
+        maximumFractionDigits: 0
+      }).format(val);
+    }
+
+    function calculate() {
+      // 1. Category & Rate
+      const categoryRadio = root.querySelector('input[name="calcCategory"]:checked') as HTMLInputElement;
+      const baseRate = parseInt(categoryRadio?.dataset.rate || '750', 10);
+      const categoryName = categoryRadio?.parentElement?.textContent?.trim() || 'Office Cabin';
+
+      // 2. Dimensions
+      let area = 200;
+      let dimLabel = "20' × 10'";
+
+      const customLenInput = document.getElementById('customLength') as HTMLInputElement;
+      const customWidInput = document.getElementById('customWidth') as HTMLInputElement;
+      const details = root.querySelector('.custom-dim-details') as HTMLDetailsElement;
+
+      if (details && details.open) {
+        const len = parseInt(customLenInput.value, 10);
+        const wid = parseInt(customWidInput.value, 10);
+        area = len * wid;
+        dimLabel = `${len}' × ${wid}'`;
+        document.getElementById('lenDisplay')!.textContent = len.toString();
+        document.getElementById('widDisplay')!.textContent = wid.toString();
+      } else {
+        const presetRadio = root.querySelector('input[name="calcPresetSize"]:checked') as HTMLInputElement;
+        area = parseInt(presetRadio?.value || '200', 10);
+        dimLabel = presetRadio?.dataset.dim || "20' × 10'";
+      }
+
+      // Base Shell Cost
+      const baseShellCost = area * baseRate;
+
+      // 3. Insulation
+      const insSelect = document.getElementById('calcInsulation') as HTMLSelectElement;
+      const insCost = parseInt(insSelect?.value || '0', 10);
+      const insName = insSelect?.options[insSelect.selectedIndex]?.dataset.name || insSelect?.options[insSelect.selectedIndex]?.text;
+
+      // 4. Flooring
+      const floorSelect = document.getElementById('calcFlooring') as HTMLSelectElement;
+      const floorCost = parseInt(floorSelect?.value || '0', 10);
+      const floorName = floorSelect?.options[floorSelect.selectedIndex]?.dataset.name || floorSelect?.options[floorSelect.selectedIndex]?.text;
+
+      // 5. Electrical
+      const elecSelect = document.getElementById('calcElectrical') as HTMLSelectElement;
+      const elecCost = parseInt(elecSelect?.value || '12000', 10);
+      const elecName = elecSelect?.options[elecSelect.selectedIndex]?.dataset.name || elecSelect?.options[elecSelect.selectedIndex]?.text;
+
+      // 6. Addons
+      let addonsCost = 0;
+      const selectedAddonNames: string[] = [];
+      const addonInputs = root.querySelectorAll('.addon-input:checked') as NodeListOf<HTMLInputElement>;
+      addonInputs.forEach((input) => {
+        addonsCost += parseInt(input.value, 10);
+        selectedAddonNames.push(input.dataset.name || '');
+      });
+
+      // Total
+      const totalCost = baseShellCost + insCost + floorCost + elecCost + addonsCost;
+
+      // Update UI elements
+      document.getElementById('totalEstimateDisplay')!.textContent = `${formatINR(totalCost)}*`;
+      document.getElementById('itemBaseLabel')!.textContent = `Base Cabin Shell (${area} sq.ft @ ₹${baseRate}/sq.ft)`;
+      document.getElementById('itemBaseVal')!.textContent = formatINR(baseShellCost);
+      document.getElementById('itemInsulationVal')!.textContent = insCost > 0 ? formatINR(insCost) : 'Included';
+      document.getElementById('itemFlooringVal')!.textContent = floorCost > 0 ? formatINR(floorCost) : 'Included';
+      document.getElementById('itemElectricalVal')!.textContent = formatINR(elecCost);
+      document.getElementById('itemAddonsVal')!.textContent = addonsCost > 0 ? formatINR(addonsCost) : '₹0';
+
+      document.getElementById('recapCat')!.textContent = categoryName;
+      document.getElementById('recapDim')!.textContent = `${dimLabel} (${area} sq.ft)`;
+      document.getElementById('recapIns')!.textContent = insName || '';
+      document.getElementById('recapFloor')!.textContent = floorName || '';
+
+      // Build WhatsApp message
+      const addonSummary = selectedAddonNames.length > 0 ? selectedAddonNames.join(', ') : 'None';
+      const waText = encodeURIComponent(
+        `Hello Cuboid Portable Cabins,\n` +
+        `I configured an estimate on your website calculator:\n` +
+        `• Cabin Type: ${categoryName}\n` +
+        `• Size: ${dimLabel} (${area} sq.ft)\n` +
+        `• Insulation: ${insName}\n` +
+        `• Flooring: ${floorName}\n` +
+        `• Electricals: ${elecName}\n` +
+        `• Add-ons: ${addonSummary}\n` +
+        `• Estimated Amount: ${formatINR(totalCost)} (Excl. 18% GST & Freight)\n\n` +
+        `Please provide an official proforma quotation and delivery schedule.`
+      );
+
+      const waBtn = document.getElementById('calcWhatsAppBtn') as HTMLAnchorElement;
+      if (waBtn) {
+        waBtn.href = `https://wa.me/916363915260?text=${waText}`;
+      }
+    }
+
+    // Attach listeners
+    root.addEventListener('change', calculate);
+    root.addEventListener('input', calculate);
+
+    // Initial calculation
+    calculate();
+  }
+
+  // Run on page load
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initCalculator);
+  } else {
+    initCalculator();
+  }
+</script>
+
+<style>
+  .calculator-wrapper {
+    background: #FFFFFF;
+    border: 1px solid var(--color-card-border);
+  }
+
+  .calculator-grid {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 0;
+  }
+
+  .calc-panel {
+    padding: 2.5rem;
+  }
+
+  .config-panel {
+    border-right: 1px solid var(--color-card-border);
+  }
+
+  .summary-panel {
+    background: #0B0F19;
+    color: #F8FAFC;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .summary-panel .panel-title {
+    color: #FFFFFF;
+  }
+
+  .panel-header {
+    margin-bottom: 2rem;
+  }
+
+  .panel-title {
+    font-size: 1.5rem;
+    margin-top: 0.5rem;
+  }
+
+  .calc-group {
+    margin-bottom: 1.75rem;
+  }
+
+  .calc-label {
+    display: block;
+    font-family: var(--font-family-display);
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--color-brand-primary);
+    margin-bottom: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+
+  /* Category pills */
+  .category-pill-selector {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .pill-radio {
+    cursor: pointer;
+  }
+
+  .pill-radio input {
+    display: none;
+  }
+
+  .pill-box {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--touch-target-min, 44px);
+    padding: 0.55rem 0.9rem;
+    background: var(--color-bg-section);
+    border: 1px solid var(--color-card-border);
+    font-family: var(--font-family-display);
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #334155;
+    transition: all 0.2s ease;
+    touch-action: manipulation;
+  }
+
+  .pill-radio input:checked + .pill-box {
+    background: var(--color-brand-primary);
+    color: #FFFFFF;
+    border-color: var(--color-brand-primary);
+  }
+
+  /* Dimension Presets */
+  .dimension-preset-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: 0.75rem;
+  }
+
+  .dimension-card {
+    cursor: pointer;
+  }
+
+  .dimension-card input {
+    display: none;
+  }
+
+  .dim-box {
+    padding: 0.75rem 0.5rem;
+    text-align: center;
+    background: var(--color-bg-section);
+    border: 1px solid var(--color-card-border);
+    transition: all 0.2s ease;
+    min-height: var(--touch-target-min, 44px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .dim-text {
+    display: block;
+    font-family: var(--font-family-display);
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--color-brand-primary);
+  }
+
+  .dim-sub {
+    font-family: var(--font-family-mono);
+    font-size: 0.7rem;
+    color: #64748B;
+  }
+
+  .dimension-card input:checked + .dim-box {
+    background: #EFF6FF;
+    border-color: #3B82F6;
+  }
+
+  .custom-dim-details {
+    font-size: 0.85rem;
+    color: #46749F;
+    cursor: pointer;
+    margin-top: 0.5rem;
+  }
+
+  .custom-dim-details summary {
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+  }
+
+  .custom-dim-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+    background: var(--color-bg-section);
+    padding: 1rem;
+    border: 1px solid var(--color-card-border);
+  }
+
+  @media (max-width: 480px) {
+    .custom-dim-row {
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+    }
+  }
+
+  .custom-dim-input label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+
+  .custom-dim-input input[type="range"] {
+    width: 100%;
+  }
+
+  /* Select Inputs */
+  .calc-select {
+    width: 100%;
+    min-height: var(--touch-target-min, 44px);
+    padding: 0.75rem 1rem;
+    background: #FFFFFF;
+    border: 1px solid var(--color-card-border);
+    font-family: var(--font-family-body);
+    font-size: 0.9rem;
+    color: var(--color-text-body);
+  }
+
+  .calc-select:focus {
+    border-color: var(--color-brand-primary-light);
+  }
+
+  /* Addons Grid */
+  .addons-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .addon-checkbox-card {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0.65rem 0.9rem;
+    background: var(--color-bg-section);
+    border: 1px solid var(--color-card-border);
+    cursor: pointer;
+  }
+
+  .addon-content {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    font-size: 0.85rem;
+  }
+
+  .addon-title {
+    font-weight: 600;
+    color: #1E293B;
+  }
+
+  .addon-cost {
+    font-family: var(--font-family-mono);
+    color: var(--color-brand-accent);
+    font-weight: 700;
+  }
+
+  /* Summary Panel */
+  .estimate-hero-card {
+    background: rgba(30, 67, 106, 0.4);
+    border: 1px solid rgba(70, 116, 159, 0.4);
+    padding: 1.5rem;
+    margin-bottom: 1.75rem;
+    text-align: center;
+  }
+
+  .est-label {
+    display: block;
+    font-family: var(--font-family-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #93C5FD;
+    margin-bottom: 0.5rem;
+  }
+
+  .est-amount {
+    font-family: var(--font-family-display);
+    font-size: 2.25rem;
+    font-weight: 900;
+    color: #FFFFFF;
+    line-height: 1.1;
+  }
+
+  .est-disclaimer-sub {
+    display: block;
+    font-size: 0.7rem;
+    color: #94A3B8;
+    margin-top: 0.5rem;
+  }
+
+  .breakdown-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-bottom: 1.75rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 1.5rem;
+  }
+
+  .breakdown-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.85rem;
+    color: #CBD5E1;
+  }
+
+  .breakdown-val {
+    font-family: var(--font-family-mono);
+    font-weight: 700;
+    color: #FFFFFF;
+  }
+
+  .summary-specs-recap {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 1.25rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .recap-title {
+    font-size: 0.85rem;
+    color: #93C5FD;
+    margin-bottom: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .recap-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 0.8rem;
+    color: #CBD5E1;
+  }
+
+  .recap-list strong {
+    color: #94A3B8;
+  }
+
+  .calc-cta-btn {
+    width: 100%;
+    margin-bottom: 1.25rem;
+  }
+
+  .calc-legal-disclaimer {
+    font-size: 0.75rem;
+    line-height: 1.5;
+    color: #64748B;
+  }
+
+  @media (max-width: 960px) {
+    .calculator-grid {
+      grid-template-columns: 1fr;
+    }
+    .config-panel {
+      border-right: none;
+      border-bottom: 1px solid var(--color-card-border);
+    }
+    .dimension-preset-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .calc-panel {
+      padding: 1.5rem 1rem;
+    }
+    .est-amount {
+      font-size: clamp(1.75rem, 5vw, 2.25rem);
+    }
+    .dimension-preset-grid {
+      grid-template-columns: 1fr;
+    }
+    .calc-cta-btn {
+      white-space: normal !important;
+      text-align: center !important;
+      line-height: 1.3 !important;
+    }
+  }
+</style>

@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../utils/url';
+---
+
+<BaseLayout title="404 — Page Not Found | Cuboid Portable Cabins" description="The page you requested could not be found.">
+  <section class="section error-page-section" style="min-height: 70vh; display: flex; align-items: center; justify-content: center; text-align: center; background: radial-gradient(circle at 50% 50%, rgba(30,67,106,0.3), var(--color-bg) 70%);">
+    <div class="container" style="max-width: 600px; padding: 40px 20px;">
+      <div style="font-family: var(--font-family-mono); font-size: 5rem; font-weight: 900; color: #38bdf8; line-height: 1; margin-bottom: 1rem;">404</div>
+      <h1 style="font-size: 2rem; font-weight: 800; color: #fff; margin-bottom: 1rem;">Structure Not Located</h1>
+      <p style="color: #94a3b8; font-size: 1.1rem; line-height: 1.6; margin-bottom: 2rem;">
+        The cabin specification or page blueprint you requested does not exist or has been relocated.
+      </p>
+      <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+        <a href={withBase('/')} class="btn btn-primary btn-lg">Return to Home</a>
+        <a href={withBase('/products')} class="btn btn-outline-white btn-lg">Browse 14 Cabins</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+

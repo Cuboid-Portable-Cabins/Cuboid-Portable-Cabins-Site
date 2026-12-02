@@ -1,0 +1,339 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import ProductQuickViewModal from '../../components/ProductQuickViewModal.astro';
+import { PRODUCTS, CATEGORIES } from '../../data/products';
+---
+
+<BaseLayout
+  title="Complete 14 Portable Cabin Catalogue — Cuboid Portable Cabins"
+  description="Explore our engineered line-up of 14 modular prefabricated cabin models: Porta Cabins, Premium Office Cabins, Container Offices, Container Houses, PUF Panels, Security Cabins, and PEB Buildings."
+  activePage="products"
+>
+  <!-- Catalogue Header -->
+  <section class="section-sm catalogue-hero">
+    <div class="container">
+      <span class="badge badge-navy">Full Engineering Line-up</span>
+      <h1 class="page-title">Prefabricated Portable Cabins Catalogue</h1>
+      <p class="page-subtitle">
+        Browse our complete range of 14 engineered modular models. Filter by operational purpose or search by model code.
+      </p>
+
+      <!-- Search & Filters HUD -->
+      <div class="filter-hud sharp-card">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="search-icon">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            type="search"
+            id="catalogueSearch"
+            placeholder="Search cabin by model name, code (e.g. CP-OFF-01) or dimension..."
+            class="search-input"
+          />
+        </div>
+
+        <div class="category-tabs-bar" id="categoryTabs">
+          <button
+            class="cat-tab-btn active"
+            data-category="All"
+          >
+            All Cabins (14)
+          </button>
+          {CATEGORIES.map((cat) => (
+            <button
+              class="cat-tab-btn"
+              data-category={cat}
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
+
+        <div class="filter-results-status">
+          <span id="resultsCount">Showing all {PRODUCTS.length} models</span>
+          <span class="status-note">• All units support custom CAD adjustments</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Products Grid -->
+  <section class="section section-grey">
+    <div class="container">
+      <div class="grid-3 catalogue-products-grid" id="productsGrid">
+        {PRODUCTS.map((product) => (
+          <div
+            class="product-item-wrap"
+            data-category={product.category}
+            data-search={`${product.name} ${product.id} ${product.category} ${product.dimensions} ${product.description}`.toLowerCase()}
+          >
+            <ProductCard product={product} />
+          </div>
+        ))}
+      </div>
+
+      <!-- Empty Search Fallback -->
+      <div class="no-results-box" id="noResultsBox" style="display: none;">
+        <h3>No Cabins Match Your Search Query</h3>
+        <p>Try searching for a different keyword or reset the category filter.</p>
+        <button class="btn btn-primary btn-sm" id="resetFilterBtn">Reset Filters</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Product Quick View Modal -->
+  <ProductQuickViewModal />
+</BaseLayout>
+
+<script>
+  function initCatalogueFiltering() {
+    const searchInput = document.getElementById('catalogueSearch') as HTMLInputElement;
+    const catButtons = document.querySelectorAll('.cat-tab-btn');
+    const items = document.querySelectorAll('.product-item-wrap') as NodeListOf<HTMLElement>;
+    const countDisplay = document.getElementById('resultsCount');
+    const noResults = document.getElementById('noResultsBox');
+    const resetBtn = document.getElementById('resetFilterBtn');
+
+    let activeCat = 'All';
+    let searchQuery = '';
+
+    // Check URL search params for ?category=...
+    const urlParams = new URLSearchParams(window.location.search);
+    const categoryParam = urlParams.get('category');
+    if (categoryParam) {
+      activeCat = categoryParam;
+      catButtons.forEach(btn => {
+        if (btn.getAttribute('data-category')?.toLowerCase() === categoryParam.toLowerCase()) {
+          btn.classList.add('active');
+        } else {
+          btn.classList.remove('active');
+        }
+      });
+    }
+
+    function applyFilter() {
+      let visibleCount = 0;
+      items.forEach((item) => {
+        const itemCat = item.getAttribute('data-category') || '';
+        const searchData = item.getAttribute('data-search') || '';
+
+        const matchesCat = activeCat === 'All' || itemCat.toLowerCase() === activeCat.toLowerCase();
+        const matchesQuery = !searchQuery || searchData.includes(searchQuery);
+
+        if (matchesCat && matchesQuery) {
+          item.style.display = 'block';
+          visibleCount++;
+        } else {
+          item.style.display = 'none';
+        }
+      });
+
+      if (countDisplay) {
+        countDisplay.textContent = `Showing ${visibleCount} of ${items.length} portable cabins`;
+      }
+
+      if (noResults) {
+        noResults.style.display = visibleCount === 0 ? 'block' : 'none';
+      }
+    }
+
+    // Category Buttons
+    catButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        catButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeCat = btn.getAttribute('data-category') || 'All';
+        applyFilter();
+      });
+    });
+
+    // Search Input
+    searchInput?.addEventListener('input', (e) => {
+      searchQuery = (e.target as HTMLInputElement).value.toLowerCase().trim();
+      applyFilter();
+    });
+
+    // Reset button
+    resetBtn?.addEventListener('click', () => {
+      activeCat = 'All';
+      searchQuery = '';
+      if (searchInput) searchInput.value = '';
+      catButtons.forEach(b => {
+        b.classList.toggle('active', b.getAttribute('data-category') === 'All');
+      });
+      applyFilter();
+    });
+
+    // Initial check
+    applyFilter();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initCatalogueFiltering);
+  } else {
+    initCatalogueFiltering();
+  }
+</script>
+
+<style>
+  .catalogue-hero {
+    background: #FFFFFF;
+    border-bottom: 1px solid var(--color-card-border);
+  }
+
+  .page-title {
+    font-size: clamp(2rem, 3.5vw, 2.75rem);
+    margin-top: 0.5rem;
+    margin-bottom: 0.5rem;
+    color: var(--color-brand-primary);
+  }
+
+  .page-subtitle {
+    font-size: 1.05rem;
+    color: #64748B;
+    max-width: 800px;
+    margin-bottom: 2rem;
+  }
+
+  .filter-hud {
+    background: #FFFFFF;
+    padding: 1.5rem;
+    border: 1px solid var(--color-card-border);
+  }
+
+  .search-box {
+    position: relative;
+    margin-bottom: 1.25rem;
+  }
+
+  .search-icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 18px;
+    height: 18px;
+    color: #64748B;
+  }
+
+  .search-input {
+    width: 100%;
+    padding: 0.85rem 1rem 0.85rem 42px;
+    font-size: 0.95rem;
+    border: 1px solid var(--color-card-border);
+    background: var(--color-bg-section);
+  }
+
+  .search-input:focus {
+    border-color: var(--color-brand-primary-light);
+    background: #FFFFFF;
+  }
+
+  .catalogue-products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)) !important;
+    gap: 1.5rem;
+  }
+
+  .category-tabs-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 1rem;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 4px;
+  }
+
+  .cat-tab-btn {
+    padding: 0.6rem 1rem;
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-family-display);
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    background: #FFFFFF;
+    border: 1.5px solid #CBD5E1;
+    color: #334155;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    border-radius: 0 !important;
+    touch-action: manipulation;
+  }
+
+  .cat-tab-btn:hover {
+    background: #1E436A;
+    color: #FFFFFF;
+    border-color: #38BDF8;
+    transform: translateY(-1px);
+  }
+
+  .cat-tab-btn.active {
+    background: #14223B;
+    color: #FFFFFF;
+    border-color: #14223B;
+    box-shadow: 0 4px 14px rgba(20, 34, 59, 0.25);
+  }
+
+  .filter-results-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-family-mono);
+    font-size: 0.8rem;
+    color: #64748B;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--color-card-border);
+  }
+
+  .status-note {
+    color: #94A3B8;
+  }
+
+  .no-results-box {
+    text-align: center;
+    padding: 4rem 2rem;
+    background: #FFFFFF;
+    border: 1px dashed var(--color-card-border);
+  }
+
+  .no-results-box h3 {
+    margin-bottom: 0.5rem;
+    color: var(--color-brand-primary);
+  }
+
+  .no-results-box p {
+    color: #64748B;
+    margin-bottom: 1.5rem;
+  }
+
+  .product-item-wrap {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+
+  @media (max-width: 640px) {
+    .filter-hud {
+      padding: 1.25rem 1rem;
+    }
+    .cat-tab-btn {
+      padding: 0.5rem 0.75rem;
+      font-size: 0.75rem;
+    }
+    .filter-results-status {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+    }
+    .page-title {
+      font-size: clamp(1.6rem, 5vw, 2.25rem);
+    }
+  }
+</style>

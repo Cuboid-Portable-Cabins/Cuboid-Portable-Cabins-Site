@@ -1,0 +1,88 @@
+/**
+ * Cuboid Portable Cabins — Design System & Color Tokens
+ * Mapped directly from official brand marks and palette specifications.
+ */
+
+:root {
+  /* Brand Foundation */
+  --color-brand-primary: #14223B;      /* Dark Navy Wordmark */
+  --color-brand-primary-light: #46749F;/* Medium Blue Window Glass Reflection */
+  --color-brand-accent: #1E436A;       /* Deep Marine CTA Blue */
+  --color-brand-cyan: #38BDF8;
+
+  /* Dark Theme Foundation */
+  --color-dark-bg: #0B0F19;            /* Deep industrial dark navy */
+  --color-dark-surface: #14223B;       /* Brand dark blue surface */
+  --color-dark-border: rgba(70, 116, 159, 0.3);
+
+  /* Light Theme (Default UI) */
+  --color-bg: #FFFFFF;
+  --color-bg-section: #F8FAFC;          /* Cabin structure light grey */
+  --color-card-bg: #FFFFFF;
+  --color-card-border: #E2E8F0;
+  
+  --color-text-heading: #14223B;
+  --color-text-body: #26292C;           /* Dark Slate */
+  --color-text-muted: #64748B;
+  
+  --color-btn-primary-bg: #14223B;
+  --color-btn-primary-text: #FFFFFF;
+  
+  --color-btn-cta-bg: #1E436A;
+  --color-btn-cta-text: #FFFFFF;
+  
+  --color-btn-secondary-bg: #F4F5F7;
+  --color-btn-secondary-border: #E2E8F0;
+  --color-btn-secondary-text: #14223B;
+
+  /* Typography */
+  --font-family-display: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-family-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-family-mono: 'JetBrains Mono', monospace;
+
+  /* Geometry & Corners (Sharp Box / Cuboid Modular Architecture — Zero Curves) */
+  --radius-xs: 0px;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-pill: 0px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 3px rgba(20, 34, 59, 0.08);
+  --shadow-md: 0 4px 12px rgba(20, 34, 59, 0.08), 0 1px 2px rgba(20, 34, 59, 0.04);
+  --shadow-lg: 0 10px 24px rgba(20, 34, 59, 0.12);
+  --shadow-elevation: 0 20px 40px rgba(20, 34, 59, 0.18);
+
+  /* Fluid Typography Scale (Mobile-First clamp tokens) */
+  --font-size-body: clamp(0.925rem, 0.25vw + 0.875rem, 1.05rem);
+  --font-size-h1: clamp(1.85rem, 4vw + 0.5rem, 3.5rem);
+  --font-size-h2: clamp(1.4rem, 2.5vw + 0.4rem, 2.35rem);
+  --font-size-h3: clamp(1.15rem, 1.5vw + 0.35rem, 1.65rem);
+  --font-size-h4: clamp(1.05rem, 0.8vw + 0.3rem, 1.25rem);
+  --font-size-sm: clamp(0.8rem, 0.2vw + 0.75rem, 0.875rem);
+  --font-size-xs: clamp(0.7rem, 0.15vw + 0.65rem, 0.775rem);
+
+  /* Fluid Spacing & Section Padding */
+  --section-padding: clamp(2.5rem, 5vw + 0.5rem, 5.5rem);
+  --section-padding-sm: clamp(1.75rem, 3vw + 0.5rem, 3.5rem);
+  --container-padding: clamp(1.15rem, 4.5vw, 2rem);
+  --component-gap: clamp(1rem, 2vw, 2rem);
+  --component-gap-sm: clamp(0.5rem, 1vw, 1rem);
+
+  /* Fluid Containers & Layout Limits */
+  --container-max: 1280px;
+  --container-narrow-max: 960px;
+  --content-max-width: 68ch;
+
+  /* Accessible Touch Controls & Focus States */
+  --touch-target-min: 44px;
+  --focus-outline-color: #38BDF8;
+  --focus-outline: 2px solid var(--focus-outline-color);
+  --focus-outline-offset: 2px;
+
+  /* Mobile Safe Area Insets */
+  --safe-area-top: env(safe-area-inset-top, 0px);
+  --safe-area-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-area-left: env(safe-area-inset-left, 0px);
+  --safe-area-right: env(safe-area-inset-right, 0px);
+}

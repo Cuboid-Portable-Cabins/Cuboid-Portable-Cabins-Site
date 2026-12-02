@@ -1,0 +1,178 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PriceCalculator from '../components/PriceCalculator.astro';
+---
+
+<BaseLayout
+  title="Instant Portable Cabin Price Calculator — Cuboid Portable Cabins"
+  description="Estimate the exact manufacturing cost of your prefabricated office cabin, security booth, or sanitary unit in real time. Direct WhatsApp quote generator."
+  activePage="calculator"
+>
+  <!-- Header -->
+  <section class="section-sm calc-page-header">
+    <div class="container">
+      <span class="badge badge-navy">Interactive Estimation Engine</span>
+      <h1 class="page-title">Instant Portable Cabin Price Calculator</h1>
+      <p class="page-subtitle">
+        Configure your portable cabin's dimensions, wall insulation type, flooring surface, electrical packages, and optional sanitary or AC add-ons. Get an instant indicative budget and request an official proforma directly on WhatsApp.
+      </p>
+    </div>
+  </section>
+
+  <!-- Interactive Engine Section -->
+  <section class="section-sm section-grey">
+    <div class="container">
+      <PriceCalculator isEmbedded={false} />
+    </div>
+  </section>
+
+  <!-- Calculation Logic & FAQ -->
+  <section class="section">
+    <div class="container">
+      <div class="grid-2">
+        <!-- How it works -->
+        <div class="sharp-card">
+          <span class="badge badge-blue">Transparency Guarantee</span>
+          <h3 class="card-section-title">How Our Modular Cost Formula Works</h3>
+          <p class="card-section-desc">
+            Unlike traditional construction contractors with opaque markups, Cuboid operates on a standardized manufacturing rate schedule:
+          </p>
+
+          <div class="formula-box">
+            <code>Total Estimated Budget = (Floor Area in sq.ft × Base Chassis Rate) + Insulation Upgrade + Flooring + Electrical Package + Add-ons</code>
+          </div>
+
+          <ul class="formula-steps-list">
+            <li>
+              <strong>Base Chassis Rate:</strong> Covers heavy ISMC 100mm/125mm structural steel channel fabrication, epoxy primer coating, tubular corner pillars, and lifting lugs.
+            </li>
+            <li>
+              <strong>Insulation Panels:</strong> Standard configuration includes 50mm pre-coated PUF sandwich panels. Upgrades to 60mm EPS or 80mm Rockwool fire-rated panels are calculated on net wall perimeter.
+            </li>
+            <li>
+              <strong>Flooring & Sub-deck:</strong> Standard 18mm marine ply with 1.5mm anti-static vinyl. Upgradable to heavy aluminum checker plate for chemical resistance.
+            </li>
+          </ul>
+        </div>
+
+        <!-- FAQs -->
+        <div class="sharp-card">
+          <span class="badge badge-navy">Frequently Asked Questions</span>
+          <h3 class="card-section-title">Estimation & Delivery FAQs</h3>
+
+          <div class="faq-accordion">
+            <div class="faq-item">
+              <h4 class="faq-q">Does the estimate include taxes and transportation?</h4>
+              <p class="faq-a">
+                Estimated figures are ex-factory prices. 18% GST (under HSN code 9406 for prefabricated buildings) and actual freight to your site will be clearly itemized in our official proforma.
+              </p>
+            </div>
+
+            <div class="faq-item">
+              <h4 class="faq-q">How quickly can the cabin be delivered?</h4>
+              <p class="faq-a">
+                Standard units (e.g. 20x10 and 10x10) are usually fabricated and dispatched within 7 to 10 working days from payment of the 50% mobilization advance.
+              </p>
+            </div>
+
+            <div class="faq-item">
+              <h4 class="faq-q">What foundation is required on our site?</h4>
+              <p class="faq-a">
+                No expensive civil foundation or RCC slab is required. You only need level ground with 6 to 8 simple concrete blocks or PCC pads for the chassis resting points.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .calc-page-header {
+    background: #FFFFFF;
+    border-bottom: 1px solid var(--color-card-border);
+  }
+
+  .page-title {
+    font-size: clamp(2rem, 3.5vw, 2.75rem);
+    margin-top: 0.5rem;
+    margin-bottom: 0.5rem;
+    color: var(--color-brand-primary);
+  }
+
+  .page-subtitle {
+    font-size: 1.05rem;
+    color: #64748B;
+    max-width: 820px;
+  }
+
+  .card-section-title {
+    font-size: 1.35rem;
+    color: var(--color-brand-primary);
+    margin-top: 0.75rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .card-section-desc {
+    color: #64748B;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 1.25rem;
+  }
+
+  .formula-box {
+    background: #0B0F19;
+    color: #93C5FD;
+    padding: 1rem 1.25rem;
+    font-family: var(--font-family-mono);
+    font-size: 0.8rem;
+    line-height: 1.5;
+    margin-bottom: 1.5rem;
+    border-left: 3px solid #38BDF8;
+  }
+
+  .formula-steps-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    font-size: 0.875rem;
+    color: #334155;
+  }
+
+  .formula-steps-list strong {
+    color: var(--color-brand-primary);
+    display: block;
+    margin-bottom: 2px;
+  }
+
+  /* FAQs */
+  .faq-accordion {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .faq-item {
+    border-bottom: 1px solid var(--color-card-border);
+    padding-bottom: 1rem;
+  }
+
+  .faq-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .faq-q {
+    font-size: 0.95rem;
+    color: var(--color-brand-primary);
+    margin-bottom: 0.4rem;
+  }
+
+  .faq-a {
+    font-size: 0.85rem;
+    color: #64748B;
+    line-height: 1.5;
+  }
+</style>

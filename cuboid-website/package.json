@@ -1,0 +1,22 @@
+{
+  "name": "cuboid-website",
+  "type": "module",
+  "version": "0.0.1",
+  "engines": {
+    "node": ">=18.17.1 || >=20.3.0 || >=22.0.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "build:clean": "powershell -ExecutionPolicy Bypass -File ./build.ps1 -Clean",
+    "build:zip": "powershell -ExecutionPolicy Bypass -File ./build.ps1 -Clean -Zip",
+    "test:audit": "node audit-dist.cjs",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@types/three": "^0.187.0",
+    "astro": "5.4.2",
+    "three": "^0.187.0"
+  }
+}

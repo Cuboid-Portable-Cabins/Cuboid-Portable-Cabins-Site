@@ -1,0 +1,4931 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cuboid Portable Cabins — Home Page Design v2</title>
+  <meta name="description"
+    content="Premium design mockup v2 for Cuboid Portable Cabins — updated from wireframe analysis." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap"
+    rel="stylesheet" />
+  <style>
+    /* ============================================================
+       DESIGN TOKENS — Cuboid Brand System
+    ============================================================ */
+    :root {
+      --brand-navy: #14223B;
+      --brand-blue: #46749F;
+      --brand-marine: #1E436A;
+      --bg: #FFFFFF;
+      --bg-section: #F4F5F7;
+      --card-bg: #FFFFFF;
+      --card-border: #E2E8F0;
+      --text-heading: #14223B;
+      --text-body: #26292C;
+      --text-muted: #64748B;
+      --dark-bg: #26292C;
+      --dark-surface: #1D1F22;
+      --dark-card: #303438;
+      --dark-border: rgba(255, 255, 255, 0.10);
+      --font-display: 'Outfit', system-ui, sans-serif;
+      --font-body: 'Inter', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --shadow-sm: 0 1px 3px rgba(20, 34, 59, 0.08);
+      --shadow-md: 0 4px 12px rgba(20, 34, 59, 0.08), 0 1px 2px rgba(20, 34, 59, 0.04);
+      --shadow-lg: 0 10px 24px rgba(20, 34, 59, 0.12);
+      --t: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* ============================================================ RESET */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      border-radius: 0 !important;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 76px;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--text-body);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Section scroll targets & automatic viewport adaptation */
+    section[id],
+    header[id],
+    div[id].hero {
+      scroll-margin-top: 76px;
+      transition: opacity 0.4s ease;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+    }
+
+    /* ============================================================ LAYOUT */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    .section {
+      padding: 96px 0;
+    }
+
+    .section--alt {
+      background: var(--bg-section);
+    }
+
+    .section--dark {
+      background: var(--dark-bg);
+    }
+
+    .section--darker {
+      background: var(--dark-surface);
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--brand-blue);
+      display: block;
+      margin-bottom: 14px;
+    }
+
+    .section-h2 {
+      font-family: var(--font-display);
+      font-size: clamp(28px, 4vw, 40px);
+      font-weight: 800;
+      color: var(--text-heading);
+      line-height: 1.15;
+      letter-spacing: -0.5px;
+    }
+
+    .section-h2--white {
+      color: #fff;
+    }
+
+    .section-lead {
+      font-size: 16px;
+      color: var(--text-muted);
+      margin-top: 12px;
+      line-height: 1.65;
+      max-width: 560px;
+    }
+
+    .section-lead--white {
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    /* ============================================================ BUTTONS */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 14px;
+      padding: 13px 26px;
+      border: none;
+      cursor: pointer;
+      transition: all var(--t);
+      letter-spacing: 0.01em;
+    }
+
+    .btn-primary {
+      background: var(--brand-marine);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--brand-navy);
+      box-shadow: var(--shadow-lg);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: var(--bg-section);
+      color: var(--brand-navy);
+      border: 1.5px solid var(--card-border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--brand-navy);
+      color: #fff;
+      border-color: var(--brand-navy);
+    }
+
+    .btn-whatsapp {
+      background: #25D366;
+      color: #fff;
+    }
+
+    .btn-whatsapp:hover {
+      background: #1DA851;
+      box-shadow: 0 8px 24px rgba(37, 211, 102, 0.35);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline-white {
+      background: transparent;
+      color: #fff;
+      border: 1.5px solid rgba(255, 255, 255, 0.4);
+    }
+
+    .btn-outline-white:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.7);
+    }
+
+    .btn-calc {
+      background: var(--brand-navy);
+      color: #fff;
+    }
+
+    .btn-calc:hover {
+      background: var(--brand-marine);
+      transform: translateY(-2px);
+    }
+
+    /* ============================================================ REVEAL */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    .d1 {
+      transition-delay: 0.1s;
+    }
+
+    .d2 {
+      transition-delay: 0.2s;
+    }
+
+    .d3 {
+      transition-delay: 0.3s;
+    }
+
+    .d4 {
+      transition-delay: 0.4s;
+    }
+
+    /* ============================================================
+       00 — ANNOUNCEMENT BAR
+    ============================================================ */
+    .ann-bar {
+      background: var(--brand-navy);
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 12px;
+      font-weight: 500;
+      text-align: center;
+      padding: 9px 16px;
+      letter-spacing: 0.03em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .ann-bar strong {
+      color: #fff;
+    }
+
+    .ann-bar a {
+      color: var(--brand-blue);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .ann-pulse {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      background: #25D366;
+      animation: annPulse 2s infinite;
+    }
+
+    @keyframes annPulse {
+
+      0%,
+      100% {
+        opacity: 1
+      }
+
+      50% {
+        opacity: 0.4
+      }
+    }
+
+    /* ============================================================
+       01 — NAVBAR
+    ============================================================ */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      height: 72px;
+      padding: 0 32px;
+      display: flex;
+      align-items: center;
+      background: var(--dark-surface);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      box-shadow: 0 2px 16px rgba(0, 0, 0, 0.3);
+      transition: background var(--t), box-shadow var(--t);
+    }
+
+    .navbar.at-top {
+      background: transparent;
+      border-bottom-color: transparent;
+      box-shadow: none;
+    }
+
+    .navbar-inner {
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Logo */
+    .navbar-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .navbar-logo-img {
+      height: 44px;
+      width: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 2px 8px rgba(20, 34, 59, 0.2));
+    }
+
+    .navbar-logo-sep {
+      width: 1px;
+      height: 32px;
+      background: rgba(255, 255, 255, 0.15);
+      margin: 0 4px;
+    }
+
+    .navbar-logo-tagline {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .navbar-logo-tagline strong {
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      line-height: 1.2;
+    }
+
+    .navbar-logo-tagline span {
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      color: var(--brand-blue);
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    /* Nav links */
+    .navbar-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .navbar-links a {
+      font-size: 13px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.70);
+      padding: 8px 13px;
+      position: relative;
+      transition: color var(--t);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .navbar-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 13px;
+      right: 13px;
+      height: 2px;
+      background: var(--brand-blue);
+      transform: scaleX(0);
+      transition: transform var(--t);
+    }
+
+    .navbar-links a:hover {
+      color: #fff;
+    }
+
+    .navbar-links a:hover::after,
+    .navbar-links a.active::after {
+      transform: scaleX(1);
+    }
+
+    .navbar-links a.active {
+      color: #fff;
+    }
+
+    /* Navbar CTA */
+    .navbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .navbar-phone {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.6);
+      padding: 8px 14px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      transition: all var(--t);
+    }
+
+    .navbar-phone:hover {
+      color: #fff;
+      border-color: var(--brand-blue);
+      background: rgba(70, 116, 159, 0.12);
+    }
+
+    .navbar-phone svg {
+      width: 13px;
+      height: 13px;
+      stroke: var(--brand-blue);
+      flex-shrink: 0;
+    }
+
+    /* ============================================================
+       02 — HERO (SPLIT LAYOUT)
+    ============================================================ */
+    .hero {
+      background: linear-gradient(180deg, var(--dark-surface) 0%, var(--dark-bg) 100%);
+      padding: 80px 32px 0;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 700px 500px at -10% 0%, rgba(30, 67, 106, 0.5) 0%, transparent 60%),
+        radial-gradient(ellipse 500px 400px at 110% 80%, rgba(70, 116, 159, 0.2) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 56px;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Left — Text */
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--brand-blue);
+      padding: 6px 14px;
+      border: 1px solid rgba(70, 116, 159, 0.4);
+      background: rgba(70, 116, 159, 0.1);
+      margin-bottom: 28px;
+      opacity: 0;
+      animation: fadeUp 0.6s 0.3s ease forwards;
+    }
+
+    .hero-badge-dot {
+      width: 6px;
+      height: 6px;
+      background: #25D366;
+      animation: annPulse 2s infinite;
+    }
+
+    .hero-h1 {
+      font-family: var(--font-display);
+      font-size: clamp(38px, 5vw, 64px);
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.08;
+      letter-spacing: -1.5px;
+      margin-bottom: 22px;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.5s ease forwards;
+    }
+
+    .hero-h1 span {
+      color: var(--brand-blue);
+    }
+
+    .hero-desc {
+      font-size: 17px;
+      color: rgba(255, 255, 255, 0.65);
+      line-height: 1.65;
+      max-width: 500px;
+      margin-bottom: 36px;
+      opacity: 0;
+      animation: fadeUp 0.6s 0.7s ease forwards;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 40px;
+      opacity: 0;
+      animation: fadeUp 0.6s 0.9s ease forwards;
+    }
+
+    .hero-metrics {
+      display: flex;
+      gap: 40px;
+      padding-top: 28px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      opacity: 0;
+      animation: fadeUp 0.6s 1.1s ease forwards;
+    }
+
+    .hero-metric-value {
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 900;
+      color: #fff;
+      line-height: 1;
+      margin-bottom: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hero-metric-value span {
+      color: var(--brand-blue);
+    }
+
+    .hero-metric-label {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.45);
+      font-weight: 500;
+      letter-spacing: 0.06em;
+    }
+
+    /* Right — Media box */
+    .hero-media-box {
+      background: rgba(20, 34, 59, 0.5);
+      border: 1px solid rgba(70, 116, 159, 0.3);
+      padding: 16px;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      animation: fadeUp 0.7s 0.6s ease forwards;
+    }
+
+    .media-tabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 14px;
+      background: rgba(255, 255, 255, 0.05);
+      padding: 4px;
+    }
+
+    .media-tab {
+      flex: 1;
+      background: transparent;
+      font-family: var(--font-body);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.5);
+      padding: 7px 10px;
+      cursor: pointer;
+      transition: all var(--t);
+      border: 1px solid transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .media-tab.active {
+      background: var(--brand-marine);
+      color: #fff;
+      border-color: var(--brand-blue);
+    }
+
+    .media-tab:hover:not(.active) {
+      color: rgba(255, 255, 255, 0.8);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .media-stage {
+      position: relative;
+      aspect-ratio: 4/3;
+      overflow: hidden;
+      background: #000;
+    }
+
+    .media-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .media-stage-panel {
+      position: absolute;
+      inset: 0;
+      display: none;
+    }
+
+    .media-stage-panel.active {
+      display: block;
+    }
+
+    /* 3D CAD panel */
+    .cad-panel {
+      background: radial-gradient(ellipse at 50% 30%, rgba(30, 67, 106, 0.6) 0%, #0B0F19 80%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cad-grid {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      height: 120px;
+      background-image: linear-gradient(rgba(70, 116, 159, 0.3) 1px, transparent 1px), linear-gradient(90deg, rgba(70, 116, 159, 0.3) 1px, transparent 1px);
+      background-size: 24px 24px;
+      transform: perspective(250px) rotateX(60deg);
+      transform-origin: bottom center;
+      opacity: 0.6;
+    }
+
+    .cad-glow {
+      position: absolute;
+      top: 0;
+      width: 200px;
+      height: 200px;
+      background: radial-gradient(circle, rgba(96, 165, 250, 0.3) 0%, transparent 70%);
+      filter: blur(20px);
+    }
+
+    /* ============================================================
+       CLEAN UNCLUTTERED 3D CAD OVERLAY UI
+    ============================================================ */
+    .cad-header-bar {
+      position: absolute;
+      top: 14px;
+      left: 16px;
+      right: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    .cad-pill-main {
+      pointer-events: auto;
+      background: rgba(11, 15, 25, 0.90);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 7px 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+    }
+
+    .cad-live-dot {
+      width: 7px;
+      height: 7px;
+      background: #10B981;
+      box-shadow: 0 0 8px #10B981;
+      display: inline-block;
+      flex-shrink: 0;
+      animation: annPulse 2s infinite;
+    }
+
+    .cad-pill-title {
+      font-family: var(--font-display);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #FFFFFF;
+      letter-spacing: 0.02em;
+    }
+
+    .cad-pill-divider {
+      color: rgba(255, 255, 255, 0.3);
+      font-weight: 400;
+    }
+
+    .cad-pill-specs {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: #38BDF8;
+      letter-spacing: 0.04em;
+    }
+
+    .cad-pill-hint {
+      pointer-events: auto;
+      background: rgba(11, 15, 25, 0.85);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 7px 13px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+      color: rgba(255, 255, 255, 0.85);
+      font-weight: 500;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+    }
+
+    .cad-angle-tag {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: #94A3B8;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 2px 7px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      margin-left: 4px;
+    }
+
+    .cad-controls-bar {
+      position: absolute;
+      bottom: 14px;
+      left: 16px;
+      right: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+      z-index: 10;
+      gap: 12px;
+    }
+
+    .cad-btn-group {
+      display: flex;
+      gap: 6px;
+      pointer-events: auto;
+    }
+
+    .cad-btn {
+      background: rgba(11, 15, 25, 0.88);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #E2E8F0;
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 6px 13px;
+      cursor: pointer;
+      transition: all var(--t);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .cad-btn:hover {
+      color: #FFFFFF;
+      border-color: #38BDF8;
+      background: rgba(30, 67, 106, 0.95);
+      transform: translateY(-1px);
+    }
+
+    .cad-btn.active {
+      color: #FFFFFF;
+      background: var(--brand-marine);
+      border-color: #38BDF8;
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.4);
+    }
+
+    @media (max-width: 680px) {
+      .cad-header-bar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+      }
+
+      .cad-controls-bar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+      }
+
+      .cad-btn-group {
+        width: 100%;
+        overflow-x: auto;
+      }
+
+      .cad-btn {
+        padding: 5px 9px;
+        font-size: 10.5px;
+      }
+    }
+
+    .cad-logo {
+      max-height: 200px;
+      width: auto;
+      filter: drop-shadow(0 10px 30px rgba(20, 34, 59, 0.6)) drop-shadow(0 0 20px rgba(70, 116, 159, 0.4));
+      z-index: 2;
+    }
+
+    .media-badge-label {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      background: rgba(0, 0, 0, 0.8);
+      color: #fff;
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      letter-spacing: 0.08em;
+    }
+
+    /* Video panel */
+    .video-panel {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    .video-panel img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .video-play {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(20, 34, 59, 0.5);
+    }
+
+    .video-play-btn {
+      width: 64px;
+      height: 64px;
+      background: rgba(20, 34, 59, 0.9);
+      border: 2px solid #fff;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      transition: all var(--t);
+    }
+
+    .video-play-btn:hover {
+      background: var(--brand-marine);
+      transform: scale(1.1);
+    }
+
+    /* Photo presets */
+    .photo-presets {
+      display: flex;
+      gap: 6px;
+      margin-top: 10px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+
+    .preset-chip {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: rgba(255, 255, 255, 0.55);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 12px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all var(--t);
+      font-family: var(--font-body);
+    }
+
+    .preset-chip.active,
+    .preset-chip:hover {
+      background: var(--brand-blue);
+      color: #fff;
+      border-color: var(--brand-blue);
+    }
+
+    /* Hero stats bar */
+    .hero-stats-bar {
+      background: rgba(20, 34, 59, 0.9);
+      border-top: 1px solid rgba(70, 116, 159, 0.25);
+      margin-top: 56px;
+    }
+
+    .hero-stats-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 32px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .hero-stat {
+      text-align: center;
+      padding: 20px 16px;
+      border-right: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .hero-stat:last-child {
+      border-right: none;
+    }
+
+    .hero-stat-value {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .hero-stat-value em {
+      color: var(--brand-blue);
+      font-style: normal;
+    }
+
+    .hero-stat-label {
+      font-size: 10.5px;
+      color: rgba(255, 255, 255, 0.45);
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(24px)
+      }
+
+      to {
+        opacity: 1;
+        transform: none
+      }
+    }
+
+    /* ============================================================
+       03 — TRUST BAR
+    ============================================================ */
+    .trust-bar {
+      background: var(--brand-navy);
+    }
+
+    .trust-bar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 32px;
+      display: flex;
+      flex-wrap: wrap;
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 20px 24px;
+      border-right: 1px solid rgba(255, 255, 255, 0.08);
+      flex: 1;
+      min-width: 160px;
+    }
+
+    .trust-item:last-child {
+      border-right: none;
+    }
+
+    .trust-icon {
+      width: 34px;
+      height: 34px;
+      background: rgba(70, 116, 159, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .trust-icon svg {
+      width: 17px;
+      height: 17px;
+      stroke: var(--brand-blue);
+    }
+
+    .trust-text strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .trust-text span {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.45);
+    }
+
+    /* ============================================================
+       04 — PRODUCT CATEGORIES
+    ============================================================ */
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .cat-card {
+      background: var(--card-bg);
+      border: 1.5px solid var(--card-border);
+      padding: 32px 26px;
+      cursor: pointer;
+      transition: all var(--t);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cat-card::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: var(--brand-marine);
+      transform: scaleY(0);
+      transition: transform 0.3s ease;
+      transform-origin: bottom;
+    }
+
+    .cat-card:hover::before {
+      transform: scaleY(1);
+    }
+
+    .cat-card:hover {
+      border-color: var(--brand-marine);
+      box-shadow: var(--shadow-lg);
+      transform: translateY(-4px);
+    }
+
+    .cat-arrow {
+      position: absolute;
+      top: 24px;
+      right: 24px;
+      color: var(--card-border);
+      transition: all var(--t);
+    }
+
+    .cat-card:hover .cat-arrow {
+      color: var(--brand-blue);
+      transform: translate(2px, -2px);
+    }
+
+    .cat-icon {
+      width: 50px;
+      height: 50px;
+      background: var(--bg-section);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+      transition: background var(--t);
+    }
+
+    .cat-card:hover .cat-icon {
+      background: var(--brand-marine);
+    }
+
+    .cat-icon svg {
+      width: 24px;
+      height: 24px;
+      stroke: var(--brand-navy);
+      transition: stroke var(--t);
+    }
+
+    .cat-card:hover .cat-icon svg {
+      stroke: #fff;
+    }
+
+    .cat-name {
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text-heading);
+      margin-bottom: 8px;
+    }
+
+    .cat-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.55;
+      margin-bottom: 18px;
+    }
+
+    .cat-count {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--brand-blue);
+      letter-spacing: 0.08em;
+    }
+
+    /* ============================================================
+       05 — FEATURED PRODUCTS
+    ============================================================ */
+    .products-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 40px;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .product-card {
+      background: var(--card-bg);
+      border: 1.5px solid var(--card-border);
+      overflow: hidden;
+      transition: all var(--t);
+    }
+
+    .product-card:hover {
+      box-shadow: var(--shadow-lg);
+      transform: translateY(-5px);
+      border-color: transparent;
+    }
+
+    .prod-img-wrap {
+      position: relative;
+      aspect-ratio: 4/3;
+      overflow: hidden;
+      background: var(--bg-section);
+    }
+
+    .prod-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s ease;
+    }
+
+    .product-card:hover .prod-img-wrap img {
+      transform: scale(1.06);
+    }
+
+    .prod-cat-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      background: var(--brand-navy);
+      color: #fff;
+      padding: 4px 9px;
+    }
+
+    .prod-dim-badge {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      font-size: 10.5px;
+      font-weight: 800;
+      background: #fff;
+      color: var(--brand-navy);
+      padding: 4px 9px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .prod-hover-tag {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(30, 67, 106, 0.9);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 600;
+      padding: 4px 9px;
+      opacity: 0;
+      transform: translateY(-4px);
+      transition: all var(--t);
+    }
+
+    .product-card:hover .prod-hover-tag {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .prod-body {
+      padding: 18px 20px 20px;
+    }
+
+    .prod-name {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-heading);
+      margin-bottom: 4px;
+    }
+
+    .prod-desc {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+
+    .prod-specs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-bottom: 14px;
+      background: var(--bg-section);
+      padding: 10px 12px;
+    }
+
+    .prod-spec {
+      font-size: 11.5px;
+      color: var(--text-body);
+    }
+
+    .prod-spec strong {
+      display: block;
+      font-size: 10px;
+      color: var(--text-muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 2px;
+    }
+
+    .prod-price {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--brand-marine);
+      margin-bottom: 14px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .prod-price span {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+      font-family: var(--font-body);
+    }
+
+    .prod-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .prod-actions .btn {
+      flex: 1;
+      justify-content: center;
+      padding: 10px 10px;
+      font-size: 12.5px;
+    }
+
+    /* ============================================================
+       06 — BENTO LOOKBOOK (FROM WIREFRAME)
+    ============================================================ */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 0.9fr 0.8fr;
+      grid-auto-rows: 240px;
+      gap: 12px;
+    }
+
+    .bento-card {
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+      background: var(--dark-surface);
+    }
+
+    .bento-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease, filter 0.4s ease;
+    }
+
+    .bento-card:hover img {
+      transform: scale(1.05);
+      filter: brightness(0.75);
+    }
+
+    .bento-card.col2 {
+      grid-column: span 2;
+    }
+
+    .bento-card.row2 {
+      grid-row: span 2;
+    }
+
+    .bento-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 24px 20px 16px;
+      background: linear-gradient(180deg, transparent 0%, rgba(11, 15, 25, 0.92) 100%);
+      color: #fff;
+      transform: translateY(6px);
+      opacity: 0.85;
+      transition: all var(--t);
+    }
+
+    .bento-card:hover .bento-overlay {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .bento-tag {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--brand-blue);
+      margin-bottom: 5px;
+      display: block;
+    }
+
+    .bento-title {
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+
+    .bento-desc {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.65);
+      line-height: 1.4;
+    }
+
+    .bento-video-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(20, 34, 59, 0.45);
+      transition: background var(--t);
+    }
+
+    .bento-card:hover .bento-video-overlay {
+      background: rgba(20, 34, 59, 0.25);
+    }
+
+    .bento-play {
+      width: 60px;
+      height: 60px;
+      background: rgba(20, 34, 59, 0.9);
+      border: 2px solid #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      color: #fff;
+      transition: all var(--t);
+    }
+
+    .bento-card:hover .bento-play {
+      background: var(--brand-marine);
+      transform: scale(1.08);
+    }
+
+    .lookbook-cta-bar {
+      margin-top: 16px;
+      padding: 18px 24px;
+      background: var(--card-bg);
+      border: 1.5px dashed var(--brand-blue);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .lookbook-cta-bar p {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .lookbook-cta-bar strong {
+      font-size: 14px;
+      color: var(--text-heading);
+    }
+
+    /* ============================================================
+       07 — WHY CUBOID BENEFITS
+    ============================================================ */
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      background: var(--card-border);
+    }
+
+    .benefit-item {
+      background: var(--bg);
+      padding: 38px 34px;
+      transition: background var(--t);
+    }
+
+    .benefit-item:hover {
+      background: var(--bg-section);
+    }
+
+    .benefit-icon {
+      width: 48px;
+      height: 48px;
+      border: 2px solid var(--brand-marine);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+      transition: all var(--t);
+    }
+
+    .benefit-item:hover .benefit-icon {
+      background: var(--brand-marine);
+    }
+
+    .benefit-icon svg {
+      width: 22px;
+      height: 22px;
+      stroke: var(--brand-marine);
+      transition: stroke var(--t);
+    }
+
+    .benefit-item:hover .benefit-icon svg {
+      stroke: #fff;
+    }
+
+    .benefit-title {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-heading);
+      margin-bottom: 8px;
+    }
+
+    .benefit-desc {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* ============================================================
+       08 — HOW IT WORKS
+    ============================================================ */
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      position: relative;
+    }
+
+    .process-connector {
+      position: absolute;
+      top: 36px;
+      left: calc(12.5% + 36px);
+      right: calc(12.5% + 36px);
+      height: 1px;
+      background: var(--card-border);
+    }
+
+    .process-step {
+      padding: 0 20px;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .process-num {
+      width: 72px;
+      height: 72px;
+      background: var(--brand-navy);
+      color: #fff;
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 22px;
+      transition: background var(--t);
+    }
+
+    .process-step:hover .process-num {
+      background: var(--brand-marine);
+    }
+
+    .process-title {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-heading);
+      margin-bottom: 8px;
+    }
+
+    .process-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* ============================================================
+       09 — PROJECT GALLERY
+    ============================================================ */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 6px;
+    }
+
+    .gal-item {
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .gal-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease, filter 0.4s ease;
+    }
+
+    .gal-item:hover img {
+      transform: scale(1.05);
+      filter: brightness(0.72);
+    }
+
+    .gal-label {
+      position: absolute;
+      bottom: 14px;
+      left: 14px;
+      background: rgba(20, 34, 59, 0.9);
+      color: #fff;
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: all 0.3s ease;
+    }
+
+    .gal-item:hover .gal-label {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .gal-1 {
+      grid-column: span 7;
+      aspect-ratio: 16/9;
+    }
+
+    .gal-2 {
+      grid-column: span 5;
+      aspect-ratio: 4/3;
+    }
+
+    .gal-3 {
+      grid-column: span 4;
+      aspect-ratio: 4/3;
+    }
+
+    .gal-4 {
+      grid-column: span 4;
+      aspect-ratio: 4/3;
+    }
+
+    .gal-5 {
+      grid-column: span 4;
+      aspect-ratio: 4/3;
+    }
+
+    /* ============================================================
+       10 — INTERACTIVE PRICE CALCULATOR (FROM WIREFRAME)
+    ============================================================ */
+    .calc-layout {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 36px;
+      align-items: start;
+    }
+
+    .calc-form {
+      background: var(--card-bg);
+      border: 1.5px solid var(--card-border);
+      padding: 32px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .form-group {
+      margin-bottom: 22px;
+    }
+
+    .form-label {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-heading);
+      margin-bottom: 8px;
+    }
+
+    .form-select,
+    .form-input {
+      width: 100%;
+      padding: 11px 16px;
+      border: 1.5px solid var(--card-border);
+      background: var(--bg);
+      color: var(--text-body);
+      font-size: 14px;
+      font-family: var(--font-body);
+      outline: none;
+      transition: border-color var(--t);
+    }
+
+    .form-select:focus,
+    .form-input:focus {
+      border-color: var(--brand-blue);
+    }
+
+    .addon-options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .addon-label {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--text-body);
+      cursor: pointer;
+      padding: 10px 14px;
+      background: var(--bg-section);
+      border: 1.5px solid transparent;
+      transition: all var(--t);
+    }
+
+    .addon-label:hover {
+      border-color: var(--brand-blue);
+    }
+
+    .addon-label input[type="checkbox"] {
+      accent-color: var(--brand-marine);
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    .addon-price {
+      margin-left: auto;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--brand-marine);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Receipt panel */
+    .calc-receipt {
+      background: var(--card-bg);
+      border: 2px solid var(--brand-blue);
+      padding: 30px;
+      box-shadow: var(--shadow-md);
+      position: sticky;
+      top: 90px;
+    }
+
+    .receipt-header {
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--card-border);
+      margin-bottom: 16px;
+    }
+
+    .receipt-title {
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-heading);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .receipt-price {
+      font-family: var(--font-display);
+      font-size: 40px;
+      font-weight: 900;
+      color: var(--brand-navy);
+      margin: 12px 0 4px;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .receipt-price-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .calc-lines {
+      margin-bottom: 20px;
+    }
+
+    .calc-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--text-body);
+      padding: 8px 0;
+      border-bottom: 1px dashed var(--card-border);
+    }
+
+    .calc-line:last-child {
+      border-bottom: none;
+      font-weight: 700;
+      color: var(--text-heading);
+    }
+
+    .calc-disclaimer {
+      background: rgba(70, 116, 159, 0.08);
+      border-left: 3px solid var(--brand-blue);
+      padding: 10px 12px;
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin-bottom: 18px;
+    }
+
+    /* ============================================================
+       11 — TESTIMONIALS
+    ============================================================ */
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .test-card {
+      background: var(--dark-card);
+      border: 1px solid var(--dark-border);
+      padding: 28px;
+      transition: all var(--t);
+    }
+
+    .test-card:hover {
+      border-color: var(--brand-blue);
+      transform: translateY(-4px);
+    }
+
+    .test-quote {
+      font-size: 34px;
+      color: var(--brand-blue);
+      font-family: Georgia, serif;
+      line-height: 1;
+      margin-bottom: 14px;
+      display: block;
+    }
+
+    .test-stars {
+      display: flex;
+      gap: 3px;
+      margin-bottom: 12px;
+    }
+
+    .star {
+      color: #F59E0B;
+      font-size: 13px;
+    }
+
+    .test-text {
+      font-size: 13.5px;
+      color: rgba(255, 255, 255, 0.72);
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+
+    .test-divider {
+      width: 28px;
+      height: 1.5px;
+      background: var(--brand-blue);
+      margin-bottom: 16px;
+    }
+
+    .test-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .test-avatar {
+      width: 42px;
+      height: 42px;
+      background: var(--brand-navy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 15px;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .test-name {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 13.5px;
+      color: #fff;
+      margin-bottom: 2px;
+    }
+
+    .test-role {
+      font-size: 11.5px;
+      color: rgba(255, 255, 255, 0.4);
+    }
+
+    /* ============================================================
+       12 — STATISTICS COUNTER
+    ============================================================ */
+    .stats-section {
+      background: var(--brand-navy);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .stat-item {
+      text-align: center;
+      padding: 56px 28px;
+      border-right: 1px solid rgba(255, 255, 255, 0.08);
+      transition: background var(--t);
+    }
+
+    .stat-item:last-child {
+      border-right: none;
+    }
+
+    .stat-item:hover {
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .stat-value {
+      font-family: var(--font-display);
+      font-size: 52px;
+      font-weight: 900;
+      color: #fff;
+      line-height: 1;
+      margin-bottom: 8px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-value em {
+      color: var(--brand-blue);
+      font-style: normal;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.45);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    /* ============================================================
+       13 — CTA BANNER
+    ============================================================ */
+    .cta-banner {
+      background: var(--dark-surface);
+      padding: 96px 32px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-banner::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 800px 400px at center, rgba(70, 116, 159, 0.08) 0%, transparent 70%);
+    }
+
+    .cta-banner-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .cta-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--brand-blue);
+      margin-bottom: 22px;
+    }
+
+    .cta-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--brand-blue);
+    }
+
+    .cta-title {
+      font-family: var(--font-display);
+      font-size: clamp(30px, 5vw, 54px);
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.12;
+      max-width: 600px;
+      margin: 0 auto 14px;
+      letter-spacing: -1px;
+    }
+
+    .cta-sub {
+      font-size: 16px;
+      color: rgba(255, 255, 255, 0.5);
+      max-width: 420px;
+      margin: 0 auto 36px;
+      line-height: 1.65;
+    }
+
+    .cta-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .cta-actions .btn {
+      font-size: 15px;
+      padding: 15px 32px;
+    }
+
+    /* ============================================================
+       14 — FOOTER
+    ============================================================ */
+    .footer {
+      background: var(--brand-navy);
+      border-top: 3px solid var(--brand-blue);
+      padding: 64px 32px 0;
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1.5fr;
+      gap: 48px;
+      padding-bottom: 52px;
+    }
+
+    .footer-logo-img {
+      height: 56px;
+      width: auto;
+      max-width: 260px;
+      margin-bottom: 16px;
+      filter: drop-shadow(0 0 16px rgba(70, 116, 159, 0.5));
+      transition: all var(--t);
+    }
+
+    .footer-logo-img:hover {
+      transform: scale(1.02);
+      filter: drop-shadow(0 0 24px rgba(96, 165, 250, 0.7));
+    }
+
+    .footer-tagline {
+      font-size: 13.5px;
+      color: rgba(255, 255, 255, 0.4);
+      line-height: 1.65;
+      max-width: 270px;
+      margin-bottom: 22px;
+    }
+
+    .footer-socials {
+      display: flex;
+      gap: 10px;
+    }
+
+    .footer-social {
+      width: 34px;
+      height: 34px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all var(--t);
+    }
+
+    .footer-social:hover {
+      border-color: var(--brand-blue);
+      background: rgba(70, 116, 159, 0.15);
+    }
+
+    .footer-social svg {
+      width: 14px;
+      height: 14px;
+      stroke: rgba(255, 255, 255, 0.45);
+    }
+
+    .footer-heading {
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .footer-links li {
+      margin-bottom: 9px;
+    }
+
+    .footer-links a {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.4);
+      transition: color var(--t);
+    }
+
+    .footer-links a:hover {
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .footer-contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      margin-bottom: 12px;
+    }
+
+    .footer-contact-item svg {
+      width: 14px;
+      height: 14px;
+      stroke: var(--brand-blue);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .footer-contact-item span {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.45);
+      line-height: 1.5;
+    }
+
+    .footer-bottom {
+      max-width: 1200px;
+      margin: 0 auto;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 18px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .footer-bottom span {
+      font-size: 11.5px;
+      color: rgba(255, 255, 255, 0.28);
+    }
+
+    .footer-bottom-links {
+      display: flex;
+      gap: 20px;
+    }
+
+    .footer-bottom-links a {
+      font-size: 11.5px;
+      color: rgba(255, 255, 255, 0.28);
+      transition: color var(--t);
+    }
+
+    .footer-bottom-links a:hover {
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    /* ============================================================
+       FLOATING FAB — WhatsApp
+    ============================================================ */
+    .whatsapp-fab {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      z-index: 500;
+      width: 56px;
+      height: 56px;
+      background: #25D366;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 20px rgba(37, 211, 102, 0.5);
+      transition: all var(--t);
+    }
+
+    .whatsapp-fab:hover {
+      transform: scale(1.1);
+      box-shadow: 0 10px 28px rgba(37, 211, 102, 0.6);
+    }
+
+    .whatsapp-fab svg {
+      width: 28px;
+      height: 28px;
+    }
+
+    .wa-pulse {
+      position: absolute;
+      inset: -4px;
+      background: rgba(37, 211, 102, 0.25);
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 0;
+        transform: scale(1)
+      }
+
+      50% {
+        opacity: 1;
+        transform: scale(1.1)
+      }
+    }
+
+    /* ============================================================
+       RESPONSIVE
+    ============================================================ */
+    @media (max-width:1024px) {
+      .hero-inner {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-media-box {
+        display: none;
+      }
+
+      .categories-grid,
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .products-grid,
+      .testimonials-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .benefits-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .process-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 32px;
+      }
+
+      .process-connector {
+        display: none;
+      }
+
+      .bento-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-auto-rows: 200px;
+      }
+
+      .bento-card.col2,
+      .bento-card.row2 {
+        grid-column: span 1;
+        grid-row: span 1;
+      }
+
+      .calc-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .calc-receipt {
+        position: static;
+      }
+
+      .footer-inner {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .hero-stats-inner {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width:768px) {
+      .section {
+        padding: 64px 0;
+      }
+
+      .navbar-links,
+      .navbar-phone {
+        display: none;
+      }
+
+      .categories-grid,
+      .products-grid,
+      .benefits-grid,
+      .testimonials-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .footer-inner {
+        grid-template-columns: 1fr;
+      }
+
+      .gal-1 {
+        grid-column: span 12;
+      }
+
+      .gal-2 {
+        grid-column: span 12;
+      }
+
+      .gal-3,
+      .gal-4,
+      .gal-5 {
+        grid-column: span 4;
+      }
+    }
+
+    /* ============================================================
+       PRODUCT DETAIL MODAL (Interactive Quick View & Deep Specs)
+    ============================================================ */
+    .pdm-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 15, 25, 0.88);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    .pdm-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .pdm-dialog {
+      background: #FFFFFF;
+      width: 100%;
+      max-width: 1120px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.1);
+      transform: translateY(24px) scale(0.98);
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .pdm-backdrop.open .pdm-dialog {
+      transform: translateY(0) scale(1);
+    }
+
+    .pdm-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 24px;
+      background: var(--dark-surface);
+      color: #fff;
+      border-bottom: 1px solid var(--dark-border);
+      flex-shrink: 0;
+    }
+
+    .pdm-header-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .pdm-cat-badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      background: var(--brand-marine);
+      color: #fff;
+      padding: 4px 10px;
+    }
+
+    .pdm-code-badge {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: #94A3B8;
+      letter-spacing: 0.05em;
+    }
+
+    .pdm-header-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pdm-nav-btn {
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: all var(--t);
+    }
+
+    .pdm-nav-btn:hover {
+      background: var(--brand-marine);
+      border-color: var(--brand-marine);
+    }
+
+    .pdm-close-btn {
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all var(--t);
+      margin-left: 6px;
+    }
+
+    .pdm-close-btn:hover {
+      background: #EF4444;
+      border-color: #EF4444;
+    }
+
+    .pdm-body {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      overflow-y: auto;
+      flex: 1;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none !important;
+      -ms-overflow-style: none !important;
+    }
+
+    .pdm-body::-webkit-scrollbar {
+      display: none !important;
+      width: 0 !important;
+      height: 0 !important;
+    }
+
+    .pdm-gallery-col {
+      background: #0B0F19;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .pdm-main-view {
+      position: relative;
+      aspect-ratio: 16/10;
+      background: #141B2D;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .pdm-main-view img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: opacity 0.25s cubic-bezier(0.4, 0, 0.2, 1), transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      transform-origin: center center;
+    }
+
+    .pdm-view-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(6px);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      pointer-events: none;
+    }
+
+    .pdm-dim-overlay {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      background: rgba(20, 34, 59, 0.9);
+      color: #38BDF8;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      pointer-events: none;
+    }
+
+    .pdm-thumbs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .pdm-thumb-btn {
+      position: relative;
+      aspect-ratio: 4/3;
+      border: 2px solid transparent;
+      overflow: hidden;
+      background: #1E293B;
+      cursor: pointer;
+      padding: 0;
+      transition: all var(--t);
+    }
+
+    .pdm-thumb-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .pdm-thumb-btn.active {
+      border-color: #38BDF8;
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.4);
+    }
+
+    .pdm-thumb-btn:hover:not(.active) {
+      border-color: rgba(255, 255, 255, 0.4);
+    }
+
+    .pdm-pill-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .pdm-pill-item {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .pdm-pill-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #94A3B8;
+      font-weight: 600;
+    }
+
+    .pdm-pill-val {
+      font-family: var(--font-display);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .pdm-info-col {
+      padding: 28px 28px;
+      display: flex;
+      flex-direction: column;
+      background: #FFFFFF;
+      overflow-y: auto;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+      scrollbar-width: none !important;
+      -ms-overflow-style: none !important;
+    }
+
+    .pdm-info-col::-webkit-scrollbar {
+      display: none !important;
+      width: 0 !important;
+      height: 0 !important;
+    }
+
+    .pdm-title {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--text-heading);
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    .pdm-desc {
+      font-size: 13.5px;
+      color: var(--text-body);
+      line-height: 1.6;
+      margin-bottom: 18px;
+    }
+
+    .pdm-pricing-banner {
+      background: var(--bg-section);
+      border-left: 4px solid var(--brand-marine);
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pdm-price-val {
+      font-family: var(--font-display);
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--brand-marine);
+      letter-spacing: -0.5px;
+    }
+
+    .pdm-price-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .pdm-lead-badge {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #047857;
+      background: #D1FAE5;
+      padding: 3px 8px;
+    }
+
+    .pdm-tabs-header {
+      display: flex;
+      border-bottom: 1.5px solid var(--card-border);
+      margin-bottom: 14px;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none !important;
+      -ms-overflow-style: none !important;
+    }
+
+    .pdm-tabs-header::-webkit-scrollbar {
+      display: none !important;
+      width: 0 !important;
+      height: 0 !important;
+    }
+
+    @keyframes pdmContentFade {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .pdm-spec-animate {
+      animation: pdmContentFade 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .pdm-tab-btn {
+      background: transparent;
+      padding: 8px 14px;
+      font-family: var(--font-body);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      border-bottom: 2px solid transparent;
+      margin-bottom: -1.5px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all var(--t);
+    }
+
+    .pdm-tab-btn.active {
+      color: var(--brand-marine);
+      border-bottom-color: var(--brand-marine);
+    }
+
+    .pdm-spec-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 20px;
+      min-height: 130px;
+    }
+
+    .pdm-spec-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding: 6px 0;
+      border-bottom: 1px dashed #E2E8F0;
+      font-size: 12.5px;
+    }
+
+    .pdm-spec-key {
+      color: var(--text-muted);
+      font-weight: 500;
+      flex: 1;
+    }
+
+    .pdm-spec-value {
+      font-weight: 600;
+      color: var(--text-heading);
+      flex: 1.3;
+      text-align: right;
+    }
+
+    .pdm-actions-group {
+      margin-top: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-top: 14px;
+      border-top: 1px solid var(--card-border);
+    }
+
+    .pdm-btn-row {
+      display: flex;
+      gap: 10px;
+    }
+
+    .pdm-btn-row .btn {
+      flex: 1;
+      justify-content: center;
+      padding: 12px 14px;
+      font-size: 13px;
+    }
+
+    .pdm-fullpage-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--brand-blue);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+      margin-top: 4px;
+      transition: color var(--t);
+    }
+
+    .pdm-fullpage-link:hover {
+      color: var(--brand-navy);
+    }
+
+    @media (max-width: 900px) {
+      .pdm-body {
+        grid-template-columns: 1fr;
+      }
+
+      .pdm-gallery-col {
+        padding: 16px;
+      }
+
+      .pdm-info-col {
+        padding: 20px;
+      }
+
+      .pdm-btn-row {
+        flex-direction: column;
+      }
+    }
+
+
+    /* ============================================================
+       AUTOMATIC SCREEN SECTION TRACKER & SMOOTH SCROLLSPY
+    ============================================================ */
+    .screen-section-tracker {
+      position: fixed;
+      right: 24px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 150;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background: rgba(11, 15, 25, 0.75);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 10px 8px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .tracker-dot {
+      width: 10px;
+      height: 10px;
+      background: rgba(255, 255, 255, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      cursor: pointer;
+      position: relative;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .tracker-dot:hover,
+    .tracker-dot.active {
+      background: #38BDF8;
+      border-color: #38BDF8;
+      transform: scale(1.35);
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.6);
+    }
+
+    .tracker-dot .tracker-tooltip {
+      position: absolute;
+      right: 22px;
+      top: 50%;
+      transform: translateY(-50%) translateX(6px);
+      background: #0B0F19;
+      color: #FFFFFF;
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.2s ease;
+    }
+
+    .tracker-dot:hover .tracker-tooltip {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(-50%) translateX(0);
+    }
+
+    @media (max-width: 1100px) {
+      .screen-section-tracker {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- AUTOMATIC SCREEN SECTION TRACKER (Adaptive Screen Spy) -->
+  <nav class="screen-section-tracker" id="screenTracker" aria-label="Page Sections Tracker">
+    <div class="tracker-dot active" data-target="#home" title="Top / Hero Overview"><span class="tracker-tooltip">01.
+        Overview</span></div>
+    <div class="tracker-dot" data-target="#categories" title="Cabin Categories"><span class="tracker-tooltip">02.
+        Categories</span></div>
+    <div class="tracker-dot" data-target="#products" title="Featured Products"><span class="tracker-tooltip">03. Cabins
+        Catalogue</span></div>
+    <div class="tracker-dot" data-target="#lookbook" title="Architectural Lookbook"><span class="tracker-tooltip">04.
+        Lookbook</span></div>
+    <div class="tracker-dot" data-target="#calculator" title="3D Price Calculator"><span class="tracker-tooltip">05.
+        Calculator</span></div>
+    <div class="tracker-dot" data-target="#testimonials" title="Client Reviews"><span class="tracker-tooltip">06.
+        Testimonials</span></div>
+    <div class="tracker-dot" data-target="#contact-section" title="Contact / RFQ"><span class="tracker-tooltip">07.
+        Instant Quote</span></div>
+  </nav>
+
+
+  <!-- ===================================================
+     00 — ANNOUNCEMENT BAR
+=================================================== -->
+  <div class="ann-bar">
+    <span class="ann-pulse"></span>
+    <span>🚚 <strong>7–10 day delivery</strong> across India · Free site survey for orders above ₹2L ·
+      <a href="https://wa.me/918884986140">WhatsApp us now ↗</a></span>
+  </div>
+
+  <!-- ===================================================
+     01 — NAVBAR
+=================================================== -->
+  <nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
+    <div class="navbar-inner">
+      <!-- Real Logo from brand assets -->
+      <a href="#home" class="navbar-logo" aria-label="Cuboid Portable Cabins Home">
+        <img src="../../branding/logos/cuboid-logo-horizontal-dark.png" alt="Cuboid Portable Cabins"
+          class="navbar-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+        <!-- Fallback if logo path isn't resolved -->
+        <div style="display:none; align-items:center; gap:10px;">
+          <div
+            style="width:36px;height:36px;background:var(--brand-marine);display:flex;align-items:center;justify-content:center;">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <rect x="2" y="8" width="16" height="10" fill="white" opacity="0.9" />
+              <path d="M2 8L10 3L18 8" fill="white" opacity="0.6" />
+            </svg>
+          </div>
+          <div><span
+              style="font-family:var(--font-display);font-weight:900;font-size:18px;color:#fff;letter-spacing:0.06em;">CUBOID</span><br /><span
+              style="font-size:9px;color:var(--brand-blue);letter-spacing:0.2em;text-transform:uppercase;">PORTABLE
+              CABINS</span></div>
+        </div>
+      </a>
+
+      <ul class="navbar-links" role="list">
+        <li><a href="#home" class="active" id="nav-home">Home</a></li>
+        <li><a href="#categories" id="nav-products">Products</a></li>
+        <li><a href="#calculator" id="nav-calc">Calculator</a></li>
+        <li><a href="#gallery" id="nav-gallery">Projects</a></li>
+        <li><a href="about.html" id="nav-about">About Us</a></li>
+        <li><a href="#contact-section" id="nav-contact">Contact</a></li>
+      </ul>
+
+      <div class="navbar-right">
+        <a href="tel:+918884986140" class="navbar-phone" title="Call us">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="square">
+            <path
+              d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 8.81 19.79 19.79 0 01.12 2.18 2 2 0 012.11 0h3a2 2 0 012 1.72c.247.737.493 1.474.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c1.336.207 2.073.453 2.81.7A2 2 0 0122 16.92z" />
+          </svg>
+          +91 88849 86140
+        </a>
+        <a href="https://wa.me/918884986140?text=Hello%20Cuboid%2C%20I%20would%20like%20a%20quotation."
+          class="btn btn-whatsapp" id="nav-wa-btn" style="font-size:13px;padding:10px 18px;">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+          </svg>
+          WhatsApp Quote
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===================================================
+     02 — HERO (SPLIT 2-COLUMN + MEDIA SWITCHER)
+=================================================== -->
+  <section class="hero" id="home" aria-label="Hero section">
+    <div class="hero-inner">
+      <!-- LEFT: Text -->
+      <div>
+        <div class="hero-badge">
+          <span class="hero-badge-dot"></span>
+          Modular Engineering · Prefabricated Infrastructure
+        </div>
+        <h1 class="hero-h1">High-Strength<br /><span>Portable Cabins</span><br />Built for India.</h1>
+        <p class="hero-desc">Engineered with heavy ISMC steel channels, weatherproof PUF insulation, and plug-and-play
+          electrical wiring. Explore 36 certified cabins with live price estimation.</p>
+        <div class="hero-actions">
+          <a href="#categories" class="btn btn-primary" id="hero-explore-btn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <rect x="2" y="7" width="20" height="14" />
+              <path d="M16 7V5a2 2 0 00-4 0v2M8 7V5a2 2 0 00-4 0v2" />
+            </svg>
+            Explore 36 Products
+          </a>
+          <a href="#calculator" class="btn btn-calc" id="hero-calc-btn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <rect x="4" y="2" width="16" height="20" />
+              <line x1="8" y1="6" x2="16" y2="6" />
+              <line x1="8" y1="10" x2="16" y2="10" />
+              <line x1="8" y1="14" x2="16" y2="14" />
+            </svg>
+            Calculate Price
+          </a>
+          <a href="https://wa.me/918884986140" class="btn btn-whatsapp" id="hero-wa-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+            </svg>
+            WhatsApp Quote
+          </a>
+        </div>
+        <div class="hero-metrics">
+          <div>
+            <div class="hero-metric-value">36<span>+</span></div>
+            <div class="hero-metric-label">Verified Models</div>
+          </div>
+          <div>
+            <div class="hero-metric-value">7–10 <span style="font-size:16px">Days</span></div>
+            <div class="hero-metric-label">Rapid Delivery</div>
+          </div>
+          <div>
+            <div class="hero-metric-value">100<span>%</span></div>
+            <div class="hero-metric-label">Insulated Weatherproof</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Interactive Media Box -->
+      <div class="hero-media-box">
+        <div class="media-tabs">
+          <button class="media-tab active" id="tab3d" onclick="setMedia('3d')">📐 3D CAD</button>
+          <button class="media-tab" id="tabPhoto" onclick="setMedia('photo')">📸 Photo</button>
+          <button class="media-tab" id="tabVideo" onclick="setMedia('video')">🎬 Video Tour</button>
+        </div>
+        <div class="media-stage">
+          <!-- 3D CAD Panel -->
+          <!-- 3D CAD Panel (Clean, High-Contrast Interactive 3D Engine) -->
+          <div class="media-stage-panel cad-panel active" id="panel3d"
+            style="position:relative;width:100%;height:100%;">
+            <div class="cad-header-bar">
+              <div class="cad-pill-main">
+                <span class="cad-live-dot"></span>
+                <span class="cad-pill-title">Standard Office Cabin</span>
+                <span class="cad-pill-divider">·</span>
+                <span class="cad-pill-specs">20' × 10' × 8.5' (ISMC-100)</span>
+              </div>
+              <div class="cad-pill-hint">
+                <span style="font-size:12px;">🖱️</span>
+                <span>Drag to Orbit · Scroll to Zoom</span>
+                <span class="cad-angle-tag" id="cadAngle">35° / -15°</span>
+              </div>
+            </div>
+            <canvas id="cadCanvas" style="width:100%;height:100%;display:block;cursor:grab;"></canvas>
+            <div class="cad-controls-bar">
+              <div class="cad-btn-group">
+                <button class="cad-btn active" id="btnSolid" onclick="setCadMode('solid')">🏢 Solid Model</button>
+                <button class="cad-btn" id="btnXray" onclick="setCadMode('xray')">🦴 Steel Skeleton</button>
+                <button class="cad-btn" id="btnExploded" onclick="setCadMode('exploded')">📐 Exploded Assembly</button>
+              </div>
+              <div class="cad-btn-group">
+                <button class="cad-btn active" id="btnSpin" onclick="toggleSpin()">🔄 Auto-Rotate</button>
+                <button class="cad-btn" id="btnReset" onclick="resetView()">↺ Reset</button>
+              </div>
+            </div>
+          </div>
+          <!-- Photo Panel -->
+          <div class="media-stage-panel" id="panelPhoto" style="display:none;">
+            <img id="heroPhotoImg" src="./assets/hero_cabin_main_1792774955322.jpg" alt="Office Cabin Exterior"
+              style="width:100%;height:100%;object-fit:cover;" />
+            <div class="media-badge-label" id="heroPhotoCaption">📸 Standard Office Cabin — 20ft × 10ft</div>
+          </div>
+          <!-- Video Panel -->
+          <div class="media-stage-panel" id="panelVideo" style="display:none;">
+            <div class="video-panel">
+              <img src="./assets/cabin_interior_1792774996871.jpg" alt="Video tour preview" />
+              <div class="video-play">
+                <div class="video-play-btn">▶</div>
+              </div>
+              <div class="media-badge-label">🎬 4K Interior &amp; Drone Walkthrough — Click to Play</div>
+            </div>
+          </div>
+        </div>
+        <!-- Photo presets (show only in photo mode) -->
+        <div class="photo-presets" id="photoPresets" style="display:none;">
+          <button class="preset-chip active" onclick="setPhoto(0,'Office Cabin — 20ft × 10ft')">🏢 Office Cabin</button>
+          <button class="preset-chip" onclick="setPhoto(1,'Security Guard Cabin')">🛡️ Security Cabin</button>
+          <button class="preset-chip" onclick="setPhoto(2,'Accommodation Unit')">🏠 Accommodation</button>
+          <button class="preset-chip" onclick="setPhoto(3,'Premium Interior Fit-out')">✨ Premium Interior</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats Bar -->
+    <div class="hero-stats-bar">
+      <div class="hero-stats-inner">
+        <div class="hero-stat">
+          <div class="hero-stat-value">500<em>+</em></div>
+          <div class="hero-stat-label">Projects Delivered</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-value">36</div>
+          <div class="hero-stat-label">Cabin Variants</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-value">15<em>+</em></div>
+          <div class="hero-stat-label">Years Experience</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-value">20<em>+</em></div>
+          <div class="hero-stat-label">States Served</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================
+     03 — TRUST BAR
+=================================================== -->
+  <div class="trust-bar" aria-label="Trust indicators">
+    <div class="trust-bar-inner">
+      <div class="trust-item">
+        <div class="trust-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+            <path
+              d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+          </svg></div>
+        <div class="trust-text"><strong>IS 10748 Compliant</strong><span>Quality certified structures</span></div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+            <path d="M13 10V3L4 14h7v7l9-11h-7z" />
+          </svg></div>
+        <div class="trust-text"><strong>7–10 Day Delivery</strong><span>Fast-track production</span></div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+            <rect x="1" y="3" width="15" height="13" />
+            <path
+              d="M16 8h4l3 3v5h-7V8zM5.5 21a1.5 1.5 0 100-3 1.5 1.5 0 000 3zM18.5 21a1.5 1.5 0 100-3 1.5 1.5 0 000 3z" />
+          </svg></div>
+        <div class="trust-text"><strong>Pan-India Logistics</strong><span>Door-to-site delivery</span></div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+          </svg></div>
+        <div class="trust-text"><strong>1-Year Warranty</strong><span>Structural guarantee</span></div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+            <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" />
+            <polyline points="9 22 9 12 15 12 15 22" />
+          </svg></div>
+        <div class="trust-text"><strong>Custom Dimensions</strong><span>Any size, any spec</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================
+     04 — PRODUCT CATEGORIES
+=================================================== -->
+  <section class="section" id="categories" aria-labelledby="cat-title">
+    <div class="container">
+      <div class="section-header reveal" style="margin-bottom:48px;">
+        <span class="eyebrow">Section 02 — Find Your Space</span>
+        <h2 class="section-h2" id="cat-title">Built for every site requirement.</h2>
+        <p class="section-lead">From compact security posts to large accommodation blocks — choose the cabin built for
+          your application.</p>
+      </div>
+      <div class="categories-grid">
+        <div class="cat-card reveal d1" id="cat-office">
+          <div class="cat-arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2">
+              <path d="M7 17L17 7M7 7h10v10" />
+            </svg></div>
+          <div class="cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.75">
+              <rect x="2" y="3" width="20" height="14" />
+              <path d="M8 21h8M12 17v4" />
+            </svg></div>
+          <div class="cat-name">Office Cabins</div>
+          <p class="cat-desc">Climate-controlled workspaces with electrical provisions, false ceilings, and full
+            interior fit-out options.</p>
+          <span class="cat-count">12 variants available →</span>
+        </div>
+        <div class="cat-card reveal d2" id="cat-security">
+          <div class="cat-arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2">
+              <path d="M7 17L17 7M7 7h10v10" />
+            </svg></div>
+          <div class="cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.75">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            </svg></div>
+          <div class="cat-name">Security Cabins</div>
+          <p class="cat-desc">Compact guard posts with sliding windows, anti-corrosion exterior, and optional CCTV
+            mounts.</p>
+          <span class="cat-count">8 variants available →</span>
+        </div>
+        <div class="cat-card reveal d3" id="cat-accommodation">
+          <div class="cat-arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2">
+              <path d="M7 17L17 7M7 7h10v10" />
+            </svg></div>
+          <div class="cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.75">
+              <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" />
+              <polyline points="9 22 9 12 15 12 15 22" />
+            </svg></div>
+          <div class="cat-name">Accommodation</div>
+          <p class="cat-desc">Labour and staff accommodation with bunk beds, ventilation, and toilet block options.</p>
+          <span class="cat-count">10 variants available →</span>
+        </div>
+        <div class="cat-card reveal d4" id="cat-custom">
+          <div class="cat-arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2">
+              <path d="M7 17L17 7M7 7h10v10" />
+            </svg></div>
+          <div class="cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.75">
+              <path d="M12 2l2 7h7l-5.5 4 2 7L12 16l-5.5 4 2-7L3 9h7z" />
+            </svg></div>
+          <div class="cat-name">Custom / Modular</div>
+          <p class="cat-desc">Bespoke multi-module structures, linked cabins, and purpose-built portable buildings.</p>
+          <span class="cat-count">6 variants available →</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================
+     05 — FEATURED PRODUCTS (with specs + dimension badge)
+=================================================== -->
+  <section class="section section--alt" id="products" aria-labelledby="products-title">
+    <div class="container">
+      <div class="products-header reveal">
+        <div>
+          <span class="eyebrow">Section 03 — Featured Products</span>
+          <h2 class="section-h2" id="products-title">Our best-selling cabin range.</h2>
+        </div>
+        <a href="#" class="btn btn-secondary" id="view-all-btn">View All 36 Cabins <svg width="14" height="14"
+            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M5 12h14M12 5l7 7-7 7" />
+          </svg></a>
+      </div>
+
+      <!-- Category Filter Bar (Wireframe feature) -->
+      <div class="prod-filter-bar reveal">
+        <button class="filter-pill active" onclick="filterProds('all', this)">All Cabins (36)</button>
+        <button class="filter-pill" onclick="filterProds('Office', this)">Office Cabins</button>
+        <button class="filter-pill" onclick="filterProds('Security', this)">Security Cabins</button>
+        <button class="filter-pill" onclick="filterProds('Accommodation', this)">Accommodation Units</button>
+        <button class="filter-pill" onclick="filterProds('Sanitary', this)">Sanitary / Toilets</button>
+        <button class="filter-pill" onclick="filterProds('Specialized', this)">Specialized & Storage</button>
+      </div>
+
+      <div class="products-grid" id="productsGrid">
+        <!-- Card 1 -->
+        <div class="product-card reveal d1" id="prod-1">
+          <div class="prod-img-wrap" style="cursor: pointer;" onclick="openProductModal('prod-1')"
+            title="Click to view full specifications">
+            <img src="./assets/office_cabin_card_1792775020648.jpg" alt="Standard Office Cabin" />
+            <span class="prod-cat-badge">Office</span>
+            <span class="prod-dim-badge">20ft × 10ft</span>
+            <span class="prod-hover-tag">🔍 View Details</span>
+          </div>
+          <div class="prod-body">
+            <div class="prod-name">Standard Office Cabin</div>
+            <p class="prod-desc">Heavy ISMC steel frame, PUF insulated walls, pre-wired electrical with MCB board.</p>
+            <div class="prod-specs">
+              <div class="prod-spec"><strong>Area</strong>200 sq ft</div>
+              <div class="prod-spec"><strong>Height</strong>8.5 ft</div>
+              <div class="prod-spec"><strong>Capacity</strong>4–6 persons</div>
+              <div class="prod-spec"><strong>Delivery</strong>7–10 days</div>
+            </div>
+            <div class="prod-price">₹1,85,000 <span>starting from</span></div>
+            <div class="prod-actions">
+              <a href="product-detail.html?id=prod-1" class="btn btn-secondary" id="p1-detail"
+                onclick="event.preventDefault(); openProductModal('prod-1');">View Details</a>
+              <a href="https://wa.me/918884986140?text=Hello%20Cuboid%2C%20I%20am%20interested%20in%20the%20Standard%20Office%20Cabin%20(20x10ft)%20starting%20at%20%E2%82%B91%2C85%2C000.%20Please%20share%20quotation."
+                class="btn btn-whatsapp" id="p1-quote" target="_blank" rel="noopener">Get Quote</a>
+            </div>
+          </div>
+        </div>
+        <!-- Card 2 -->
+        <div class="product-card reveal d2" id="prod-2">
+          <div class="prod-img-wrap" style="cursor: pointer;" onclick="openProductModal('prod-2')"
+            title="Click to view full specifications">
+            <img src="./assets/security_cabin_card_1792774970293.jpg" alt="Security Guard Cabin" />
+            <span class="prod-cat-badge" style="background:var(--brand-marine);">Security</span>
+            <span class="prod-dim-badge">8ft × 6ft</span>
+            <span class="prod-hover-tag">🔍 View Details</span>
+          </div>
+          <div class="prod-body">
+            <div class="prod-name">Security Guard Cabin</div>
+            <p class="prod-desc">Compact galvanized steel cabin with sliding window, anti-corrosion powder coat finish.
+            </p>
+            <div class="prod-specs">
+              <div class="prod-spec"><strong>Area</strong>48 sq ft</div>
+              <div class="prod-spec"><strong>Height</strong>8 ft</div>
+              <div class="prod-spec"><strong>Window</strong>Sliding aluminium</div>
+              <div class="prod-spec"><strong>Delivery</strong>5–7 days</div>
+            </div>
+            <div class="prod-price">₹65,000 <span>starting from</span></div>
+            <div class="prod-actions">
+              <a href="product-detail.html?id=prod-2" class="btn btn-secondary" id="p2-detail"
+                onclick="event.preventDefault(); openProductModal('prod-2');">View Details</a>
+              <a href="https://wa.me/918884986140?text=Hello%20Cuboid%2C%20I%20am%20interested%20in%20the%20Security%20Guard%20Cabin%20(8x6ft)%20starting%20at%20%E2%82%B965%2C000.%20Please%20share%20quotation."
+                class="btn btn-whatsapp" id="p2-quote" target="_blank" rel="noopener">Get Quote</a>
+            </div>
+          </div>
+        </div>
+        <!-- Card 3 -->
+        <div class="product-card reveal d3" id="prod-3">
+          <div class="prod-img-wrap" style="cursor: pointer;" onclick="openProductModal('prod-3')"
+            title="Click to view full specifications">
+            <img src="./assets/accommodation_cabin_card_1792774985088.jpg" alt="Accommodation Unit" />
+            <span class="prod-cat-badge" style="background:var(--brand-blue);">Accommodation</span>
+            <span class="prod-dim-badge">30ft × 10ft</span>
+            <span class="prod-hover-tag">🔍 View Details</span>
+          </div>
+          <div class="prod-body">
+            <div class="prod-name">Accommodation Unit</div>
+            <p class="prod-desc">Labour bunkhouse with double-deck beds, ventilation fans, and heavy-duty vinyl
+              flooring.</p>
+            <div class="prod-specs">
+              <div class="prod-spec"><strong>Area</strong>300 sq ft</div>
+              <div class="prod-spec"><strong>Capacity</strong>8–10 persons</div>
+              <div class="prod-spec"><strong>Beds</strong>Bunk beds incl.</div>
+              <div class="prod-spec"><strong>Delivery</strong>10–12 days</div>
+            </div>
+            <div class="prod-price">₹2,40,000 <span>starting from</span></div>
+            <div class="prod-actions">
+              <a href="product-detail.html?id=prod-3" class="btn btn-secondary" id="p3-detail"
+                onclick="event.preventDefault(); openProductModal('prod-3');">View Details</a>
+              <a href="https://wa.me/918884986140?text=Hello%20Cuboid%2C%20I%20am%20interested%20in%20the%20Accommodation%20Unit%20(30x10ft)%20starting%20at%20%E2%82%B92%2C40%2C000.%20Please%20share%20quotation."
+                class="btn btn-whatsapp" id="p3-quote" target="_blank" rel="noopener">Get Quote</a>
+            </div>
+          </div>
+        </div>
+        <!-- Card 4 -->
+        <div class="product-card reveal d1" id="prod-4">
+          <div class="prod-img-wrap" style="cursor: pointer;" onclick="openProductModal('prod-4')"
+            title="Click to view full specifications">
+            <img src="./assets/cabin_interior_1792774996871.jpg" alt="Premium Fitted Office" />
+            <span class="prod-cat-badge">Premium</span>
+            <span class="prod-dim-badge">20ft × 10ft</span>
+            <span class="prod-hover-tag">🔍 View Details</span>
+          </div>
+          <div class="prod-body">
+            <div class="prod-name">Premium Office — Fully Fitted</div>
+            <p class="prod-desc">False ceiling, LED panels, vinyl flooring, aluminium windows with mosquito mesh.</p>
+            <div class="prod-specs">
+              <div class="prod-spec"><strong>Area</strong>200 sq ft</div>
+              <div class="prod-spec"><strong>Height</strong>9 ft</div>
+              <div class="prod-spec"><strong>Ceiling</strong>False ceiling</div>
+              <div class="prod-spec"><strong>Floor</strong>Vinyl 3mm</div>
+            </div>
+            <div class="prod-price">₹2,80,000 <span>starting from</span></div>
+            <div class="prod-actions">
+              <a href="product-detail.html?id=prod-4" class="btn btn-secondary" id="p4-detail"
+                onclick="event.preventDefault(); openProductModal('prod-4');">View Details</a>
+              <a href="https://wa.me/918884986140?text=Hello%20Cuboid%2C%20I%20am%20interested%20in%20the%20Premium%20Fitted%20Office%20(20x10ft)%20starting%20at%20%E2%82%B92%2C80%2C000.%20Please%20share%20quotation."
+                class="btn btn-whatsapp" id="p4-quote" target="_blank" rel="noopener">Get Quote</a>
+            </div>
+          </div>
+        </div>
+        <!-- Card 5 -->
+        <div class="product-card reveal d2" id="prod-5">
+          <div class="prod-img-wrap" style="cursor: pointer;" onclick="openProductModal('prod-5')"
+            title="Click to view full specifications">
+            <img src="./assets/cabin_exterior_modern.jpg" alt="Double-Unit Site Office" />
+            <span class="prod-cat-badge">New</span>
+            <span class="prod-dim-badge">40ft × 10ft</span>
+            <span class="prod-hover-tag">🔍 View Details</span>
+          </div>
+          <div class="prod-body">
+            <div class="prod-name">Double-Unit Site Office</div>
+            <p class="prod-desc">Two linked 20ft modules with internal connecting door, combined for larger teams.</p>
+            <div class="prod-specs">
+              <div class="prod-spec"><strong>Area</strong>400 sq ft</div>
+              <div class="prod-spec"><strong>Modules</strong>2 × 20ft</div>
+              <div class="prod-spec"><strong>Rooms</strong>2 separate rooms</div>
+              <div class="prod-spec"><strong>Delivery</strong>12–15 days</div>
+            </div>
+            <div class="prod-price">₹3,60,000 <span>starting from</span></div>
+            <div class="prod-actions">
+              <a href="product-detail.html?id=prod-5" class="btn btn-secondary" id="p5-detail"
+                onclick="event.preventDefault(); openProductModal('prod-5');">View Details</a>
+              <a href="https://wa.me/918884986140?text=Hello%20Cuboid%2C%20I%20am%20interested%20in%20the%20Double-Unit%20Site%20Office%20(40x10ft)%20starting%20at%20%E2%82%B93%2C60%2C000.%20Please%20share%20quotation."
+                class="btn btn-whatsapp" id="p5-quote" target="_blank" rel="noopener">Get Quote</a>
+            </div>
+          </div>
+        </div>
+        <!-- Card 6 -->
+        <div class="product-card reveal d3" id="prod-6">
+          <div class="prod-img-wrap" style="cursor: pointer;" onclick="openProductModal('prod-6')"
+            title="Click to view full specifications">
+            <img src="./assets/cabin_architectural_night.jpg" alt="Portable Toilet Block" />
+            <span class="prod-cat-badge" style="background:var(--brand-navy);">Sanitation</span>
+            <span class="prod-dim-badge">10ft × 8ft</span>
+            <span class="prod-hover-tag">🔍 View Details</span>
+          </div>
+          <div class="prod-body">
+            <div class="prod-name">Portable Toilet Block</div>
+            <p class="prod-desc">2-cubicle configuration with ceramic fixtures, exhaust fan, and septic connectivity.
+            </p>
+            <div class="prod-specs">
+              <div class="prod-spec"><strong>Area</strong>80 sq ft</div>
+              <div class="prod-spec"><strong>Cubicles</strong>2 toilets</div>
+              <div class="prod-spec"><strong>Exhaust</strong>Fan included</div>
+              <div class="prod-spec"><strong>Delivery</strong>5–7 days</div>
+            </div>
+            <div class="prod-price">₹85,000 <span>starting from</span></div>
+            <div class="prod-actions">
+              <a href="product-detail.html?id=prod-6" class="btn btn-secondary" id="p6-detail"
+                onclick="event.preventDefault(); openProductModal('prod-6');">View Details</a>
+              <a href="https://wa.me/918884986140?text=Hello%20Cuboid%2C%20I%20am%20interested%20in%20the%20Portable%20Toilet%20Block%20(10x8ft)%20starting%20at%20%E2%82%B985%2C000.%20Please%20share%20quotation."
+                class="btn btn-whatsapp" id="p6-quote" target="_blank" rel="noopener">Get Quote</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================
+     06 — BENTO LOOKBOOK GALLERY (FROM WIREFRAME)
+=================================================== -->
+  <section class="section section--darker" id="lookbook" aria-labelledby="lookbook-title">
+    <div class="container">
+      <div class="reveal" style="text-align:center;margin-bottom:48px;">
+        <span class="eyebrow">Section 04 — Architectural Lookbook</span>
+        <h2 class="section-h2 section-h2--white" id="lookbook-title">Modular engineering in action.</h2>
+        <p class="section-lead section-lead--white" style="margin:12px auto 0;">High-resolution captures of finished
+          site offices, executive cabins, and installations across India.</p>
+      </div>
+      <div class="bento-grid reveal">
+        <!-- Card 1: wide -->
+        <div class="bento-card col2">
+          <img src="./assets/project_gallery_site_1792775037990.jpg" alt="Multi-cabin industrial site" />
+          <div class="bento-overlay">
+            <span class="bento-tag">Executive Infrastructure</span>
+            <div class="bento-title">8-Unit Industrial Site Office Cluster</div>
+            <div class="bento-desc">Full turnkey cluster deployment — 500+ sq ft of combined office and admin space.
+            </div>
+          </div>
+        </div>
+        <!-- Card 2 -->
+        <div class="bento-card">
+          <img src="./assets/office_cabin_card_1792775020648.jpg" alt="Office cabin exterior" />
+          <div class="bento-overlay">
+            <span class="bento-tag">Site Deployment</span>
+            <div class="bento-title">20ft Office — Navy Blue Variant</div>
+            <div class="bento-desc">Rapid crane rigging with ISO corner castings.</div>
+          </div>
+        </div>
+        <!-- Card 3 -->
+        <div class="bento-card">
+          <img src="./assets/security_cabin_card_1792774970293.jpg" alt="Security cabin" />
+          <div class="bento-overlay">
+            <span class="bento-tag">Gate &amp; Access</span>
+            <div class="bento-title">Security Checkpoint Cabin</div>
+            <div class="bento-desc">Anti-corrosion grey finish with sliding window.</div>
+          </div>
+        </div>
+        <!-- Card 4 -->
+        <div class="bento-card">
+          <img src="./assets/accommodation_cabin_card_1792774985088.jpg" alt="Accommodation unit" />
+          <div class="bento-overlay">
+            <span class="bento-tag">Labour Camp</span>
+            <div class="bento-title">Accommodation Bunkhouse</div>
+            <div class="bento-desc">Bunk beds, vinyl flooring, ventilation fans.</div>
+          </div>
+        </div>
+        <!-- Card 5: wide with video play -->
+        <div class="bento-card col2">
+          <img src="./assets/cabin_interior_1792774996871.jpg" alt="Premium interior" />
+          <div class="bento-video-overlay">
+            <div class="bento-play">▶</div>
+          </div>
+          <div class="bento-overlay">
+            <span class="bento-tag">Cinematic Walkthrough</span>
+            <div class="bento-title">🎬 4K Interior Video Tour</div>
+            <div class="bento-desc">Premium fitted office — false ceiling, LED lighting, vinyl flooring. Click to watch.
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Lookbook action bar -->
+      <div class="lookbook-cta-bar reveal">
+        <div>
+          <strong>Looking for project-specific media?</strong>
+          <p>We can share high-resolution photos and installation videos for any of our completed projects.</p>
+        </div>
+        <a href="https://wa.me/918884986140" class="btn btn-whatsapp" id="lookbook-wa-btn">Request Project Photos</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================
+     07 — WHY CUBOID BENEFITS
+=================================================== -->
+  <section class="section" id="benefits" aria-labelledby="benefits-title">
+    <div class="container">
+      <div class="reveal" style="text-align:center;max-width:600px;margin:0 auto 56px;">
+        <span class="eyebrow">Section 05 — Why Cuboid</span>
+        <h2 class="section-h2" id="benefits-title">Designed for your requirements.</h2>
+        <p class="section-lead" style="margin:12px auto 0;">Six reasons why infrastructure firms and project managers
+          trust Cuboid across India.</p>
+      </div>
+      <div class="benefits-grid">
+        <div class="benefit-item reveal">
+          <div class="benefit-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.75">
+              <path d="M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z" />
+            </svg></div>
+          <div class="benefit-title">Custom Dimensions</div>
+          <p class="benefit-desc">Any length from 6ft to 60ft, any width from 6ft to 12ft. Built exactly to your
+            specification.</p>
+        </div>
+        <div class="benefit-item reveal d1">
+          <div class="benefit-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.75">
+              <path d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg></div>
+          <div class="benefit-title">Fast Installation</div>
+          <p class="benefit-desc">Cabins arrive ready to use. On-site installation takes under 4 hours with our trained
+            crew.</p>
+        </div>
+        <div class="benefit-item reveal d2">
+          <div class="benefit-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.75">
+              <rect x="1" y="3" width="15" height="13" />
+              <path
+                d="M16 8h4l3 3v5h-7V8zM5.5 21a1.5 1.5 0 100-3 1.5 1.5 0 000 3zM18.5 21a1.5 1.5 0 100-3 1.5 1.5 0 000 3z" />
+            </svg></div>
+          <div class="benefit-title">Pan-India Delivery</div>
+          <p class="benefit-desc">We handle logistics from factory to site — full end-to-end delivery to any Indian
+            state.</p>
+        </div>
+        <div class="benefit-item reveal">
+          <div class="benefit-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.75">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M12 8v4l3 3" />
+            </svg></div>
+          <div class="benefit-title">Live Price Estimation</div>
+          <p class="benefit-desc">Get instant budget figures via our online calculator before you speak to anyone.</p>
+        </div>
+        <div class="benefit-item reveal d1">
+          <div class="benefit-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.75">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            </svg></div>
+          <div class="benefit-title">Durable Construction</div>
+          <p class="benefit-desc">ISMC steel channels, galvanized roof, powder-coated finish, 50mm PUF insulation
+            panels.</p>
+        </div>
+        <div class="benefit-item reveal d2">
+          <div class="benefit-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.75">
+              <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z" />
+            </svg></div>
+          <div class="benefit-title">WhatsApp-First Flow</div>
+          <p class="benefit-desc">Message directly, get the quote, confirm the order — all without email or form
+            submissions.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================
+     08 — HOW IT WORKS
+=================================================== -->
+  <section class="section section--alt" id="process" aria-labelledby="process-title">
+    <div class="container">
+      <div class="reveal" style="text-align:center;max-width:560px;margin:0 auto 64px;">
+        <span class="eyebrow">Section 06 — How It Works</span>
+        <h2 class="section-h2" id="process-title">From enquiry to delivery in 4 steps.</h2>
+      </div>
+      <div class="process-grid">
+        <div class="process-connector" aria-hidden="true"></div>
+        <div class="process-step reveal">
+          <div class="process-num">01</div>
+          <div class="process-title">Share Requirements</div>
+          <p class="process-desc">Tell us your cabin type, dimensions, add-ons, and delivery location via WhatsApp or
+            quote form.</p>
+        </div>
+        <div class="process-step reveal d1">
+          <div class="process-num">02</div>
+          <div class="process-title">Receive Quotation</div>
+          <p class="process-desc">Detailed price breakdown within 4 hours — including transport and installation cost.
+          </p>
+        </div>
+        <div class="process-step reveal d2">
+          <div class="process-num">03</div>
+          <div class="process-title">Confirm &amp; Manufacture</div>
+          <p class="process-desc">Advance payment confirms the order. Production begins immediately in our factory.</p>
+        </div>
+        <div class="process-step reveal d3">
+          <div class="process-num">04</div>
+          <div class="process-title">Delivery &amp; Installation</div>
+          <p class="process-desc">Your cabin arrives and is installed on site within 7–10 working days of confirmation.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================
+     09 — INTERACTIVE PRICE CALCULATOR (FROM WIREFRAME)
+=================================================== -->
+  <section class="section" id="calculator" aria-labelledby="calc-title">
+    <div class="container">
+      <div class="reveal" style="margin-bottom:48px;">
+        <span class="eyebrow">Section 07 — Price Calculator</span>
+        <h2 class="section-h2" id="calc-title">Estimate your cabin cost instantly.</h2>
+        <p class="section-lead">Select your requirements below and get an indicative price range before speaking to our
+          team.</p>
+      </div>
+      <div class="calc-layout">
+        <!-- Form -->
+        <div class="calc-form">
+          <div class="form-group">
+            <label class="form-label" for="cabinType">Cabin Type</label>
+            <select class="form-select" id="cabinType" onchange="calcUpdate()">
+              <option value="120000">Security Cabin (8×6ft) — ₹1,20,000 base</option>
+              <option value="185000" selected>Standard Office (20×10ft) — ₹1,85,000 base</option>
+              <option value="240000">Accommodation Unit (30×10ft) — ₹2,40,000 base</option>
+              <option value="280000">Premium Office Fitted (20×10ft) — ₹2,80,000 base</option>
+              <option value="360000">Double-Unit Site Office (40×10ft) — ₹3,60,000 base</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="quantity">Quantity</label>
+            <input type="number" class="form-input" id="quantity" value="1" min="1" max="50" oninput="calcUpdate()" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="transport">Transport Zone</label>
+            <select class="form-select" id="transport" onchange="calcUpdate()">
+              <option value="5000">Within 50 km — ₹5,000</option>
+              <option value="12000" selected>50–150 km — ₹12,000</option>
+              <option value="25000">150–300 km — ₹25,000</option>
+              <option value="40000">300 km+ — ₹40,000</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Add-ons &amp; Upgrades</label>
+            <div class="addon-options">
+              <label class="addon-label"><input type="checkbox" value="18000" onchange="calcUpdate()" /> False Ceiling
+                (PVC) <span class="addon-price">+₹18,000</span></label>
+              <label class="addon-label"><input type="checkbox" value="22000" onchange="calcUpdate()" /> Vinyl Flooring
+                (3mm) <span class="addon-price">+₹22,000</span></label>
+              <label class="addon-label"><input type="checkbox" value="15000" onchange="calcUpdate()" /> AC Point
+                Provision <span class="addon-price">+₹15,000</span></label>
+              <label class="addon-label"><input type="checkbox" value="35000" onchange="calcUpdate()" /> Toilet Block
+                Attachment <span class="addon-price">+₹35,000</span></label>
+              <label class="addon-label"><input type="checkbox" value="28000" onchange="calcUpdate()" /> Aluminium
+                Partition Wall <span class="addon-price">+₹28,000</span></label>
+            </div>
+          </div>
+        </div>
+        <!-- Receipt panel -->
+        <div class="calc-receipt">
+          <div class="receipt-header">
+            <div class="receipt-title">📋 Price Estimate</div>
+          </div>
+          <div class="receipt-price" id="totalPrice">₹1,97,000</div>
+          <div class="receipt-price-sub">* Indicative estimate — subject to final site survey</div>
+          <div class="calc-lines" id="calcLines">
+            <div class="calc-line"><span>Standard Office (20×10ft)</span><span>₹1,85,000</span></div>
+            <div class="calc-line"><span>Transport (50–150 km)</span><span>₹12,000</span></div>
+            <div class="calc-line"><span><strong>Total (1 unit)</strong></span><span><strong>₹1,97,000</strong></span>
+            </div>
+          </div>
+          <div class="calc-disclaimer">All prices are approximate ex-factory estimates. Final quotation includes GST,
+            installation charges, and site survey assessment.</div>
+          <a href="https://wa.me/918884986140?text=Hello%20Cuboid%2C%20I%20used%20your%20calculator%20and%20would%20like%20an%20exact%20quote."
+            class="btn btn-whatsapp" style="width:100%;justify-content:center;margin-bottom:10px;" id="calc-wa-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+            </svg>
+            Get Exact Quote on WhatsApp
+          </a>
+          <a href="tel:+918884986140" class="btn btn-secondary" style="width:100%;justify-content:center;"
+            id="calc-call-btn">📞 Call for Exact Pricing</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================
+     10 — TESTIMONIALS
+=================================================== -->
+  <section class="section section--dark" id="testimonials" aria-labelledby="test-title">
+    <div class="container">
+      <div class="reveal" style="text-align:center;max-width:560px;margin:0 auto 48px;">
+        <span class="eyebrow">Section 08 — Testimonials</span>
+        <h2 class="section-h2 section-h2--white" id="test-title">Trusted by project managers across India.</h2>
+      </div>
+      <div class="testimonials-grid">
+        <div class="test-card reveal"><span class="test-quote">"</span>
+          <div class="test-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span
+              class="star">★</span><span class="star">★</span></div>
+          <p class="test-text">Ordered 6 office cabins for a highway project in Rajasthan. Cuboid delivered all units
+            within 9 days. Build quality is excellent — no complaints after 3 months on site.</p>
+          <div class="test-divider"></div>
+          <div class="test-author">
+            <div class="test-avatar">RK</div>
+            <div>
+              <div class="test-name">Ramesh Kumar</div>
+              <div class="test-role">Project Manager — L&T Infrastructure</div>
+            </div>
+          </div>
+        </div>
+        <div class="test-card reveal d1"><span class="test-quote">"</span>
+          <div class="test-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span
+              class="star">★</span><span class="star">★</span></div>
+          <p class="test-text">The WhatsApp enquiry process was seamless. Got a detailed quotation the same evening.
+            Price was competitive and the cabin arrived exactly on schedule.</p>
+          <div class="test-divider"></div>
+          <div class="test-author">
+            <div class="test-avatar">PS</div>
+            <div>
+              <div class="test-name">Priya Sharma</div>
+              <div class="test-role">Procurement Head — Tata Projects</div>
+            </div>
+          </div>
+        </div>
+        <div class="test-card reveal d2"><span class="test-quote">"</span>
+          <div class="test-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span
+              class="star">★</span><span class="star">★</span></div>
+          <p class="test-text">Needed a custom accommodation block at short notice. Cuboid's team suggested the right
+            add-ons and manufactured it in under 2 weeks. Exceptional service.</p>
+          <div class="test-divider"></div>
+          <div class="test-author">
+            <div class="test-avatar">AV</div>
+            <div>
+              <div class="test-name">Arun Verma</div>
+              <div class="test-role">Site Engineer — Shapoorji Pallonji</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================
+     11 — STATISTICS COUNTER
+=================================================== -->
+  <section class="section stats-section" id="stats" aria-label="Statistics">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-item reveal" id="s-projects">
+          <div class="stat-value"><span class="sc" data-t="500">0</span><em>+</em></div>
+          <div class="stat-label">Projects Delivered</div>
+        </div>
+        <div class="stat-item reveal d1" id="s-exp">
+          <div class="stat-value"><span class="sc" data-t="15">0</span><em>+</em></div>
+          <div class="stat-label">Years of Experience</div>
+        </div>
+        <div class="stat-item reveal d2" id="s-states">
+          <div class="stat-value"><span class="sc" data-t="20">0</span><em>+</em></div>
+          <div class="stat-label">States Served</div>
+        </div>
+        <div class="stat-item reveal d3" id="s-variants">
+          <div class="stat-value"><span class="sc" data-t="36">0</span></div>
+          <div class="stat-label">Cabin Variants</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================
+     12 — CTA BANNER
+=================================================== -->
+  <section class="cta-banner" id="contact-section" aria-labelledby="cta-title">
+    <div class="cta-banner-content">
+      <div class="cta-eyebrow"><span class="cta-dot"></span>Let's Build Your Space<span class="cta-dot"></span></div>
+      <h2 class="cta-title" id="cta-title">Tell us what you need.</h2>
+      <p class="cta-sub">Share your requirements and we'll send a tailored quotation — same working day.</p>
+      <div class="cta-actions">
+        <a href="https://wa.me/918884986140" class="btn btn-whatsapp" id="cta-wa-btn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+          </svg>
+          Get a Quote on WhatsApp
+        </a>
+        <a href="tel:+918884986140" class="btn btn-outline-white" id="cta-call-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path
+              d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 8.81 19.79 19.79 0 01.12 2.18 2 2 0 012.11 0h3a2 2 0 012 1.72c.247.737.493 1.474.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c1.336.207 2.073.453 2.81.7A2 2 0 0122 14.92z" />
+          </svg>
+          Call +91 88849 86140
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================
+     13 — FOOTER (with real logo)
+=================================================== -->
+  <footer class="footer" role="contentinfo">
+    <div class="footer-inner">
+      <div>
+        <img src="../../branding/logos/cuboid-logo-horizontal-dark.png" alt="Cuboid Portable Cabins"
+          class="footer-logo-img" onerror="this.style.display='none';" />
+        <p class="footer-tagline">Modular portable cabins manufactured and delivered across India. Trusted by
+          infrastructure and construction firms since 2010.</p>
+        <div class="footer-socials">
+          <a href="#" class="footer-social" aria-label="Facebook" id="footer-fb"><svg viewBox="0 0 24 24" fill="none"
+              stroke-width="1.5">
+              <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z" />
+            </svg></a>
+          <a href="#" class="footer-social" aria-label="LinkedIn" id="footer-li"><svg viewBox="0 0 24 24" fill="none"
+              stroke-width="1.5">
+              <path
+                d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-4 0v7h-4v-7a6 6 0 016-6zM2 9h4v12H2zM4 6a2 2 0 100-4 2 2 0 000 4z" />
+            </svg></a>
+          <a href="#" class="footer-social" aria-label="Instagram" id="footer-ig"><svg viewBox="0 0 24 24" fill="none"
+              stroke-width="1.5">
+              <rect x="2" y="2" width="20" height="20" />
+              <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z" />
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+            </svg></a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-heading">Products</div>
+        <ul class="footer-links">
+          <li><a href="#">Office Cabins</a></li>
+          <li><a href="#">Security Cabins</a></li>
+          <li><a href="#">Accommodation Units</a></li>
+          <li><a href="#">Toilet Blocks</a></li>
+          <li><a href="#">Custom Structures</a></li>
+          <li><a href="#" style="color:var(--brand-blue);font-weight:600;">View All 36 →</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-heading">Company</div>
+        <ul class="footer-links">
+          <li><a href="about.html">About Cuboid</a></li>
+          <li><a href="#">Project Gallery</a></li>
+          <li><a href="#">Manufacturing</a></li>
+          <li><a href="#">Delivery &amp; Logistics</a></li>
+          <li><a href="#">Warranty Policy</a></li>
+          <li><a href="#">Careers</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-heading">Contact</div>
+        <div class="footer-contact-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+            <path
+              d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 8.81 19.79 19.79 0 01.12 2.18 2 2 0 012.11 0h3a2 2 0 012 1.72c.247.737.493 1.474.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c1.336.207 2.073.453 2.81.7A2 2 0 0122 14.92z" />
+          </svg><span>+91 88849 86140</span></div>
+        <div class="footer-contact-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+            <polyline points="22,6 12,13 2,6" />
+          </svg><span>info@cuboidcabins.com</span></div>
+        <div class="footer-contact-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" />
+            <circle cx="12" cy="10" r="3" />
+          </svg><span>Cuboid Portable Cabins Pvt. Ltd.<br />Industrial Area, Bengaluru — 560001</span></div>
+        <a href="https://wa.me/918884986140" class="btn btn-whatsapp"
+          style="margin-top:14px;font-size:12.5px;padding:11px 18px;width:100%;justify-content:center;"
+          id="footer-wa-btn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+          </svg>
+          Message on WhatsApp
+        </a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Cuboid Portable Cabins Pvt. Ltd. All rights reserved.</span>
+      <div class="footer-bottom-links"><a href="#">Privacy Policy</a><a href="#">Terms of Use</a><a href="#">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================
+     PRODUCT DETAILS MODAL WINDOW (Interactive View Details)
+=================================================== -->
+  <div class="pdm-backdrop" id="productDetailModal" role="dialog" aria-modal="true" aria-labelledby="pdmTitle">
+    <div class="pdm-dialog" onclick="event.stopPropagation()">
+      <!-- Modal Header -->
+      <div class="pdm-header">
+        <div class="pdm-header-meta">
+          <span class="pdm-cat-badge" id="pdmCatBadge">OFFICE CABIN</span>
+          <span class="pdm-code-badge" id="pdmCodeBadge">MODEL: CP-OFF-2010</span>
+          <span style="font-size: 11px; color: #10B981; font-weight: 600;">● In Stock & Ready to Deploy</span>
+        </div>
+        <div class="pdm-header-nav">
+          <button class="pdm-nav-btn" onclick="navigateProductModal(-1)" title="Previous Cabin (Left Arrow)">‹
+            Prev</button>
+          <button class="pdm-nav-btn" onclick="navigateProductModal(1)" title="Next Cabin (Right Arrow)">Next ›</button>
+          <button class="pdm-close-btn" onclick="closeProductModal()" aria-label="Close Modal"
+            title="Close (Esc)">✕</button>
+        </div>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="pdm-body">
+        <!-- Left Column: Interactive Multi-View Gallery -->
+        <div class="pdm-gallery-col">
+          <div class="pdm-main-view" id="pdmMainView">
+            <img src="./assets/office_cabin_card_1792775020648.jpg" id="pdmMainImg" alt="Product View" />
+            <div class="pdm-view-tag" id="pdmViewTag">📸 Elevation 01 — Isometric Exterior</div>
+            <div class="pdm-dim-overlay" id="pdmDimOverlay">20' (L) × 10' (W) × 8.5' (H)</div>
+          </div>
+
+          <!-- Thumbnails Strip -->
+          <div class="pdm-thumbs" id="pdmThumbsRow">
+            <!-- Dynamically populated -->
+          </div>
+
+          <!-- Metric Badges Grid -->
+          <div class="pdm-pill-grid">
+            <div class="pdm-pill-item">
+              <span class="pdm-pill-label">Total Floor Area</span>
+              <span class="pdm-pill-val" id="pdmPillArea">200 sq.ft</span>
+            </div>
+            <div class="pdm-pill-item">
+              <span class="pdm-pill-label">Occupancy Capacity</span>
+              <span class="pdm-pill-val" id="pdmPillCapacity">4–6 Persons</span>
+            </div>
+            <div class="pdm-pill-item">
+              <span class="pdm-pill-label">Chassis Construction</span>
+              <span class="pdm-pill-val" id="pdmPillChassis">ISMC 100mm Steel</span>
+            </div>
+            <div class="pdm-pill-item">
+              <span class="pdm-pill-label">Thermal Insulation</span>
+              <span class="pdm-pill-val" id="pdmPillInsulation">50mm PUF Sandwich</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Engineering Specs & RFQ -->
+        <div class="pdm-info-col">
+          <h2 class="pdm-title" id="pdmTitle">Standard Office Cabin (20ft × 10ft)</h2>
+          <p class="pdm-desc" id="pdmDesc">
+            Heavy ISMC steel frame, PUF insulated walls, pre-wired electrical with MCB board. Designed for continuous
+            all-weather site deployment.
+          </p>
+
+          <!-- Pricing Banner -->
+          <div class="pdm-pricing-banner">
+            <div>
+              <div class="pdm-price-val" id="pdmPriceVal">₹1,85,000</div>
+              <div class="pdm-price-sub">Starting price • Ex-Factory • +18% GST Applicable</div>
+            </div>
+            <div class="pdm-lead-badge" id="pdmLeadBadge">⚡ Fast Dispatch: 7–10 Days</div>
+          </div>
+
+          <!-- Technical Specification Tabs -->
+          <div class="pdm-tabs-header">
+            <button class="pdm-tab-btn active" onclick="switchModalSpecTab('structure', this)">🏗️ Chassis &
+              Structure</button>
+            <button class="pdm-tab-btn" onclick="switchModalSpecTab('panels', this)">🛡️ Walls & Roof</button>
+            <button class="pdm-tab-btn" onclick="switchModalSpecTab('electrical', this)">⚡ Electricals</button>
+            <button class="pdm-tab-btn" onclick="switchModalSpecTab('finishes', this)">🚪 Doors & Windows</button>
+          </div>
+
+          <!-- Tab Content Rows -->
+          <div class="pdm-spec-rows" id="pdmSpecRows">
+            <!-- Populated by JS -->
+          </div>
+
+          <!-- Inclusions summary -->
+          <div style="background: #F8FAFC; border: 1px solid #E2E8F0; padding: 10px 14px; margin-bottom: 16px;">
+            <div
+              style="font-size: 11px; font-weight: 700; color: var(--brand-marine); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px;">
+              Standard Factory Inclusions</div>
+            <div style="font-size: 11.5px; color: var(--text-body); line-height: 1.5;" id="pdmInclusionsText">
+              ✓ 4x Lifting hooks for crane loading &nbsp;•&nbsp; ✓ Pre-wired MCB distribution box &nbsp;•&nbsp; ✓ 18mm
+              marine plywood flooring &nbsp;•&nbsp; ✓ Powder-coated aluminium sliding windows
+            </div>
+          </div>
+
+          <!-- Actions -->
+          <div class="pdm-actions-group">
+            <div class="pdm-btn-row">
+              <a href="#" class="btn btn-whatsapp" id="pdmWaBtn" target="_blank" rel="noopener">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+                </svg>
+                Get Quote on WhatsApp
+              </a>
+              <button class="btn btn-secondary" id="pdmCalcBtn" onclick="configureInCalcFromModal()">
+                🧮 Configure in Calculator
+              </button>
+            </div>
+            <a href="product-detail.html" class="pdm-fullpage-link" id="pdmFullPageLink">
+              Open Standalone Product Specification Page ↗
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FLOATING WHATSAPP FAB -->
+  <a href="https://wa.me/918884986140" class="whatsapp-fab" id="wa-fab" aria-label="Chat on WhatsApp">
+    <div class="wa-pulse"></div>
+    <svg viewBox="0 0 24 24" fill="white">
+      <path
+        d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+    </svg>
+  </a>
+
+  <!-- JAVASCRIPT -->
+  <script>
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const ro = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); ro.unobserve(e.target); } });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    reveals.forEach(el => ro.observe(el));
+
+    // Stat counter
+    function animCount(el, target, dur = 1800) {
+      let s = null;
+      const step = (ts) => {
+        if (!s) s = ts;
+        const p = Math.min((ts - s) / dur, 1), e = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.floor(e * target);
+        if (p < 1) requestAnimationFrame(step); else el.textContent = target;
+      };
+      requestAnimationFrame(step);
+    }
+    const cro = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { animCount(e.target, parseInt(e.target.dataset.t, 10)); cro.unobserve(e.target); } });
+    }, { threshold: 0.5 });
+    document.querySelectorAll('.sc').forEach(el => cro.observe(el));
+
+    // Smooth anchors
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const h = a.getAttribute('href');
+        if (h === '#') return;
+        e.preventDefault();
+        const t = document.querySelector(h);
+        if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+
+    // Hero media switcher
+    const heroPhotos = [
+      { src: './assets/hero_cabin_main_1792774955322.jpg', cap: '📸 Standard Office Cabin — 20ft × 10ft' },
+      { src: './assets/security_cabin_card_1792774970293.jpg', cap: '📸 Security Guard Cabin — 8ft × 6ft' },
+      { src: './assets/accommodation_cabin_card_1792774985088.jpg', cap: '📸 Accommodation Unit — 30ft × 10ft' },
+      { src: './assets/cabin_interior_1792774996871.jpg', cap: '📸 Premium Interior Fit-out' },
+    ];
+
+    function setMedia(mode) {
+      ['3d', 'photo', 'video'].forEach(m => {
+        document.getElementById('tab' + m.charAt(0).toUpperCase() + m.slice(1)).classList.remove('active');
+        document.getElementById('panel' + m.charAt(0).toUpperCase() + m.slice(1)).style.display = 'none';
+        document.getElementById('panel' + m.charAt(0).toUpperCase() + m.slice(1)).classList.remove('active');
+      });
+      // Handle 3d special case
+      document.getElementById('tab3d').classList.remove('active');
+      document.getElementById('panel3d').style.display = 'none';
+      document.getElementById('panel3d').classList.remove('active');
+
+      const tabMap = { '3d': 'tab3d', 'photo': 'tabPhoto', 'video': 'tabVideo' };
+      const panelMap = { '3d': 'panel3d', 'photo': 'panelPhoto', 'video': 'panelVideo' };
+      document.getElementById(tabMap[mode]).classList.add('active');
+      const p = document.getElementById(panelMap[mode]);
+      p.style.display = 'block'; p.classList.add('active');
+      document.getElementById('photoPresets').style.display = mode === 'photo' ? 'flex' : 'none';
+    }
+
+    function setPhoto(idx, cap) {
+      document.getElementById('heroPhotoImg').src = heroPhotos[idx].src;
+      document.getElementById('heroPhotoCaption').textContent = heroPhotos[idx].cap || cap;
+      document.querySelectorAll('.preset-chip').forEach((c, i) => c.classList.toggle('active', i === idx));
+    }
+
+
+    // ============================================================
+    // 3D CAD INTERACTIVE ENGINE (Zero-Dependency Canvas)
+    // ============================================================
+    const cadCanvas = document.getElementById('cadCanvas');
+    let cadCtx = null;
+    let cadWidth = 0, cadHeight = 0;
+    let rotY = 0.65;
+    let rotX = -0.28;
+    let zoom = 1.0;
+    let isDraggingCad = false;
+    let lastMouseX = 0, lastMouseY = 0;
+    let autoSpin = true;
+    let cadMode = 'solid'; // 'solid', 'xray', 'exploded'
+    let explodedProgress = 0;
+
+    const L = 220; // Length (X)
+    const W = 110; // Width (Z)
+    const H = 95;  // Height (Y)
+
+    function initCadCanvas() {
+      if (!cadCanvas) return;
+      cadCtx = cadCanvas.getContext('2d');
+      resizeCad();
+      window.addEventListener('resize', resizeCad);
+
+      cadCanvas.addEventListener('mousedown', (e) => {
+        isDraggingCad = true;
+        lastMouseX = e.clientX;
+        lastMouseY = e.clientY;
+        autoSpin = false;
+        const btn = document.getElementById('btnSpin');
+        if (btn) btn.classList.remove('active');
+        cadCanvas.style.cursor = 'grabbing';
+      });
+
+      window.addEventListener('mousemove', (e) => {
+        if (!isDraggingCad) return;
+        const dx = e.clientX - lastMouseX;
+        const dy = e.clientY - lastMouseY;
+        rotY += dx * 0.008;
+        rotX += dy * 0.008;
+        rotX = Math.max(-1.1, Math.min(0.8, rotX));
+        lastMouseX = e.clientX;
+        lastMouseY = e.clientY;
+        updateCadBadge();
+      });
+
+      window.addEventListener('mouseup', () => {
+        isDraggingCad = false;
+        if (cadCanvas) cadCanvas.style.cursor = 'grab';
+      });
+
+      // Touch support for mobile/tablet
+      cadCanvas.addEventListener('touchstart', (e) => {
+        if (e.touches.length === 1) {
+          isDraggingCad = true;
+          lastMouseX = e.touches[0].clientX;
+          lastMouseY = e.touches[0].clientY;
+          autoSpin = false;
+          const btn = document.getElementById('btnSpin');
+          if (btn) btn.classList.remove('active');
+        }
+      }, { passive: true });
+
+      window.addEventListener('touchmove', (e) => {
+        if (!isDraggingCad || e.touches.length !== 1) return;
+        const dx = e.touches[0].clientX - lastMouseX;
+        const dy = e.touches[0].clientY - lastMouseY;
+        rotY += dx * 0.01;
+        rotX += dy * 0.01;
+        rotX = Math.max(-1.1, Math.min(0.8, rotX));
+        lastMouseX = e.touches[0].clientX;
+        lastMouseY = e.touches[0].clientY;
+        updateCadBadge();
+      }, { passive: true });
+
+      window.addEventListener('touchend', () => { isDraggingCad = false; });
+
+      cadCanvas.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        zoom *= (e.deltaY < 0 ? 1.05 : 0.95);
+        zoom = Math.max(0.65, Math.min(2.0, zoom));
+      }, { passive: false });
+
+      renderCad();
+    }
+
+    function resizeCad() {
+      if (!cadCanvas) return;
+      const rect = cadCanvas.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return;
+      const dpr = window.devicePixelRatio || 1;
+      cadCanvas.width = rect.width * dpr;
+      cadCanvas.height = rect.height * dpr;
+      cadCtx = cadCanvas.getContext('2d');
+      cadCtx.scale(dpr, dpr);
+    }
+
+    function updateCadBadge() {
+      const badge = document.getElementById('cadAngle');
+      if (!badge) return;
+      const yaw = Math.round((rotY * 180 / Math.PI) % 360);
+      const pitch = Math.round(rotX * 180 / Math.PI);
+      badge.textContent = `${yaw}° / ${pitch}°`;
+    }
+
+    function setCadMode(mode) {
+      cadMode = mode;
+      document.getElementById('btnSolid').classList.toggle('active', mode === 'solid');
+      document.getElementById('btnXray').classList.toggle('active', mode === 'xray');
+      document.getElementById('btnExploded').classList.toggle('active', mode === 'exploded');
+    }
+
+    function toggleSpin() {
+      autoSpin = !autoSpin;
+      document.getElementById('btnSpin').classList.toggle('active', autoSpin);
+    }
+
+    function resetView() {
+      rotY = 0.65;
+      rotX = -0.28;
+      zoom = 1.0;
+      autoSpin = false;
+      document.getElementById('btnSpin').classList.remove('active');
+      updateCadBadge();
+    }
+
+    function projectCad(x, y, z) {
+      const cosY = Math.cos(rotY), sinY = Math.sin(rotY);
+      const x1 = x * cosY - z * sinY;
+      const z1 = z * cosY + x * sinY;
+
+      const cosX = Math.cos(rotX), sinX = Math.sin(rotX);
+      const y2 = y * cosX - z1 * sinX;
+      const z2 = z1 * cosX + y * sinX;
+
+      const rect = cadCanvas.getBoundingClientRect();
+      const fov = 430 * zoom;
+      const cameraDist = 550;
+      const scale = fov / (cameraDist + z2);
+
+      const screenX = rect.width / 2 + x1 * scale;
+      const screenY = rect.height / 2 - y2 * scale + 15;
+
+      return { x: screenX, y: screenY, z: z2, scale };
+    }
+
+    function drawLineCad(p1, p2, color, width = 1, dash = []) {
+      cadCtx.beginPath();
+      cadCtx.strokeStyle = color;
+      cadCtx.lineWidth = width;
+      cadCtx.setLineDash(dash);
+      cadCtx.moveTo(p1.x, p1.y);
+      cadCtx.lineTo(p2.x, p2.y);
+      cadCtx.stroke();
+      cadCtx.setLineDash([]);
+    }
+
+    function drawQuadCad(p1, p2, p3, p4, fill, stroke, strokeWidth = 1) {
+      cadCtx.beginPath();
+      cadCtx.moveTo(p1.x, p1.y);
+      cadCtx.lineTo(p2.x, p2.y);
+      cadCtx.lineTo(p3.x, p3.y);
+      cadCtx.lineTo(p4.x, p4.y);
+      cadCtx.closePath();
+      if (fill) {
+        cadCtx.fillStyle = fill;
+        cadCtx.fill();
+      }
+      if (stroke) {
+        cadCtx.strokeStyle = stroke;
+        cadCtx.lineWidth = strokeWidth;
+        cadCtx.stroke();
+      }
+    }
+
+    function renderCad() {
+      requestAnimationFrame(renderCad);
+      if (!cadCtx || !cadCanvas) return;
+      const panel = document.getElementById('panel3d');
+      if (panel && panel.style.display === 'none') return; // Pause when hidden
+
+      if (autoSpin) {
+        rotY += 0.007;
+        updateCadBadge();
+      }
+
+      const targetExp = (cadMode === 'exploded') ? 1 : 0;
+      explodedProgress += (targetExp - explodedProgress) * 0.12;
+
+      const rect = cadCanvas.getBoundingClientRect();
+      cadCtx.clearRect(0, 0, rect.width, rect.height);
+
+      // 1. Perspective Floor Grid
+      const gridY = -H / 2 - 2;
+      const gSize = 340, gStep = 45;
+      for (let gx = -gSize; gx <= gSize; gx += gStep) {
+        const pA = projectCad(gx, gridY, -gSize);
+        const pB = projectCad(gx, gridY, gSize);
+        drawLineCad(pA, pB, 'rgba(70, 116, 159, 0.14)', 1);
+      }
+      for (let gz = -gSize; gz <= gSize; gz += gStep) {
+        const pA = projectCad(-gSize, gridY, gz);
+        const pB = projectCad(gSize, gridY, gz);
+        drawLineCad(pA, pB, 'rgba(70, 116, 159, 0.14)', 1);
+      }
+
+      const hx = L / 2, hy = H / 2, hz = W / 2;
+      const expY = explodedProgress * 65;
+      const expZ = explodedProgress * 45;
+
+      const V = {
+        b_fl: projectCad(-hx, -hy, hz),
+        b_fr: projectCad(hx, -hy, hz),
+        b_bl: projectCad(-hx, -hy, -hz),
+        b_br: projectCad(hx, -hy, -hz),
+        t_fl: projectCad(-hx, hy + expY, hz),
+        t_fr: projectCad(hx, hy + expY, hz),
+        t_bl: projectCad(-hx, hy + expY, -hz),
+        t_br: projectCad(hx, hy + expY, -hz),
+      };
+
+      const isXray = (cadMode === 'xray');
+
+      // Back Wall
+      const p_b1 = projectCad(-hx, -hy, -hz);
+      const p_b2 = projectCad(hx, -hy, -hz);
+      const p_b3 = projectCad(hx, hy, -hz);
+      const p_b4 = projectCad(-hx, hy, -hz);
+      drawQuadCad(p_b1, p_b2, p_b3, p_b4, isXray ? 'rgba(20, 34, 59, 0.22)' : 'rgba(24, 38, 64, 0.95)', '#46749F', 1);
+
+      // Floor
+      drawQuadCad(V.b_bl, V.b_br, V.b_fr, V.b_fl, isXray ? 'rgba(30, 41, 59, 0.4)' : '#1E293B', '#60A5FA', 1.5);
+
+      // Left Wall
+      const p_l1 = projectCad(-hx, -hy, hz);
+      const p_l2 = projectCad(-hx, -hy, -hz);
+      const p_l3 = projectCad(-hx, hy, -hz);
+      const p_l4 = projectCad(-hx, hy, hz);
+      drawQuadCad(p_l1, p_l2, p_l3, p_l4, isXray ? 'rgba(20, 34, 59, 0.25)' : 'rgba(30, 48, 80, 0.95)', '#46749F', 1);
+
+      // Right Wall
+      const p_r1 = projectCad(hx, -hy, -hz);
+      const p_r2 = projectCad(hx, -hy, hz);
+      const p_r3 = projectCad(hx, hy, hz);
+      const p_r4 = projectCad(hx, hy, -hz);
+      drawQuadCad(p_r1, p_r2, p_r3, p_r4, isXray ? 'rgba(20, 34, 59, 0.25)' : 'rgba(30, 48, 80, 0.95)', '#46749F', 1);
+
+      // Front Wall
+      const fw_z = hz + expZ;
+      const p_f1 = projectCad(-hx, -hy, fw_z);
+      const p_f2 = projectCad(hx, -hy, fw_z);
+      const p_f3 = projectCad(hx, hy, fw_z);
+      const p_f4 = projectCad(-hx, hy, fw_z);
+      drawQuadCad(p_f1, p_f2, p_f3, p_f4, isXray ? 'rgba(20, 34, 59, 0.20)' : 'rgba(36, 58, 96, 0.92)', '#60A5FA', 1.2);
+
+      // Door & Window
+      if (!isXray) {
+        // Door
+        const d1 = projectCad(-hx + 20, -hy, fw_z + 1);
+        const d2 = projectCad(-hx + 65, -hy, fw_z + 1);
+        const d3 = projectCad(-hx + 65, -hy + 72, fw_z + 1);
+        const d4 = projectCad(-hx + 20, -hy + 72, fw_z + 1);
+        drawQuadCad(d1, d2, d3, d4, 'rgba(15, 23, 42, 0.85)', '#94A3B8', 1.5);
+        const dh = projectCad(-hx + 60, -hy + 36, fw_z + 2);
+        cadCtx.fillStyle = '#F59E0B';
+        cadCtx.beginPath();
+        cadCtx.arc(dh.x, dh.y, 2.5, 0, Math.PI * 2);
+        cadCtx.fill();
+
+        // Window
+        const w1 = projectCad(hx - 105, -hy + 22, fw_z + 1);
+        const w2 = projectCad(hx - 20, -hy + 22, fw_z + 1);
+        const w3 = projectCad(hx - 20, -hy + 68, fw_z + 1);
+        const w4 = projectCad(hx - 105, -hy + 68, fw_z + 1);
+        drawQuadCad(w1, w2, w3, w4, 'rgba(186, 230, 253, 0.35)', '#60A5FA', 1.5);
+        const wm1 = projectCad(hx - 62, -hy + 22, fw_z + 2);
+        const wm2 = projectCad(hx - 62, -hy + 68, fw_z + 2);
+        drawLineCad(wm1, wm2, '#60A5FA', 1);
+      }
+
+      // Roof
+      drawQuadCad(V.t_fl, V.t_fr, V.t_br, V.t_bl, isXray ? 'rgba(30, 67, 106, 0.35)' : '#192C48', '#93C5FD', 1.8);
+
+      // 4 Crane Lifting Lugs on Roof
+      const lugs = [V.t_fl, V.t_fr, V.t_br, V.t_bl];
+      lugs.forEach(c => {
+        cadCtx.beginPath();
+        cadCtx.arc(c.x, c.y - 4, 3, 0, Math.PI * 2);
+        cadCtx.fillStyle = '#F59E0B';
+        cadCtx.fill();
+        cadCtx.strokeStyle = '#FFFFFF';
+        cadCtx.lineWidth = 1;
+        cadCtx.stroke();
+      });
+
+      // ISMC Steel Chassis Outlines
+      drawLineCad(V.b_fl, V.b_fr, '#38BDF8', 2.5);
+      drawLineCad(V.b_fr, V.b_br, '#38BDF8', 2.5);
+      drawLineCad(V.b_br, V.b_bl, '#38BDF8', 2.5);
+      drawLineCad(V.b_bl, V.b_fl, '#38BDF8', 2.5);
+
+      const p_c1 = projectCad(-hx, hy, hz);
+      const p_c2 = projectCad(hx, hy, hz);
+      const p_c3 = projectCad(hx, hy, -hz);
+      const p_c4 = projectCad(-hx, hy, -hz);
+      drawLineCad(V.b_fl, p_c1, '#38BDF8', 2);
+      drawLineCad(V.b_fr, p_c2, '#38BDF8', 2);
+      drawLineCad(V.b_br, p_c3, '#38BDF8', 2);
+      drawLineCad(V.b_bl, p_c4, '#38BDF8', 2);
+
+      // Cross Joists
+      for (let jx = -hx + 40; jx < hx; jx += 45) {
+        const jp1 = projectCad(jx, -hy, hz);
+        const jp2 = projectCad(jx, -hy, -hz);
+        drawLineCad(jp1, jp2, 'rgba(56, 189, 248, 0.5)', 1);
+      }
+
+      // Dimension Callout (High-contrast clean pill)
+      if (cadMode !== 'exploded') {
+        const dLenA = projectCad(-hx, -hy - 15, hz);
+        const dLenB = projectCad(hx, -hy - 15, hz);
+        drawLineCad(dLenA, dLenB, '#38BDF8', 1.5, [4, 4]);
+        const midX = (dLenA.x + dLenB.x) / 2, midY = (dLenA.y + dLenB.y) / 2;
+        // Crisp backdrop pill preventing collision with steel cross-joist lines
+        cadCtx.fillStyle = 'rgba(11, 15, 25, 0.88)';
+        cadCtx.strokeStyle = 'rgba(56, 189, 248, 0.4)';
+        cadCtx.lineWidth = 1;
+        const txtW = 72, txtH = 18;
+        cadCtx.beginPath();
+        cadCtx.rect(midX - txtW / 2, midY + 3, txtW, txtH);
+        cadCtx.fill();
+        cadCtx.stroke();
+        cadCtx.fillStyle = '#38BDF8';
+        cadCtx.font = 'bold 11px monospace';
+        cadCtx.textAlign = 'center';
+        cadCtx.textBaseline = 'middle';
+        cadCtx.fillText("20' (6.0m)", midX, midY + 12);
+        cadCtx.textAlign = 'start';
+        cadCtx.textBaseline = 'alphabetic';
+      }
+    }
+
+    // Hook into existing setMedia switcher
+    const origSetMedia = window.setMedia;
+    window.setMedia = function (mode) {
+      if (origSetMedia) origSetMedia(mode);
+      if (mode === '3d') {
+        setTimeout(resizeCad, 30);
+      }
+    };
+
+    // Initialize CAD on page load
+    window.addEventListener('DOMContentLoaded', initCadCanvas);
+    setTimeout(initCadCanvas, 100);
+
+    // Price Calculator
+    function calcUpdate() {
+      const base = parseInt(document.getElementById('cabinType').value);
+      const qty = parseInt(document.getElementById('quantity').value) || 1;
+      const transport = parseInt(document.getElementById('transport').value);
+      let addons = 0;
+      let addonLines = [];
+      document.querySelectorAll('.addon-label input[type="checkbox"]').forEach(cb => {
+        if (cb.checked) {
+          const v = parseInt(cb.value);
+          addons += v;
+          addonLines.push([cb.parentElement.textContent.trim().replace(/\+₹[\d,]+/, '').trim(), v]);
+        }
+      });
+      const perUnit = base + addons;
+      const total = perUnit * qty + transport;
+      const fmt = n => '₹' + n.toLocaleString('en-IN');
+      document.getElementById('totalPrice').textContent = fmt(total);
+      const typeName = document.getElementById('cabinType').options[document.getElementById('cabinType').selectedIndex].text.split('—')[0].trim();
+      let lines = `<div class="calc-line"><span>${typeName}</span><span>${fmt(base)}</span></div>`;
+      addonLines.forEach(([name, val]) => { lines += `<div class="calc-line"><span>${name}</span><span>+${fmt(val)}</span></div>`; });
+      if (qty > 1) lines += `<div class="calc-line"><span>Quantity × ${qty}</span><span>× ${qty}</span></div>`;
+      lines += `<div class="calc-line"><span>Transport</span><span>${fmt(transport)}</span></div>`;
+      lines += `<div class="calc-line"><span><strong>Total Estimate</strong></span><span><strong>${fmt(total)}</strong></span></div>`;
+      document.getElementById('calcLines').innerHTML = lines;
+    }
+
+    // Product Filtering Function
+    function filterProds(cat, btn) {
+      document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      const cards = document.querySelectorAll('.product-card');
+      cards.forEach(card => {
+        const badge = card.querySelector('.prod-cat-badge');
+        const badgeText = badge ? badge.textContent.trim().toLowerCase() : '';
+        const nameText = card.querySelector('.prod-name') ? card.querySelector('.prod-name').textContent.toLowerCase() : '';
+
+        if (cat === 'all') {
+          card.style.display = 'flex';
+        } else if (cat.toLowerCase() === 'office' && (badgeText.includes('office') || nameText.includes('office'))) {
+          card.style.display = 'flex';
+        } else if (cat.toLowerCase() === 'security' && (badgeText.includes('security') || badgeText.includes('premium') || nameText.includes('security') || nameText.includes('guard'))) {
+          card.style.display = 'flex';
+        } else if (cat.toLowerCase() === 'accommodation' && (badgeText.includes('accommodation') || badgeText.includes('new') || nameText.includes('accommodation') || nameText.includes('bunk'))) {
+          card.style.display = 'flex';
+        } else if (cat.toLowerCase() === 'sanitary' && (nameText.includes('toilet') || nameText.includes('sanitary') || badgeText.includes('sanitary'))) {
+          card.style.display = 'flex';
+        } else if (cat.toLowerCase() === 'specialized' && (nameText.includes('double') || nameText.includes('storage') || badgeText.includes('storage') || badgeText.includes('modular'))) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+
+    // ============================================================
+    // PRODUCT DETAIL MODAL & CATALOGUE DATA SYSTEM
+    // ============================================================
+    const PRODUCTS_DATA = {
+      'prod-1': {
+        id: 'prod-1',
+        code: 'CP-OFF-2010',
+        name: 'Standard Office Cabin (20ft × 10ft)',
+        category: 'Office Cabin',
+        dimensions: '20ft (L) × 10ft (W) × 8.5ft (H)',
+        area: '200 sq.ft',
+        capacity: '4–6 Persons',
+        chassis: 'ISMC 100mm Steel',
+        insulation: '50mm High-Density PUF',
+        price: '₹1,85,000',
+        priceNum: 185000,
+        delivery: '7–10 Working Days',
+        calcIndex: 0,
+        desc: 'Heavy ISMC steel frame, 50mm PUF insulated walls, pre-wired concealed electricals with 32A MCB board. Designed for site engineers, consultants, and executive admin operations.',
+        inclusions: '✓ 4x Crane lifting lugs & Forklift pockets • ✓ 18mm Marine Plywood with 1.5mm Vinyl • ✓ 2x Sliding Windows with MS Safety Grills • ✓ Pre-wired 32A MCB Distribution Box',
+        images: [
+          { src: './assets/office_cabin_card_1792775020648.jpg', label: '📸 Isometric Exterior View — Front Elevation' },
+          { src: './assets/cabin_interior_1792774996871.jpg', label: '📸 Furnished Executive Interior — LED Panel Setup' },
+          { src: './assets/cabin_fabrication_hub.jpg', label: '🏭 Fabrication Bay — 100mm ISMC Steel Chassis' },
+          { src: './assets/cabin_exterior_modern.jpg', label: '🏗️ On-Site Deployment View — Industrial Site' }
+        ],
+        specs: {
+          structure: [
+            { key: 'Chassis Base', val: 'Heavy ISMC 100 × 50mm channel grid' },
+            { key: 'Vertical Columns', val: '60 × 60 × 2.5mm square hollow steel sections' },
+            { key: 'Roof Framework', val: 'Tapered truss with integrated water drainage gutters' },
+            { key: 'Anti-Corrosion Treatment', val: 'Dual coat zinc-chromate epoxy primer + PU paint' },
+            { key: 'Lifting System', val: '4-point top crane lugs + dual forklift pockets' }
+          ],
+          panels: [
+            { key: 'Wall Insulation', val: '50mm PUF (Polyurethane Foam) core, density 40 kg/m³' },
+            { key: 'External Skin', val: '0.50mm Pre-painted Galvanized Iron (PPGI) sheet' },
+            { key: 'Internal Skin', val: '0.45mm Off-white PPGI sheet with aesthetic ribs' },
+            { key: 'Thermal Conductivity', val: 'U-Value 0.024 W/mK (Superior Heat Shield)' },
+            { key: 'Roof Panel', val: 'Corrugated 50mm insulated sandwich panel with pitch' }
+          ],
+          electrical: [
+            { key: 'Concealed Wiring', val: 'Fire-retardant (FRLS) 1.5 & 2.5 sq.mm copper wires' },
+            { key: 'Lighting', val: '4x 18W Slim LED ceiling batten fixtures (6500K)' },
+            { key: 'Power Sockets', val: '4x 6A Modular sockets + 1x 16A AC power point' },
+            { key: 'Distribution Board', val: 'Schneider / Havells 4-way DB with 32A DP MCB' },
+            { key: 'External Connection', val: 'Industrial weatherproof male-female inlet socket' }
+          ],
+          finishes: [
+            { key: 'Sub-Flooring', val: '18mm Boiling Water Resistant (BWR) marine plywood' },
+            { key: 'Top Floor Mat', val: '1.5mm Heavy-duty anti-static seamless vinyl carpet' },
+            { key: 'Windows', val: '2x (3ft × 3ft) Powder-coated aluminium sliding with 4mm glass & grills' },
+            { key: 'Main Door', val: '1x (6.5ft × 3ft) Insulated flush door with cylindrical mortise lock' },
+            { key: 'Hardware', val: 'Stainless steel handles, tower bolts, and hydraulic door closer' }
+          ]
+        }
+      },
+      'prod-2': {
+        id: 'prod-2',
+        code: 'CP-SEC-0806',
+        name: 'Security Guard Cabin (8ft × 6ft)',
+        category: 'Security Cabin',
+        dimensions: '8ft (L) × 6ft (W) × 8.0ft (H)',
+        area: '48 sq.ft',
+        capacity: '1–2 Guards',
+        chassis: 'ISMC 75mm Galvanized',
+        insulation: '40mm EPS / PUF Core',
+        price: '₹65,000',
+        priceNum: 65000,
+        delivery: '5–7 Working Days',
+        calcIndex: 1,
+        desc: 'Compact galvanized steel cabin engineered for round-the-clock gated security, toll booths, and entry checkposts. 360-degree visibility sliding windows with weather awning.',
+        inclusions: '✓ 3-Sided Aluminium Sliding Windows • ✓ Pre-fitted Duty Writing Counter • ✓ Ceiling Exhaust Fan Cutout • ✓ Concealed LED Light & 16A Heater/Fan Point',
+        images: [
+          { src: './assets/security_cabin_card_1792774970293.jpg', label: '📸 Front Elevation — Sliding Window Checkpost' },
+          { src: './assets/cabin_luxury_interior.jpg', label: '📸 Guard Station Interior — Counter & Sockets' },
+          { src: './assets/cabin_fabrication_hub.jpg', label: '🏭 Manufacturing Bay — Steel Frame Welding' },
+          { src: './assets/cabin_architectural_night.jpg', label: '🌙 Night Patrol Operations — Illuminated Post' }
+        ],
+        specs: {
+          structure: [
+            { key: 'Base Frame', val: 'ISMC 75 × 40mm steel channel runner' },
+            { key: 'Columns', val: '40 × 40 × 2.0mm ERW steel tube pillars' },
+            { key: 'Roof Structure', val: 'Sloped weather canopy with 150mm rain overhang' },
+            { key: 'Finishing', val: 'Weatherproof polyurethane enamel coat (RAL 5010)' }
+          ],
+          panels: [
+            { key: 'Wall Composition', val: '40mm High-density PUF insulated sandwich panel' },
+            { key: 'Facings', val: '0.45mm Pre-coated GI sheet on both faces' },
+            { key: 'Sound Insulation', val: 'STC 28dB acoustic attenuation' }
+          ],
+          electrical: [
+            { key: 'Wiring', val: 'Concealed copper wiring with 16A main MCB' },
+            { key: 'Fixtures', val: '1x 18W LED tube + 1x 15A switch-socket for heater/fan' },
+            { key: 'Security Ready', val: 'CCTV conduit provision pre-routed to roof edge' }
+          ],
+          finishes: [
+            { key: 'Windows', val: '3-Sided 3ft × 3ft aluminium sliding windows with clear glass' },
+            { key: 'Door', val: 'Steel insulated door with vision glass panel & lock' },
+            { key: 'Flooring', val: '16mm cement board with heavy-duty PVC anti-skid sheet' }
+          ]
+        }
+      },
+      'prod-3': {
+        id: 'prod-3',
+        code: 'CP-ACC-3010',
+        name: 'Accommodation Unit / Bunkhouse (30ft × 10ft)',
+        category: 'Accommodation',
+        dimensions: '30ft (L) × 10ft (W) × 8.5ft (H)',
+        area: '300 sq.ft',
+        capacity: '8–10 Staff / Labourers',
+        chassis: 'ISMC 125mm Heavy Base',
+        insulation: '50mm High-Density PUF',
+        price: '₹2,40,000',
+        priceNum: 240000,
+        delivery: '10–12 Working Days',
+        calcIndex: 2,
+        desc: 'Spacious worker and staff dormitory cabin engineered for high density, multi-shift habitation. Built-in heavy-duty ventilation, durable vinyl, and provisions for bunk bed layouts.',
+        inclusions: '✓ 4x Bunk Bed Layout Zones • ✓ 2x Exhaust Fan Louvers • ✓ 3-Phase Electrical DB with Earth Leakage Protection • ✓ Heavy 2mm Vinyl Matting',
+        images: [
+          { src: './assets/accommodation_cabin_card_1792774985088.jpg', label: '📸 30ft Exterior Multi-Window Elevation' },
+          { src: './assets/cabin_interior_1792774996871.jpg', label: '📸 Interior Living Quarters & Ventilation' },
+          { src: './assets/cabin_site_crane.jpg', label: '🏗️ Crane Placement on Remote Infrastructure Site' },
+          { src: './assets/project_gallery_site_1792775037990.jpg', label: '🏢 Multi-Cabin Colony Deployment' }
+        ],
+        specs: {
+          structure: [
+            { key: 'Chassis Skid', val: 'ISMC 125 × 65mm heavy perimeter runners' },
+            { key: 'Floor Joists', val: 'ISMC 75mm cross members placed at 400mm c/c' },
+            { key: 'Roof Trusses', val: 'Structural steel RHS trusses with waterproof pitch' }
+          ],
+          panels: [
+            { key: 'Wall Panels', val: '50mm High-density PUF (40 kg/m³) tongue & groove' },
+            { key: 'Roof Panel', val: 'Corrugated waterproof sandwich panels with silicone seals' },
+            { key: 'Fire Rating', val: 'Class 1 flame retardant core (IS 12436)' }
+          ],
+          electrical: [
+            { key: 'Distribution', val: '8-way DB box with 40A 4-pole MCB + ELCB trip' },
+            { key: 'Outlets', val: '8x Individual mobile charging points at bed levels' },
+            { key: 'Ventilation', val: '2x High-velocity heavy-duty industrial exhaust fans' }
+          ],
+          finishes: [
+            { key: 'Flooring', val: '18mm marine ply with 2.0mm chemical-resistant vinyl' },
+            { key: 'Windows', val: '4x (3ft × 3ft) aluminium sliding windows with safety bars' },
+            { key: 'Entrance', val: 'Wide heavy steel framed door with dual deadbolts' }
+          ]
+        }
+      },
+      'prod-4': {
+        id: 'prod-4',
+        code: 'CP-PREM-2010',
+        name: 'Premium Office — Fully Fitted (20ft × 10ft)',
+        category: 'Premium Office',
+        dimensions: '20ft (L) × 10ft (W) × 9.0ft (H)',
+        area: '200 sq.ft',
+        capacity: 'Executive Suite / Boardroom',
+        chassis: 'ISMC 100mm Channel Base',
+        insulation: '60mm Soundproof PUF',
+        price: '₹2,80,000',
+        priceNum: 280000,
+        delivery: '10–12 Working Days',
+        calcIndex: 0,
+        desc: 'Architectural-grade executive workspace featuring an acoustic false ceiling, square LED ambient panels, 3mm commercial vinyl, and tinted UV-filtering aluminium windows.',
+        inclusions: '✓ Acoustic PVC False Ceiling with Concealed LED Panels • ✓ 3mm High-Traffic Vinyl Planks • ✓ Split AC Copper & Drain Pre-Installed • ✓ Premium Matte Wall Cladding',
+        images: [
+          { src: './assets/cabin_interior_1792774996871.jpg', label: '📸 Executive Suite — False Ceiling & LED Panels' },
+          { src: './assets/cabin_luxury_interior.jpg', label: '📸 Conference Room Setup & Timber Accents' },
+          { src: './assets/office_cabin_card_1792775020648.jpg', label: '📸 Architectural Navy Blue Powder-Coated Exterior' },
+          { src: './assets/cabin_architectural_night.jpg', label: '🌙 Twilight Exterior Illumination' }
+        ],
+        specs: {
+          structure: [
+            { key: 'Main Frame', val: 'Heavy ISMC 100 × 50mm channel with boxed stiffeners' },
+            { key: 'Corner Castings', val: 'ISO 1161 container-grade corner blocks for stacking' },
+            { key: 'Exterior Finish', val: 'Two-tone polyurethane automotive grade architectural paint' }
+          ],
+          panels: [
+            { key: 'Thermal Insulation', val: '60mm High-density PUF with anti-condensation barrier' },
+            { key: 'Interior Walls', val: 'Seamless flush finish laminate panels with decorative beadings' },
+            { key: 'Acoustic Ceiling', val: 'Modular false ceiling with recessed LED diffuser grids' }
+          ],
+          electrical: [
+            { key: 'Lighting', val: '6x 15W Architectural square LED flat panels' },
+            { key: 'HVAC Readiness', val: 'Dedicated 2.0 Ton split AC circuit with outdoor stand' },
+            { key: 'LAN / Data', val: 'Cat-6 Ethernet conduit pre-routed to workstation desk zones' }
+          ],
+          finishes: [
+            { key: 'Flooring', val: '3mm Anti-scratch commercial vinyl wood-plank finish' },
+            { key: 'Glazing', val: 'Toughened 5mm grey-tinted glass with mosquito wire mesh' },
+            { key: 'Executive Door', val: 'Laminated timber finish flush door with European lever lock' }
+          ]
+        }
+      },
+      'prod-5': {
+        id: 'prod-5',
+        code: 'CP-DBL-4010',
+        name: 'Double-Unit Site Office (40ft × 10ft)',
+        category: 'Modular Office',
+        dimensions: '40ft (L) × 10ft (W) × 8.5ft (H)',
+        area: '400 sq.ft',
+        capacity: '12–16 Team Members',
+        chassis: 'Twin Linked ISMC 100mm Modules',
+        insulation: '50mm High-Density PUF',
+        price: '₹3,60,000',
+        priceNum: 360000,
+        delivery: '12–15 Working Days',
+        calcIndex: 2,
+        desc: 'Two linked 20ft modules combined on-site with an internal partition wall and connecting doorway. Creates distinct manager and open team collaboration zones.',
+        inclusions: '✓ 2 Independent Rooms with Connecting Door • ✓ Twin 32A Electrical Distribution Systems • ✓ Weatherproof Inter-Module Joining Flange • ✓ 4x Sliding Windows',
+        images: [
+          { src: './assets/cabin_exterior_modern.jpg', label: '📸 Twin Coupled Modules Exterior View' },
+          { src: './assets/project_gallery_site_1792775037990.jpg', label: '📸 Multi-Module Site Office Cluster' },
+          { src: './assets/cabin_luxury_interior.jpg', label: '📸 Conference Room Inside Second Module' },
+          { src: './assets/cabin_site_crane.jpg', label: '🏗️ Tandem Crane Placement & Bolting' }
+        ],
+        specs: {
+          structure: [
+            { key: 'Modular Coupling', val: 'High-tensile flange bolts with continuous EPDM rubber gasket' },
+            { key: 'Chassis Skid', val: '2x Parallel ISMC 100mm heavy channel skids' },
+            { key: 'Roof Seam', val: 'Overlapping GI flashing with elastomeric waterproofing' }
+          ],
+          panels: [
+            { key: 'Partition Wall', val: '50mm PUF modular dividing wall with hollow steel framing' },
+            { key: 'Exterior Skin', val: '0.50mm Pre-painted Galvanized Iron with zinc coating 120 GSM' }
+          ],
+          electrical: [
+            { key: 'Distribution', val: '2x Independent DB boxes allowing zone-wise power isolation' },
+            { key: 'Fixtures', val: '8x 18W Slim LED fixtures + dual AC provisions' }
+          ],
+          finishes: [
+            { key: 'Doors', val: '1x Exterior heavy steel door + 1x Internal connecting passage door' },
+            { key: 'Flooring', val: 'Continuous 1.5mm anti-static vinyl with flush transition strips' }
+          ]
+        }
+      },
+      'prod-6': {
+        id: 'prod-6',
+        code: 'CP-SAN-1008',
+        name: 'Portable Toilet & Sanitary Block (10ft × 8ft)',
+        category: 'Sanitation',
+        dimensions: '10ft (L) × 8ft (W) × 8.0ft (H)',
+        area: '80 sq.ft',
+        capacity: '2 Full Ceramic Cubicles',
+        chassis: 'Hot-Dip Galvanized & Epoxy Sub-Base',
+        insulation: 'Waterproof PUF / PVC Lined',
+        price: '₹85,000',
+        priceNum: 85000,
+        delivery: '5–7 Working Days',
+        calcIndex: 1,
+        desc: 'Hygienic 2-cubicle portable restroom block built with non-corrosive galvanized steel, ceramic sanitary fixtures, pre-plumbed CPVC lines, and heavy-duty exhaust ventilation.',
+        inclusions: '✓ 2x Indian/Western Ceramic Water Closets • ✓ Ceramic Wash Basin with Mirror • ✓ Pre-Plumbed CPVC Inlet & PVC Drainage Manifold • ✓ Louvered Ventilation Panels',
+        images: [
+          { src: './assets/cabin_architectural_night.jpg', label: '📸 Sanitary Block Exterior & Ventilation Louvers' },
+          { src: './assets/cabin_luxury_interior.jpg', label: '📸 Ceramic Fixtures & Non-Slip Flooring' },
+          { src: './assets/cabin_fabrication_hub.jpg', label: '🏭 Substructure Epoxy Anti-Corrosion Treatment' },
+          { src: './assets/hero_cabin_main_1792774955322.jpg', label: '🏭 Factory Final Testing & Quality Signoff' }
+        ],
+        specs: {
+          structure: [
+            { key: 'Sub-Base', val: 'Hot-dip galvanized steel grid with triple-coat epoxy barrier' },
+            { key: 'Corrosion Shield', val: 'Zinc phosphate primer for chemical & moisture resistance' }
+          ],
+          panels: [
+            { key: 'Interior Lining', val: 'Waterproof washable PVC antibacterial seamless sheets' },
+            { key: 'Core', val: '40mm High-density closed-cell PUF moisture barrier' }
+          ],
+          electrical: [
+            { key: 'Waterproof Fixtures', val: 'IP65 rated moisture-resistant LED bulkheads' },
+            { key: 'Ventilation', val: '2x High-capacity exhaust fans with insect screens' }
+          ],
+          finishes: [
+            { key: 'Flooring', val: 'Aluminium checkered chequer plate / heavy anti-skid FRP deck' },
+            { key: 'Plumbing Lines', val: 'Concealed Astral CPVC water inlet + 110mm PVC waste line' },
+            { key: 'Accessories', val: 'Brass bib taps, health faucets, soap dispensers, coat hooks' }
+          ]
+        }
+      }
+    };
+
+    const PRODUCT_KEYS = ['prod-1', 'prod-2', 'prod-3', 'prod-4', 'prod-5', 'prod-6'];
+    let currentProdModalId = 'prod-1';
+    let currentModalActiveTab = 'structure';
+
+    function openProductModal(prodId) {
+      const data = PRODUCTS_DATA[prodId];
+      if (!data) return;
+      currentProdModalId = prodId;
+
+      // Header
+      document.getElementById('pdmCatBadge').textContent = data.category.toUpperCase();
+      document.getElementById('pdmCodeBadge').textContent = 'MODEL: ' + data.code;
+
+      // Title & Desc
+      document.getElementById('pdmTitle').textContent = data.name;
+      document.getElementById('pdmDesc').textContent = data.desc;
+      document.getElementById('pdmPriceVal').textContent = data.price;
+      document.getElementById('pdmLeadBadge').textContent = '⚡ Fast Dispatch: ' + data.delivery;
+
+      // Pills
+      document.getElementById('pdmPillArea').textContent = data.area;
+      document.getElementById('pdmPillCapacity').textContent = data.capacity;
+      document.getElementById('pdmPillChassis').textContent = data.chassis;
+      document.getElementById('pdmPillInsulation').textContent = data.insulation;
+      document.getElementById('pdmDimOverlay').textContent = data.dimensions;
+
+      // Inclusions text
+      document.getElementById('pdmInclusionsText').textContent = data.inclusions;
+
+      // Gallery
+      const thumbsContainer = document.getElementById('pdmThumbsRow');
+      thumbsContainer.innerHTML = '';
+      data.images.forEach((imgObj, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'pdm-thumb-btn' + (idx === 0 ? ' active' : '');
+        btn.innerHTML = `<img src="${imgObj.src}" alt="${imgObj.label}"/>`;
+        btn.onclick = () => setModalActiveImage(imgObj.src, imgObj.label, btn);
+        thumbsContainer.appendChild(btn);
+      });
+      setModalActiveImage(data.images[0].src, data.images[0].label, thumbsContainer.children[0]);
+
+      // Specs Tab
+      currentModalActiveTab = 'structure';
+      renderModalSpecs(data, 'structure');
+      document.querySelectorAll('.pdm-tab-btn').forEach((b, i) => b.classList.toggle('active', i === 0));
+
+      // WhatsApp Quote Link
+      const waMsg = encodeURIComponent(`Hello Cuboid Portable Cabins,
+I am interested in getting a detailed quotation for:
+Product: ${data.name}
+Model Code: ${data.code}
+Dimensions: ${data.dimensions}
+Starting Price: ${data.price}
+Please share availability and formal quotation.`);
+      document.getElementById('pdmWaBtn').href = `https://wa.me/918884986140?text=${waMsg}`;
+
+      // Standalone detail page link
+      document.getElementById('pdmFullPageLink').href = `product-detail.html?id=${prodId}`;
+
+      // Open modal
+      const modal = document.getElementById('productDetailModal');
+      modal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeProductModal() {
+      const modal = document.getElementById('productDetailModal');
+      modal.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function navigateProductModal(dir) {
+      let idx = PRODUCT_KEYS.indexOf(currentProdModalId);
+      idx = (idx + dir + PRODUCT_KEYS.length) % PRODUCT_KEYS.length;
+      openProductModal(PRODUCT_KEYS[idx]);
+    }
+
+    function setModalActiveImage(src, label, btn) {
+      const mainImg = document.getElementById('pdmMainImg');
+      mainImg.style.opacity = '0.2';
+      mainImg.style.transform = 'scale(0.97)';
+      setTimeout(() => {
+        mainImg.src = src;
+        mainImg.style.opacity = '1';
+        mainImg.style.transform = 'scale(1)';
+      }, 120);
+      document.getElementById('pdmViewTag').textContent = label;
+      document.querySelectorAll('.pdm-thumb-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+    }
+
+    function switchModalSpecTab(tabName, btn) {
+      currentModalActiveTab = tabName;
+      document.querySelectorAll('.pdm-tab-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      const data = PRODUCTS_DATA[currentProdModalId];
+      if (data) renderModalSpecs(data, tabName);
+    }
+
+    function renderModalSpecs(data, tabName) {
+      const container = document.getElementById('pdmSpecRows');
+      container.innerHTML = '';
+      container.classList.remove('pdm-spec-animate');
+      void container.offsetWidth; // Trigger reflow for smooth re-animation
+      container.classList.add('pdm-spec-animate');
+
+      const rows = (data.specs && data.specs[tabName]) ? data.specs[tabName] : [];
+      rows.forEach(r => {
+        const rowEl = document.createElement('div');
+        rowEl.className = 'pdm-spec-row';
+        rowEl.innerHTML = `<span class="pdm-spec-key">${r.key}</span><span class="pdm-spec-value">${r.val}</span>`;
+        container.appendChild(rowEl);
+      });
+    }
+
+    function configureInCalcFromModal() {
+      const data = PRODUCTS_DATA[currentProdModalId];
+      closeProductModal();
+      const calcSelect = document.getElementById('cabinType');
+      if (calcSelect && data && data.calcIndex !== undefined) {
+        calcSelect.selectedIndex = data.calcIndex;
+        if (typeof calcUpdate === 'function') calcUpdate();
+      }
+      setTimeout(() => {
+        const calcSec = document.getElementById('calculator');
+        if (calcSec) calcSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 100);
+    }
+
+    // Close on backdrop click & Escape key
+    document.addEventListener('DOMContentLoaded', () => {
+      const modal = document.getElementById('productDetailModal');
+      if (modal) {
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) closeProductModal();
+        });
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      const modal = document.getElementById('productDetailModal');
+      if (modal && modal.classList.contains('open')) {
+        if (e.key === 'Escape') closeProductModal();
+        if (e.key === 'ArrowLeft') navigateProductModal(-1);
+        if (e.key === 'ArrowRight') navigateProductModal(1);
+      }
+    });
+
+
+    // ============================================================
+    // AUTOMATIC SCREEN SECTION DETECTION (SCROLLSPY & ADAPTIVE HIGHLIGHT)
+    // ============================================================
+    const trackedSections = [
+      { id: 'home', navId: 'nav-home', dotIndex: 0 },
+      { id: 'categories', navId: 'nav-products', dotIndex: 1 },
+      { id: 'products', navId: 'nav-products', dotIndex: 2 },
+      { id: 'lookbook', navId: null, dotIndex: 3 },
+      { id: 'calculator', navId: 'nav-calc', dotIndex: 4 },
+      { id: 'testimonials', navId: null, dotIndex: 5 },
+      { id: 'contact-section', navId: 'nav-contact', dotIndex: 6 }
+    ];
+
+    function updateActiveSectionOnScreen() {
+      const scrollY = window.pageYOffset || document.documentElement.scrollTop;
+      const viewportHeight = window.innerHeight;
+      const triggerPoint = scrollY + (viewportHeight * 0.35);
+
+      let currentSectionId = 'home';
+      for (let i = trackedSections.length - 1; i >= 0; i--) {
+        const el = document.getElementById(trackedSections[i].id);
+        if (el) {
+          const top = el.offsetTop;
+          if (triggerPoint >= top - 80) {
+            currentSectionId = trackedSections[i].id;
+            break;
+          }
+        }
+      }
+
+      // Update navbar links
+      trackedSections.forEach(sec => {
+        if (sec.navId) {
+          const navLink = document.getElementById(sec.navId);
+          if (navLink) {
+            if (sec.id === currentSectionId || (sec.navId === 'nav-products' && (currentSectionId === 'categories' || currentSectionId === 'products'))) {
+              navLink.classList.add('active');
+            } else {
+              navLink.classList.remove('active');
+            }
+          }
+        }
+      });
+
+      // Update floating screen dots
+      const dots = document.querySelectorAll('.tracker-dot');
+      dots.forEach(dot => {
+        const target = dot.getAttribute('data-target').replace('#', '');
+        dot.classList.toggle('active', target === currentSectionId);
+      });
+    }
+
+    // Click on tracker dot smooth scroll
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('.tracker-dot').forEach(dot => {
+        dot.addEventListener('click', () => {
+          const targetId = dot.getAttribute('data-target');
+          const targetEl = document.querySelector(targetId);
+          if (targetEl) {
+            targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      });
+    });
+
+    window.addEventListener('scroll', updateActiveSectionOnScreen, { passive: true });
+    window.addEventListener('resize', updateActiveSectionOnScreen, { passive: true });
+    setTimeout(updateActiveSectionOnScreen, 150);
+
+  </script>
+</body>
+
+</html>

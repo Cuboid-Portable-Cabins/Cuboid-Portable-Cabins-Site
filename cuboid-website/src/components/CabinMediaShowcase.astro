@@ -1,0 +1,301 @@
+---
+import CadViewer from './CadViewer.astro';
+import EmptyMediaFrame from './EmptyMediaFrame.astro';
+import { withBase } from '../utils/url';
+
+interface Props {
+  modelName: string;
+  modelCode: string;
+  dimensionsLabel: string;
+  category?: string;
+  instanceId?: string;
+  className?: string;
+  imageSrc?: string;
+  videoSrc?: string;
+}
+
+const {
+  modelName = "Standard Office Cabin",
+  modelCode = "CP-OFF-01",
+  dimensionsLabel = "20' × 10' × 8.5'",
+  category = "Office Cabin",
+  instanceId = "showcase-" + Math.random().toString(36).substring(2, 8),
+  className = "",
+  imageSrc = withBase("/images/showcase/cuboid-standard-office-cabin-white.jpg"),
+  videoSrc = withBase("/videos/cuboid-puf-panel-interior-walkthrough.mp4")
+} = Astro.props;
+---
+
+<div class={`cabin-media-showcase ${className}`} data-showcase-id={instanceId}>
+  <!-- Unified 3-Tab HUD Header (Identical across Home, Product Detail & Modal) -->
+  <div class="media-tabs-hud">
+    <button type="button" class="media-tab-btn active" data-tab="cad">
+      <span class="tab-icon">📐</span>
+      <span class="tab-text">
+        <span class="tab-label-full">3D CAD Wireframe</span>
+        <span class="tab-label-short">3D CAD</span>
+      </span>
+    </button>
+    <button type="button" class="media-tab-btn" data-tab="schematic">
+      <span class="tab-icon">📸</span>
+      <span class="tab-text">
+        <span class="tab-label-full">Elevation Schematic</span>
+        <span class="tab-label-short">Elevation</span>
+      </span>
+    </button>
+    <button type="button" class="media-tab-btn" data-tab="video">
+      <span class="tab-icon">🎬</span>
+      <span class="tab-text">
+        <span class="tab-label-full">4K Video Tour</span>
+        <span class="tab-label-short">4K Video</span>
+      </span>
+    </button>
+  </div>
+
+  <!-- Unified Same Size Media Stage -->
+  <div class="media-display-stage">
+    <!-- Panel 1: 3D CAD Wireframe -->
+    <div class="media-stage-panel panel-cad active" data-panel="cad">
+      <CadViewer modelName={modelName} specsLabel={dimensionsLabel} uniqueId={instanceId} />
+    </div>
+
+    <!-- Panel 2: Elevation Schematic -->
+    <div class="media-stage-panel panel-schematic" data-panel="schematic" style="display: none;">
+      <EmptyMediaFrame
+        type="image"
+        src={imageSrc}
+        aspectRatio="16/10"
+        dimensionsLabel={dimensionsLabel}
+        modelCode={modelCode}
+        caption={`Architectural Elevation Profile & Blueprint for ${modelName} (${modelCode})`}
+      />
+    </div>
+
+    <!-- Panel 3: 4K Video Tour -->
+    <div class="media-stage-panel panel-video" data-panel="video" style="display: none;">
+      <EmptyMediaFrame
+        type="video"
+        src={videoSrc}
+        videoSrc={videoSrc}
+        poster={imageSrc}
+        aspectRatio="16/10"
+        dimensionsLabel="Cinematic 4K Interior & Hoisting Tour"
+        modelCode={`${modelCode}-4K`}
+        caption="Full 4K Video Tour with Crane Deployment Demonstration"
+      />
+    </div>
+  </div>
+</div>
+
+<script>
+  function setupAllMediaShowcases() {
+    const showcases = document.querySelectorAll<HTMLElement>('.cabin-media-showcase:not([data-showcase-initialized="true"])');
+
+    showcases.forEach((showcase) => {
+      showcase.setAttribute('data-showcase-initialized', 'true');
+      const tabs = showcase.querySelectorAll<HTMLButtonElement>('.media-tab-btn');
+      const panels = showcase.querySelectorAll<HTMLElement>('.media-stage-panel');
+
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const target = tab.getAttribute('data-tab');
+          if (!target) return;
+
+          // Toggle tab active state
+          tabs.forEach(t => t.classList.toggle('active', t === tab));
+
+          // Toggle panels
+          panels.forEach(p => {
+            const isMatch = p.getAttribute('data-panel') === target;
+            p.classList.toggle('active', isMatch);
+            p.style.display = isMatch ? 'block' : 'none';
+          });
+
+          // If switching to CAD panel, notify CadViewer to re-render crisp pixels
+          if (target === 'cad') {
+            window.dispatchEvent(new Event('resize'));
+            window.dispatchEvent(new CustomEvent('cad-refresh'));
+          }
+        });
+      });
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', setupAllMediaShowcases);
+  } else {
+    setupAllMediaShowcases();
+  }
+
+  // Support re-initialization on dynamic modals
+  window.addEventListener('showcase-refresh', () => {
+    setupAllMediaShowcases();
+  });
+</script>
+
+<style>
+  .cabin-media-showcase {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    margin-bottom: 1.5rem;
+    container-type: inline-size;
+    container-name: showcase;
+  }
+
+  /* Unified 3-Tab HUD Bar */
+  .media-tabs-hud {
+    display: flex;
+    background: #0B0F19;
+    border: 1px solid rgba(70, 116, 159, 0.4);
+    border-bottom: none;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .media-tabs-hud::-webkit-scrollbar {
+    display: none;
+  }
+
+  .media-tab-btn {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 10px 6px;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.65);
+    border: none;
+    border-right: 1px solid rgba(70, 116, 159, 0.25);
+    font-family: var(--font-family-display, sans-serif);
+    font-size: clamp(0.68rem, 1.2cqw + 0.45rem, 0.8rem);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    white-space: nowrap;
+    position: relative;
+    box-sizing: border-box;
+  }
+
+  .media-tab-btn:last-child {
+    border-right: none;
+  }
+
+  .media-tab-btn:hover {
+    color: #FFFFFF;
+    background: rgba(30, 67, 106, 0.35);
+  }
+
+  .media-tab-btn.active {
+    color: #FFFFFF;
+    background: #1E436A;
+    box-shadow: inset 0 -3px 0 #38BDF8;
+  }
+
+  .tab-icon {
+    font-size: 0.95rem;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+
+  .tab-text {
+    text-transform: uppercase;
+    font-size: inherit;
+    letter-spacing: 0.02em;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .tab-label-short {
+    display: none;
+  }
+
+  .tab-label-full {
+    display: inline;
+  }
+
+  @container showcase (max-width: 520px) {
+    .tab-label-full {
+      display: none;
+    }
+    .tab-label-short {
+      display: inline;
+    }
+    .media-tab-btn {
+      padding: 9px 4px;
+      gap: 4px;
+    }
+  }
+
+  /* Exact Same Size Media Frame for All Panels */
+  .media-display-stage {
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    aspect-ratio: 16 / 10;
+    min-height: 260px;
+    background: #0B0F19;
+    border: 1px solid rgba(70, 116, 159, 0.4);
+    box-shadow: 0 16px 36px rgba(11, 15, 25, 0.4);
+    overflow: hidden;
+  }
+
+  .media-stage-panel {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .media-stage-panel :global(.schematic-media-frame) {
+    width: 100%;
+    height: 100% !important;
+    aspect-ratio: unset !important;
+    border: none;
+  }
+
+  .media-stage-panel :global(.cad-panel-root) {
+    border: none;
+  }
+
+  /* Responsiveness across Mobile & Tablet */
+  @media (min-width: 1025px) {
+    .media-display-stage {
+      min-height: 380px;
+    }
+    .media-tab-btn {
+      padding: 12px 16px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .media-tab-btn {
+      padding: 9px 4px;
+      gap: 3px;
+    }
+    .tab-icon {
+      font-size: 0.85rem;
+    }
+    .tab-text {
+      font-size: 0.65rem;
+      letter-spacing: 0.01em;
+    }
+    .media-display-stage {
+      min-height: 230px;
+    }
+  }
+
+  @media (max-width: 380px) {
+    .media-tab-btn {
+      padding: 7px 2px;
+    }
+    .tab-text {
+      font-size: 0.58rem;
+    }
+  }
+</style>
